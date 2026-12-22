@@ -1,5 +1,12 @@
 # Changelog
 
+## Giao diện PDF Tử Vi
+
+- Thiết kế lại bìa, tổng quan có mục lục, lá số 12 cung, chi tiết sao, luận giải hai cột và bảng so sánh giờ sinh.
+- Nhúng phông Gilroy dạng vector cho cả ba báo cáo, thay cho chữ dựng từ ảnh; bề rộng chữ tính theo phông nên không còn tràn khung.
+- Đoạn văn không bị cắt giữa hai trang.
+- Bảng so sánh giờ sinh không còn đánh dấu khác nhau khi không có chính tinh nào đổi cung.
+
 ## Viết lại lời luận Tử Vi
 
 - Thay cách ráp cụm danh từ bằng kho câu viết sẵn trọn vẹn: 14 chính tinh ở từng cung, cung vô chính diệu mượn sao đối cung, Tứ Hóa và các cặp phụ tinh theo cung, đại hạn, tiểu hạn, bốn mặt của vận năm và từng tháng.

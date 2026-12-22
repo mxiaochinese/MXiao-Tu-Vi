@@ -154,8 +154,10 @@ assert 'Suspects:        no' in info_text
 assert 'Metadata Stream: yes' in info_text
 assert 'PDF version:     1.7' in info_text
 fonts = subprocess.check_output(['pdffonts', str(PDF)], text=True)
-font_lines = [line for line in fonts.splitlines() if line.startswith('F400') or line.startswith('F700')]
-assert len(font_lines) == 2
+font_lines = fonts.splitlines()[2:]
+assert len(font_lines) >= 2
+assert any(line.startswith('SVN-Gilroy ') for line in font_lines)
+assert any(line.startswith('SVN-GilroySemiBold ') for line in font_lines)
 for line in font_lines:
     columns = line.split()
     # Both fonts must be embedded and expose a ToUnicode mapping.

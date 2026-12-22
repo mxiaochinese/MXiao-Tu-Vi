@@ -272,7 +272,9 @@ try:
         download.save_as(pdf)
         data = pdf.read_bytes()
         assert data.startswith(b'%PDF-1.7')
-        assert pdf.stat().st_size > 500000
+        # Chữ nhúng dạng vector nên tệp nhẹ hơn chữ dựng từ ảnh trước đây.
+        assert pdf.stat().st_size > 300000
+        assert b'/Subtype /CIDFontType0C' in data
         count_match = re.search(rb'/Count (\d+)\b', data)
         assert count_match
         page_count = int(count_match.group(1))
@@ -306,7 +308,7 @@ try:
         regression_info_text = subprocess.check_output(['pdfinfo', str(regression_pdf)], text=True)
         assert 'Vũ Minh Hiếu' in regression_text
         assert '20/10/2001' in regression_text
-        assert 'Đại hạn 24-33 tuổi' in regression_text
+        assert 'Đại hạn 24-33 tuổi' in ' '.join(regression_text.split())
         assert 'yêu đương, kết hôn hoặc hợp tác lâu dài' in ' '.join(regression_text.split())
         assert 'Tagged:' in regression_info_text and 'yes' in regression_info_text.lower()
         assert regression_data.count(b'/Subtype /Image') >= 1

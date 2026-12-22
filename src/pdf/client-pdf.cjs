@@ -777,6 +777,7 @@ function safeFileName(value) {
 
 async function downloadChartPdf(chart, exportOptions) {
     await Promise.all([ensureFontsReady(), ensureBrandLogoReady()]);
+    prepareEmbeddedFonts();
     const pages = buildTuviSelectablePages(chart, exportOptions);
     const blob = await buildSelectablePdfBlob(pages, {
         title: "Lá số Tử Vi và luận giải chi tiết",
@@ -802,12 +803,36 @@ function pdfColor(hex) {
     return [parseInt(full.slice(0, 2), 16) / 255, parseInt(full.slice(2, 4), 16) / 255, parseInt(full.slice(4, 6), 16) / 255];
 }
 
+// Phông Gilroy được nhúng nguyên dạng vector để chữ sắc nét ở mọi mức phóng.
+// Dữ liệu phông được bước build ghép sẵn vào gói PDF, nên không cần tải thêm khi xuất.
+const embeddedFonts = {};
+function prepareEmbeddedFonts() {
+    const source = typeof MXIAO_PDF_FONTS === "undefined" ? {} : MXIAO_PDF_FONTS;
+    Object.entries(source).forEach(([weight, font]) => {
+        if (embeddedFonts[weight]) return;
+        embeddedFonts[weight] = { ...font, glyphs: new Map(font.glyphs), program: Uint8Array.from(atob(font.program), (char) => char.charCodeAt(0)) };
+    });
+}
+
+function embeddedFontFor(weight) {
+    return embeddedFonts[weight >= 600 ? 700 : 400] || null;
+}
+
+function glyphFor(font, char) {
+    return font ? font.glyphs.get(char.codePointAt(0)) || 0 : 0;
+}
+
 let textMeasureContext = null;
 function measurePdfText(text, size, weight = 400) {
     if (typeof document === "undefined") return String(text).length * size * 0.52;
     if (!textMeasureContext) textMeasureContext = document.createElement("canvas").getContext("2d");
     textMeasureContext.font = fontSpec(size, weight);
-    return textMeasureContext.measureText(String(text)).width;
+    const font = embeddedFontFor(weight);
+    if (!font) return textMeasureContext.measureText(String(text)).width;
+    return Array.from(String(text)).reduce((sum, char) => {
+        const glyph = glyphFor(font, char);
+        return sum + (glyph ? font.advances[glyph] * size / 1000 : textMeasureContext.measureText(char).width);
+    }, 0);
 }
 
 function wrapPdfText(text, maxWidth, size, weight = 400) {
@@ -858,8 +883,8 @@ function textElement(page, text, x, baselineTop, size, weight = 400, color = INK
     });
 }
 
-function rectElement(page, x, top, width, height, fill, stroke = null, lineWidth = 1) {
-    page.elements.push({ type: "rect", x, top, width, height, fill, stroke, lineWidth });
+function rectElement(page, x, top, width, height, fill, stroke = null, lineWidth = 1, radius = 0) {
+    page.elements.push({ type: "rect", x, top, width, height, fill, stroke, lineWidth, radius });
 }
 
 function lineElement(page, x1, top1, x2, top2, color = LINE, lineWidth = 1) {
@@ -976,6 +1001,55 @@ function buildType3Font(store, characters, weight) {
     return { id: fontId, codeMap };
 }
 
+function buildEmbeddedFont(store, font, characters, weight) {
+    const used = new Map();
+    characters.forEach((char) => { const glyph = glyphFor(font, char); if (glyph) used.set(glyph, char.codePointAt(0)); });
+    const hex = (value) => value.toString(16).padStart(4, "0").toUpperCase();
+    const name = weight >= 600 ? "SVN-GilroySemiBold" : "SVN-Gilroy";
+    const programId = store.add(concatBytes([ascii(`<< /Subtype /CIDFontType0C /Length ${font.program.length} >>\nstream\n`), font.program, ascii("\nendstream")]));
+    const descriptorId = store.add(`<< /Type /FontDescriptor /FontName /${name} /Flags 4 /FontBBox [${font.bbox.join(" ")}] /ItalicAngle 0 /Ascent ${font.ascent} /Descent ${font.descent} /CapHeight 700 /StemV ${weight >= 600 ? 120 : 80} /FontFile3 ${programId} 0 R >>`);
+    const entries = Array.from(used).sort((a, b) => a[0] - b[0]);
+    const widths = entries.map(([glyph]) => `${glyph} [${Math.round(font.advances[glyph])}]`).join(" ");
+    const descendantId = store.add(`<< /Type /Font /Subtype /CIDFontType0 /BaseFont /${name} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${descriptorId} 0 R /DW 1000 /W [${widths}] >>`);
+    let cmap = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /MXiao-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+    for (let start = 0; start < entries.length; start += 90) {
+        const group = entries.slice(start, start + 90);
+        cmap += `${group.length} beginbfchar\n${group.map(([glyph, unicode]) => `<${hex(glyph)}> <${hex(unicode)}>`).join("\n")}\nendbfchar\n`;
+    }
+    cmap += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n";
+    const toUnicodeId = store.stream(cmap);
+    return store.add(`<< /Type /Font /Subtype /Type0 /BaseFont /${name} /Encoding /Identity-H /DescendantFonts [${descendantId} 0 R] /ToUnicode ${toUnicodeId} 0 R >>`);
+}
+
+// Mỗi độ đậm gồm phông nhúng và phông dự phòng cho ký tự mà Gilroy không có.
+function buildFontPair(store, characters, weight) {
+    const font = embeddedFontFor(weight);
+    const chars = Array.from(new Set(characters));
+    const missing = font ? chars.filter((char) => !glyphFor(font, char)) : chars;
+    return {
+        font,
+        id: font ? buildEmbeddedFont(store, font, [...chars, " "], weight) : null,
+        fallback: !font || missing.length ? buildType3Font(store, missing, weight) : null
+    };
+}
+
+function fontResources(pair, name) {
+    return `${pair.id ? `/${name} ${pair.id} 0 R` : ""}${pair.fallback ? ` /${name}X ${pair.fallback.id} 0 R` : ""}`;
+}
+
+function textShowOperators(text, pair, name, size) {
+    const runs = [];
+    for (const char of Array.from(String(text))) {
+        const glyph = glyphFor(pair.font, char);
+        const embedded = Boolean(glyph);
+        if (!runs.length || runs[runs.length - 1].embedded !== embedded) runs.push({ embedded, hex: "", text: "" });
+        const run = runs[runs.length - 1];
+        run.text += char;
+        run.hex += glyph.toString(16).padStart(4, "0").toUpperCase();
+    }
+    return runs.map((run) => `/${name}${run.embedded ? "" : "X"} ${size.toFixed(2)} Tf\n${run.embedded ? `<${run.hex}>` : encodeType3Text(run.text, pair.fallback.codeMap)} Tj`).join("\n");
+}
+
 function encodeType3Text(text, codeMap) {
     let hex = "";
     for (const char of Array.from(String(text))) {
@@ -1045,6 +1119,20 @@ function buildPageTagPlan(page) {
     return { items, mcidCount: mcid, figureMcid: page.imageCanvas && !page.imageArtifact ? 0 : null };
 }
 
+function rectanglePath(x, y, width, height, radius) {
+    if (!radius) return `${x.toFixed(2)} ${y.toFixed(2)} ${width.toFixed(2)} ${height.toFixed(2)} re`;
+    const r = Math.min(radius, width / 2, height / 2);
+    const k = r * 0.4477;
+    const [right, top] = [x + width, y + height];
+    const point = (...values) => values.map((value) => value.toFixed(2)).join(" ");
+    return [
+        `${point(x + r, y)} m`, `${point(right - r, y)} l`, `${point(right - k, y, right, y + k, right, y + r)} c`,
+        `${point(right, top - r)} l`, `${point(right, top - k, right - k, top, right - r, top)} c`,
+        `${point(x + r, top)} l`, `${point(x + k, top, x, top - k, x, top - r)} c`,
+        `${point(x, y + r)} l`, `${point(x, y + k, x + k, y, x + r, y)} c h`
+    ].join("\n");
+}
+
 function contentForTextPage(page, fonts, imageName = null, tagPlan = null) {
     const ops = [];
     if (imageName) {
@@ -1061,15 +1149,13 @@ EMC` : imageBody);
     }
     for (const element of page.elements) {
         if (element.type === "rect") {
-            const [r, g, b] = pdfColor(element.fill || WHITE);
-            const y = page.heightPt - element.top - element.height;
-            const command = element.stroke
-                ? (() => { const [sr, sg, sb] = pdfColor(element.stroke); return `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} rg
-${sr.toFixed(4)} ${sg.toFixed(4)} ${sb.toFixed(4)} RG
-${element.lineWidth || 1} w
-${element.x.toFixed(2)} ${y.toFixed(2)} ${element.width.toFixed(2)} ${element.height.toFixed(2)} re B`; })()
-                : `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} rg
-${element.x.toFixed(2)} ${y.toFixed(2)} ${element.width.toFixed(2)} ${element.height.toFixed(2)} re f`;
+            const color = (hex) => pdfColor(hex).map((value) => value.toFixed(4)).join(" ");
+            const command = [
+                element.fill ? `${color(element.fill)} rg` : "",
+                element.stroke ? `${color(element.stroke)} RG\n${element.lineWidth || 1} w` : "",
+                rectanglePath(element.x, page.heightPt - element.top - element.height, element.width, element.height, element.radius || 0),
+                element.fill && element.stroke ? "B" : element.stroke ? "S" : "f"
+            ].filter(Boolean).join("\n");
             ops.push(tagPlan ? `/Artifact BMC
 ${command}
 EMC` : command);
@@ -1087,9 +1173,8 @@ EMC` : command);
             const [r, g, b] = pdfColor(element.color);
             const command = `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} rg
 BT
-/${element.weight >= 600 ? "FB" : "FN"} ${element.size.toFixed(2)} Tf
 1 0 0 1 ${element.x.toFixed(2)} ${(page.heightPt - element.baselineTop).toFixed(2)} Tm
-${encodeType3Text(element.text, font.codeMap)} Tj
+${textShowOperators(element.text, font, element.weight >= 600 ? "FB" : "FN", element.size)}
 ET`;
             if (!tagPlan || element.semanticRole === "Artifact") ops.push(tagPlan ? `/Artifact BMC
 ${command}
@@ -1177,8 +1262,8 @@ async function buildSelectablePdfBlob(pages, metadata = {}) {
     const store = new PdfStore();
     const catalogId = store.reserve();
     const pagesId = store.reserve();
-    const normal = buildType3Font(store, normalChars, 400);
-    const bold = buildType3Font(store, boldChars, 700);
+    const normal = buildFontPair(store, normalChars, 400);
+    const bold = buildFontPair(store, boldChars, 700);
     const pageIds = pages.map(() => store.reserve());
     const tagPlans = pages.map((page) => buildPageTagPlan(page));
     for (let index = 0; index < pages.length; index += 1) {
@@ -1192,7 +1277,7 @@ async function buildSelectablePdfBlob(pages, metadata = {}) {
         }
         const content = contentForTextPage(page, { normal, bold }, imageName, tagPlans[index]);
         const contentId = store.stream(content);
-        const resources = `<< /Font << /FN ${normal.id} 0 R /FB ${bold.id} 0 R >>${imageId ? ` /XObject << /${imageName} ${imageId} 0 R >>` : ""} >>`;
+        const resources = `<< /Font << ${fontResources(normal, "FN")} ${fontResources(bold, "FB")} >>${imageId ? ` /XObject << /${imageName} ${imageId} 0 R >>` : ""} >>`;
         store.set(pageIds[index], `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${page.widthPt.toFixed(2)} ${page.heightPt.toFixed(2)}] /Resources ${resources} /Contents ${contentId} 0 R /StructParents ${index} /Tabs /S >>`);
     }
     store.set(pagesId, `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
@@ -1211,180 +1296,355 @@ async function buildSelectablePdfBlob(pages, metadata = {}) {
     return new Blob([serializePdfStore(store, catalogId, infoId)], { type: "application/pdf" });
 }
 
+const GOLD = "#e3a72f";
+const GOLD_DARK = "#8a5a00";
+const PAGE_MARGIN = 56;
+
+function centeredText(page, text, centerX, baselineTop, size, weight, color, role = "P", group = null) {
+    textElement(page, text, centerX - measurePdfText(text, size, weight) / 2, baselineTop, size, weight, color, role, group);
+}
+
+function rightText(page, text, rightX, baselineTop, size, weight, color, role = "P") {
+    textElement(page, text, rightX - measurePdfText(text, size, weight), baselineTop, size, weight, color, role);
+}
+
+function pillElement(page, text, rightX, top, fill, color, size = 7) {
+    const width = measurePdfText(text, size, 700) + 9;
+    rectElement(page, rightX - width, top, width, size + 5, fill, null, 0, (size + 5) / 2);
+    textElement(page, text, rightX - width + 4.5, top + size + 1.2, size, 700, color, "P");
+    return width;
+}
+
+function shrinkToWidth(text, width, size, weight, minimum) {
+    let current = size;
+    while (current > minimum && measurePdfText(text, current, weight) > width) current -= 0.1;
+    return current;
+}
+
 function tuviFooter(page, chart, number, total) {
-    const top = page.heightPt - 34;
-    lineElement(page, 48, top - 10, page.widthPt - 48, top - 10, LINE, 0.6);
-    textElement(page, `MXiao Tử Vi | ${chart.input.fullName || "Người xem"}`, 48, top + 3, 8.5, 400, MUTED, "Artifact");
-    const label = `${number}/${total}`;
-    textElement(page, label, page.widthPt - 48 - measurePdfText(label, 8.5, 400), top + 3, 8.5, 400, MUTED, "Artifact");
+    const top = page.heightPt - (page.orientation === "landscape" ? 13 : 32);
+    const margin = page.orientation === "landscape" ? 24 : PAGE_MARGIN;
+    textElement(page, `MXiao Tử Vi   |   ${chart.input.fullName || "Người xem"}`, margin, top, 8, 400, MUTED, "Artifact");
+    const label = `${number} / ${total}`;
+    textElement(page, label, page.widthPt - margin - measurePdfText(label, 8, 700), top, 8, 700, RED, "Artifact");
+}
+
+// Bìa Tử Vi: vòng 12 cung và chòm Bắc Đẩu trên nền đỏ chuyển sắc.
+function createTuviCoverBackground() {
+    const canvas = createCanvas("portrait");
+    const context = getContext(canvas);
+    const { width, height } = canvas;
+    const gradient = context.createLinearGradient(0, 0, width * 0.55, height);
+    gradient.addColorStop(0, "#d8102b");
+    gradient.addColorStop(0.5, "#a80d20");
+    gradient.addColorStop(1, "#5e0710");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, width, height);
+    const [cx, cy] = [940, 930];
+    const glow = context.createRadialGradient(cx, cy, 20, cx, cy, 760);
+    glow.addColorStop(0, "rgba(255,196,84,0.30)");
+    glow.addColorStop(0.5, "rgba(255,120,70,0.10)");
+    glow.addColorStop(1, "rgba(255,120,70,0)");
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+    context.save();
+    context.translate(cx, cy);
+    const ring = (radius, alpha, lineWidth) => {
+        context.beginPath();
+        context.arc(0, 0, radius, 0, Math.PI * 2);
+        context.strokeStyle = `rgba(255,220,150,${alpha})`;
+        context.lineWidth = lineWidth;
+        context.stroke();
+    };
+    ring(520, 0.55, 2.5);
+    ring(496, 0.25, 1.2);
+    ring(396, 0.45, 1.6);
+    ring(262, 0.30, 1.2);
+    for (let index = 0; index < 120; index += 1) {
+        const angle = index / 120 * Math.PI * 2;
+        const inner = index % 10 === 0 ? 396 : index % 5 === 0 ? 478 : 487;
+        context.beginPath();
+        context.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+        context.lineTo(Math.cos(angle) * 496, Math.sin(angle) * 496);
+        context.strokeStyle = `rgba(255,220,150,${index % 10 === 0 ? 0.45 : 0.3})`;
+        context.lineWidth = 1.4;
+        context.stroke();
+    }
+    const dipper = [[-215, -95], [-128, -138], [-52, -98], [22, -42], [38, 62], [168, 92], [206, -20]];
+    context.beginPath();
+    dipper.forEach(([x, y], index) => (index ? context.lineTo(x, y) : context.moveTo(x, y)));
+    context.lineTo(...dipper[3]);
+    context.strokeStyle = "rgba(255,226,160,0.55)";
+    context.lineWidth = 2;
+    context.stroke();
+    dipper.forEach(([x, y], index) => {
+        const radius = index === 6 || index === 0 ? 11 : 8.5;
+        const halo = context.createRadialGradient(x, y, 1, x, y, radius * 4.5);
+        halo.addColorStop(0, "rgba(255,232,170,0.75)");
+        halo.addColorStop(1, "rgba(255,232,170,0)");
+        context.fillStyle = halo;
+        context.beginPath();
+        context.arc(x, y, radius * 4.5, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#fff3cf";
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fill();
+    });
+    context.restore();
+    // Làm dịu phần dưới để thông tin lá số dễ đọc.
+    const shade = context.createLinearGradient(0, 1080, 0, height);
+    shade.addColorStop(0, "rgba(74,4,12,0)");
+    shade.addColorStop(0.35, "rgba(74,4,12,0.82)");
+    shade.addColorStop(1, "rgba(62,3,10,0.96)");
+    context.fillStyle = shade;
+    context.fillRect(0, 1080, width, height - 1080);
+    const source = BRAND_LOGO_SOURCE;
+    context.drawImage(brandLogoImage, source.x, source.y, source.width, source.height, 112, 100, 380, 94);
+    return canvas;
 }
 
 function buildTuviCoverPage(chart) {
     const page = newTextPage("portrait");
     page.bookmark = "Bìa báo cáo";
-    page.imageCanvas = createBrandCoverBackground("tuvi");
+    page.imageCanvas = createTuviCoverBackground();
     page.imageArtifact = true;
-    textElement(page, "TỬ VI", 54, 125, 11.5, 700, WHITE, "Artifact");
-    textBlock(page, "LÁ SỐ TỬ VI VÀ LUẬN GIẢI CHI TIẾT", 54, 170, page.widthPt - 108, 34, 43, 700, WHITE, "H1");
-    textElement(page, chart.input.fullName || "Người xem", 54, 338, 22, 700, WHITE, "H2");
+    const headingGroup = nextSemanticGroup(page);
+    textElement(page, "LÁ SỐ TỬ VI", PAGE_MARGIN, 190, 50, 700, WHITE, "H1", headingGroup);
+    textElement(page, "VÀ LUẬN GIẢI CHI TIẾT", PAGE_MARGIN, 222, 20, 400, "#ffe3a8", "H1", headingGroup);
+    const name = chart.input.fullName || "Người xem";
+    rectElement(page, PAGE_MARGIN, 590, 34, 3, GOLD, null, 0, 1.5);
+    textElement(page, name, PAGE_MARGIN, 630, shrinkToWidth(name, page.widthPt - PAGE_MARGIN * 2, 30, 700, 16), 700, WHITE, "H2");
     const meta = [
-        `Dương lịch: ${formatDate(chart.normalized.solar)}`,
-        `Âm lịch: ${formatLunar(chart.normalized.lunar)}`,
-        `Giờ sinh: ${chart.normalized.timeDisplay || chart.normalized.adjustedTime}`,
-        `Múi giờ: ${chart.input.timezone}`,
-        `Năm sinh: ${chart.normalized.yearCanChi}`,
-        `Mệnh: ${chart.birthElement} | ${chart.bureau.label}`,
-        `Phạm vi: ${viewScopeLabel(chart)}`,
-        ...(chart.analysis.nominalAge ? [`Tuổi mụ: ${chart.analysis.nominalAge} | ${chart.analysis.viewYearCanChi}`] : [])
+        ["Dương lịch", formatDate(chart.normalized.solar)],
+        ["Âm lịch", formatLunar(chart.normalized.lunar)],
+        ["Giờ sinh", chart.normalized.timeDisplay || chart.normalized.adjustedTime],
+        ["Năm sinh", chart.normalized.yearCanChi],
+        ["Mệnh và Cục", `${chart.birthElement}, ${chart.bureau.label}`],
+        ["Phạm vi", viewScopeLabel(chart)]
     ];
-    meta.forEach((line, index) => textElement(page, line, 54, 408 + index * 25, 11.5, 400, WHITE));
-    textBlock(page, "Báo cáo trình bày theo những nội dung đã chọn trước khi xuất PDF.", 72, 638, page.widthPt - 144, 12, 18, 700, WHITE, "P");
-    textBlock(page, "Nội dung thuộc hệ thống Tử Vi truyền thống và dùng để tham khảo.", 72, 692, page.widthPt - 144, 10, 15, 400, WHITE, "P");
+    const columnWidth = (page.widthPt - PAGE_MARGIN * 2) / 3;
+    meta.forEach(([label, value], index) => {
+        const x = PAGE_MARGIN + (index % 3) * columnWidth;
+        const top = 672 + Math.floor(index / 3) * 48;
+        textElement(page, label, x, top, 9, 400, "#f1b9bd", "P");
+        textElement(page, value, x, top + 17, shrinkToWidth(value, columnWidth - 10, 12, 700, 8), 700, WHITE, "P");
+    });
+    textElement(page, "Luận theo Tử Vi truyền thống, dùng để tham khảo.", PAGE_MARGIN, 797, 9, 400, "#e3a3a8", "P");
     return page;
 }
 
-function addTuviSummaryCell(page, x, top, width, label, value, accent = false) {
-    rectElement(page, x, top, width, 48, accent ? RED_SOFT : "#ffffff", accent ? "#e3aab0" : LINE, 0.8);
-    textElement(page, label.toUpperCase(), x + 12, top + 17, 8.5, 700, MUTED);
-    textBlock(page, value, x + 112, top + 9, width - 124, 11.5, 15, 700, accent ? RED_DARK : INK);
+function tuviPageTitle(page, title, subtitle = "") {
+    if (!page.bookmark) page.bookmark = title;
+    rectElement(page, PAGE_MARGIN, 56, 30, 3, GOLD, null, 0, 1.5);
+    textElement(page, title, PAGE_MARGIN, 88, 25, 700, RED, "H2");
+    if (subtitle) textElement(page, subtitle, PAGE_MARGIN, 107, 10.5, 400, MUTED, "P");
+    return subtitle ? 130 : 114;
 }
 
 function buildTuviOverviewPage(chart) {
     const page = newTextPage("portrait");
-    let y = selectableHeader(page, "Tổng quan lá số", viewScopeLabel(chart));
-    const gap = 10;
-    const width = (page.widthPt - 96 - gap) / 2;
+    let y = tuviPageTitle(page, "Tổng quan lá số");
+    const width = page.widthPt - PAGE_MARGIN * 2;
     const life = chart.palaces.find((item) => item.id === chart.lifePalace);
     const body = chart.palaces.find((item) => item.id === chart.bodyPalace);
-    const rows = [
+    const gap = 10;
+    const tileWidth = (width - gap * 2) / 3;
+    [["Mệnh và Cục", `${chart.birthElement}, ${chart.bureau.label}`], ["Cung Mệnh", `Tại ${life.branch}`], ["Cung Thân", `${body.name}, tại ${body.branch}`]].forEach(([label, value], index) => {
+        const x = PAGE_MARGIN + index * (tileWidth + gap);
+        rectElement(page, x, y, tileWidth, 62, index ? RED_SOFT : RED, null, 0, 10);
+        textElement(page, label, x + 14, y + 23, 9.5, 400, index ? MUTED : "#ffd9dc", "P");
+        textElement(page, value, x + 14, y + 44, shrinkToWidth(value, tileWidth - 26, 14, 700, 9), 700, index ? RED_DARK : WHITE, "P");
+    });
+    y += 84;
+    const table = (rows, columns) => {
+        const columnGap = 28;
+        const columnWidth = (width - columnGap * (columns - 1)) / columns;
+        rows.forEach(([label, value], index) => {
+            const x = PAGE_MARGIN + (index % columns) * (columnWidth + columnGap);
+            const top = y + Math.floor(index / columns) * 30;
+            textElement(page, label, x, top + 18, 10, 400, MUTED, "P");
+            const labelWidth = columns > 1 ? 82 : 150;
+            textElement(page, value, x + labelWidth, top + 18, shrinkToWidth(value, columnWidth - labelWidth, 11.5, 700, 8), 700, INK, "P");
+            lineElement(page, x, top + 29, x + columnWidth, top + 29, LINE, 0.6);
+        });
+        y += Math.ceil(rows.length / columns) * 30 + 30;
+    };
+    const heading = (title) => {
+        textElement(page, title, PAGE_MARGIN, y + 6, 15, 700, RED, "H3");
+        y += 16;
+    };
+    table([
         ["Dương lịch", formatDate(chart.normalized.solar)],
         ["Âm lịch", formatLunar(chart.normalized.lunar)],
         ["Giờ sinh", chart.normalized.timeDisplay || chart.normalized.adjustedTime],
+        ["Năm sinh", chart.normalized.yearCanChi],
         ["Phương pháp", chart.input.calculationMethod],
-        ["Mệnh và Cục", `${chart.birthElement} - ${chart.bureau.label}`],
-        ["Cung Mệnh", `${life.name} tại ${life.branch}`],
-        ["Cung Thân", `${body.name} tại ${body.branch}`],
         ["Phạm vi", viewScopeLabel(chart)]
-    ];
-    rows.forEach(([label, value], index) => {
-        const column = index % 2;
-        const row = Math.floor(index / 2);
-        addTuviSummaryCell(page, 48 + column * (width + gap), y + row * 58, width, label, value, index >= 4 && index <= 6);
-    });
-    y += 4 * 58 + 18;
-    textElement(page, "Vận hạn đang xem", 48, y + 17, 17, 700, RED, "H2");
-    y += 36;
+    ], 2);
     const fortunes = fortuneRows(chart);
-    if (!fortunes.length) {
-        textBlock(page, "Báo cáo tổng quan trình bày lá số gốc và chuỗi Đại hạn.", 48, y, page.widthPt - 96, PDF_BODY_FONT_SIZE, PDF_BODY_LINE_HEIGHT, 400, INK);
-    } else {
-        fortunes.forEach(([label, value], index) => {
-            addTuviSummaryCell(page, 48, y + index * 58, page.widthPt - 96, label, value, true);
-        });
+    if (fortunes.length) {
+        heading("Vận hạn đang xem");
+        table(fortunes, 1);
     }
+    page.contentsTop = y;
     return page;
 }
 
-function fitTextBlock(page, text, x, top, maxWidth, maxHeight, preferredSize, minimumSize, weight = 400, color = INK) {
-    let size = preferredSize;
-    let lineHeight = size * 1.2;
-    let lines = wrapPdfText(text, maxWidth, size, weight);
-    while (size > minimumSize && lines.length * lineHeight > maxHeight) {
-        size = Math.max(minimumSize, size - 0.2);
-        lineHeight = size * 1.2;
-        lines = wrapPdfText(text, maxWidth, size, weight);
+// Mục lục chỉ điền được sau khi đã dàn xong các trang luận giải.
+function fillTuviContents(page, pages) {
+    const entries = [];
+    pages.forEach((item, index) => (item.contents || []).forEach((title) => entries.push([title, index + 1])));
+    const rows = Math.ceil(entries.length / 2);
+    if (!entries.length || page.contentsTop + 24 + rows * 22 > page.heightPt - 56) return;
+    const y = page.contentsTop;
+    textElement(page, "Nội dung", PAGE_MARGIN, y + 6, 15, 700, RED, "H3");
+    const columnWidth = (page.widthPt - PAGE_MARGIN * 2 - 28) / 2;
+    entries.forEach(([title, number], index) => {
+        const x = PAGE_MARGIN + Math.floor(index / rows) * (columnWidth + 28);
+        const top = y + 34 + (index % rows) * 22;
+        textElement(page, title, x, top, 11, 400, INK, "P");
+        rightText(page, String(number), x + columnWidth, top, 11, 700, RED);
+    });
+}
+
+function starColumns(palace) {
+    const names = (groups) => palace.stars.filter((star) => groups.includes(star.group)).map((star) => star.name);
+    return {
+        major: palace.stars.filter((star) => star.group === "major"),
+        transforms: names(["transform"]),
+        support: names(["support"]),
+        malefic: names(["malefic"]),
+        others: names(palace.stars.map((star) => star.group).filter((group) => !["major", "transform", "support", "malefic"].includes(group))),
+        moving: [...palace.annualStars, ...palace.monthlyStars].map((star) => star.name)
+    };
+}
+
+function drawTuviPalaceCell(page, chart, palace, x, top, width, height) {
+    const markers = palaceMarkers(chart, palace).filter((marker) => marker !== "Mệnh");
+    const isLife = palace.id === chart.lifePalace;
+    const stars = starColumns(palace);
+    const padding = 8;
+    rectElement(page, x, top, width, height, isLife ? RED_SOFT : WHITE, isLife ? RED : LINE, isLife ? 1.4 : 0.8, 7);
+    textElement(page, palace.name, x + padding, top + 16, 10.5, 700, RED, "P");
+    rightText(page, palace.branch, x + width - padding, top + 16, 10.5, 700, INK);
+    let blockerRight = x + width - padding - measurePdfText(palace.branch, 10.5, 700) - 6;
+    [palace.hasTriet ? "Triệt" : "", palace.hasTuan ? "Tuần" : ""].filter(Boolean).forEach((name) => {
+        blockerRight -= pillElement(page, name, blockerRight, top + 6.5, INK, WHITE, 6.5) + 3;
+    });
+    const major = stars.major.length ? stars.major.map((star) => `${star.name}${star.brightness ? ` (${star.brightness})` : ""}`).join("  ") : "Vô chính diệu";
+    centeredText(page, major, x + width / 2, top + 33, shrinkToWidth(major, width - padding * 2, 10.5, 700, 7.5), stars.major.length ? 700 : 400, stars.major.length ? RED_DARK : MUTED);
+    let y = top + 40;
+    if (stars.transforms.length) {
+        const line = stars.transforms.join("  ");
+        centeredText(page, line, x + width / 2, y + 6, 8, 700, GOLD_DARK);
+        y += 10;
     }
-    const group = nextSemanticGroup(page);
-    lines.forEach((line, index) => textElement(page, line, x, top + size + index * lineHeight, size, weight, color, "P", group));
-    return top + lines.length * lineHeight;
+    const columns = [[stars.support, INK, 400], [stars.malefic, RED, 400], [stars.moving, GOLD_DARK, 400]].filter(([list]) => list.length);
+    const bottom = top + height - 19;
+    const columnWidth = (width - padding * 2 - 6 * (columns.length - 1)) / Math.max(1, columns.length);
+    const longest = Math.max(1, ...columns.map(([list]) => list.length));
+    const lineHeight = Math.min(10.8, (bottom - y) / longest);
+    columns.forEach(([list, color, weight], index) => {
+        const columnX = x + padding + index * (columnWidth + 6);
+        const group = nextSemanticGroup(page);
+        const size = Math.min(...list.map((name) => shrinkToWidth(name, columnWidth, Math.min(8.8, lineHeight * 0.88), weight, 6.5)));
+        list.forEach((name, row) => textElement(page, name, columnX, y + (row + 1) * lineHeight - 1.4, size, weight, color, "P", group));
+    });
+    textElement(page, `${palace.decadeStart}-${palace.decadeEnd} tuổi`, x + padding, top + height - 7, 7.5, 400, MUTED, "P");
+    let markerRight = x + width - padding + 2;
+    markers.reverse().forEach((marker) => { markerRight -= pillElement(page, marker, markerRight, top + height - 15, marker === "Thân" ? GOLD : RED, marker === "Thân" ? INK : WHITE, 6.5) + 3; });
 }
 
 function buildTuviChartPage(chart) {
     const page = newTextPage("landscape");
     page.bookmark = "Lá số Tử Vi";
-    textElement(page, "Lá số Tử Vi", 28, 38, 20, 700, RED, "H2");
-    textElement(page, viewScopeLabel(chart), 28, 57, 10, 400, MUTED);
-    lineElement(page, 28, 68, page.widthPt - 28, 68, LINE, 0.8);
-    const marginX = 24;
+    page.contents = ["Lá số 12 cung"];
+    const margin = 24;
     const gap = 5;
-    const gridTop = 76;
-    const gridBottom = page.heightPt - 26;
-    const cellWidth = (page.widthPt - marginX * 2 - gap * 3) / 4;
-    const cellHeight = (gridBottom - gridTop - gap * 3) / 4;
-    chart.palaces.forEach((palace) => {
-        const position = GRID_POSITION[palace.id];
-        const x = marginX + position.column * (cellWidth + gap);
-        const top = gridTop + position.row * (cellHeight + gap);
-        const markers = palaceMarkers(chart, palace);
-        const accent = markers.length > 0;
-        rectElement(page, x, top, cellWidth, cellHeight, accent ? RED_SOFT : "#ffffff", accent ? RED : LINE, accent ? 1.2 : 0.7);
-        textElement(page, `${palace.name}${palace.isBody ? " - Thân" : ""}`, x + 8, top + 18, 10.8, 700, RED_DARK, "P");
-        const branchWidth = measurePdfText(palace.branch, 10.8, 700);
-        textElement(page, palace.branch, x + cellWidth - 8 - branchWidth, top + 18, 10.8, 700, RED_DARK, "P");
-        textElement(page, `${palace.element} | ${palace.decadeStart}-${palace.decadeEnd} tuổi`, x + 8, top + 34, 8, 400, MUTED, "P");
-        let y = top + 41;
-        const major = palace.stars.filter((item) => item.group === "major").map((item) => `${item.name}${item.brightness ? ` (${item.brightness})` : ""}`).join(" · ") || "Vô chính diệu";
-        y = fitTextBlock(page, major, x + 8, y, cellWidth - 16, 23, 9.2, 8.2, 700, RED_DARK) + 2;
-        const transforms = palace.stars.filter((item) => item.group === "transform").map((item) => item.name).join(" · ");
-        const natal = palace.stars.filter((item) => !["major", "transform"].includes(item.group)).slice(0, 9).map((item) => item.name).join(" · ");
-        const moving = [...palace.annualStars, ...palace.monthlyStars].slice(0, 4).map((item) => item.name).join(" · ");
-        const footer = [...markers, palace.hasTuan ? "Tuần" : "", palace.hasTriet ? "Triệt" : ""].filter(Boolean).join(" · ");
-        const detailParts = [
-            transforms ? `Tứ hóa: ${transforms}` : "",
-            natal ? `Phụ tinh: ${natal}` : "",
-            moving ? `Sao lưu: ${moving}` : ""
-        ].filter(Boolean);
-        if (detailParts.length) {
-            const detailBottom = top + cellHeight - (footer ? 18 : 8);
-            fitTextBlock(page, detailParts.join("  |  "), x + 8, y, cellWidth - 16, Math.max(12, detailBottom - y), 7.8, 7.5, 400, INK);
-        }
-        if (footer) textElement(page, footer, x + 8, top + cellHeight - 8, 7.5, 700, RED_DARK, "P");
-    });
-    const centerX = marginX + cellWidth + gap;
+    const gridTop = 22;
+    const cellWidth = (page.widthPt - margin * 2 - gap * 3) / 4;
+    const cellHeight = (page.heightPt - 26 - gridTop - gap * 3) / 4;
+    const centerX = margin + cellWidth + gap;
     const centerTop = gridTop + cellHeight + gap;
     const centerWidth = cellWidth * 2 + gap;
     const centerHeight = cellHeight * 2 + gap;
-    rectElement(page, centerX, centerTop, centerWidth, centerHeight, RED_DARK, RED_DARK, 1);
-    textElement(page, chart.normalized.yearCanChi, centerX + 22, centerTop + 34, 11, 700, WHITE, "P");
-    textBlock(page, chart.input.fullName || "Người xem", centerX + 22, centerTop + 46, centerWidth - 44, 22, 27, 700, WHITE, "H3");
-    let centerY = centerTop + 88;
-    const centerLines = [`Mệnh ${chart.birthElement} - ${chart.bureau.label}`, `Phạm vi: ${viewScopeLabel(chart)}`, ...fortuneRows(chart).map(([label, value]) => `${label}: ${value}`)];
-    centerLines.forEach((line) => { centerY = textBlock(page, line, centerX + 22, centerY, centerWidth - 44, 10.5, 14, 400, WHITE) + 5; });
+    const middle = centerX + centerWidth / 2;
+    rectElement(page, centerX, centerTop, centerWidth, centerHeight, RED_DARK, null, 0, 10);
+    rectElement(page, centerX + 6, centerTop + 6, centerWidth - 12, centerHeight - 12, null, "#b5545c", 0.7, 7);
+    centeredText(page, "Lá số Tử Vi", middle, centerTop + 38, 13, 700, "#ffd98a", "H2");
+    const name = chart.input.fullName || "Người xem";
+    centeredText(page, name, middle, centerTop + 68, shrinkToWidth(name, centerWidth - 50, 24, 700, 12), 700, WHITE, "P");
+    rectElement(page, middle - 16, centerTop + 80, 32, 2, GOLD, null, 0, 1);
+    const rows = [
+        ["Dương lịch", formatDate(chart.normalized.solar)],
+        ["Âm lịch", `${formatLunar(chart.normalized.lunar)}, năm ${chart.normalized.yearCanChi}`],
+        ["Giờ sinh", chart.normalized.timeDisplay || chart.normalized.adjustedTime],
+        ["Mệnh và Cục", `${chart.birthElement}, ${chart.bureau.label}`],
+        ["Phạm vi", viewScopeLabel(chart)],
+        ...fortuneRows(chart)
+    ];
+    const rowHeight = Math.min(17, (centerHeight - 116) / rows.length);
+    rows.forEach(([label, value], index) => {
+        const baseline = centerTop + 104 + index * rowHeight;
+        rightText(page, label, middle - 48, baseline, 9.5, 400, "#eebcc0");
+        textElement(page, value, middle - 36, baseline, shrinkToWidth(value, centerWidth / 2 + 18, 9.8, 700, 7), 700, WHITE, "P");
+    });
+    chart.palaces.forEach((palace) => {
+        const position = GRID_POSITION[palace.id];
+        drawTuviPalaceCell(page, chart, palace, margin + position.column * (cellWidth + gap), gridTop + position.row * (cellHeight + gap), cellWidth, cellHeight);
+    });
+    let legendX = page.widthPt / 2 - 95;
+    [["Sao tốt", INK], ["Sao xấu", RED], ["Tứ Hóa, sao lưu", GOLD_DARK]].forEach(([label, color]) => {
+        rectElement(page, legendX, page.heightPt - 18.5, 5, 5, color, null, 0, 2.5);
+        textElement(page, label, legendX + 9, page.heightPt - 13, 8, 400, MUTED, "P");
+        legendX += measurePdfText(label, 8, 400) + 26;
+    });
     return page;
 }
 
 function buildTuviChartDetailPages(chart) {
     const pages = [];
-    const bottom = PAGE_PORTRAIT.heightPt - 52;
+    const gap = 12;
+    const width = (PAGE_PORTRAIT.widthPt - PAGE_MARGIN * 2 - gap) / 2;
+    const inner = width - 28;
+    const bottom = PAGE_PORTRAIT.heightPt - 56;
+    const cards = chart.palaces.map((palace) => {
+        const stars = starColumns(palace);
+        const lines = [
+            ["Tứ Hóa", stars.transforms, GOLD_DARK], ["Sao tốt", stars.support, INK], ["Sao xấu", stars.malefic, RED],
+            ["Các vòng", stars.others, MUTED], ["Sao lưu", stars.moving, GOLD_DARK]
+        ].filter(([, list]) => list.length).map(([label, list, color]) => ({ label, color, text: list.join(", ") }));
+        const major = stars.major.map((star) => `${star.name}${star.brightness ? ` (${star.brightness})` : ""}`).join(", ") || "Vô chính diệu";
+        const height = 54 + lines.reduce((sum, line) => sum + wrapPdfText(line.text, inner - 48, 9.5, 400).length * 13 + 3, 0) + 8;
+        return { palace, lines, major, height };
+    });
     let page;
     let y;
-    function startPage() {
-        page = newTextPage("portrait");
-        page.bookmark = pages.length ? "Chi tiết sao - tiếp theo" : "Chi tiết sao trên lá số";
-        y = selectableHeader(page, "Chi tiết sao trên lá số", pages.length ? "Tiếp theo" : "Đối chiếu với sơ đồ 12 cung");
-        pages.push(page);
-    }
-    startPage();
-    for (const palace of chart.palaces) {
-        const major = palace.stars.filter((item) => item.group === "major").map((item) => `${item.name}${item.brightness ? ` (${item.brightness})` : ""}`).join(" · ") || "Vô chính diệu";
-        const transforms = palace.stars.filter((item) => item.group === "transform").map((item) => item.name).join(" · ");
-        const natal = palace.stars.filter((item) => !["major", "transform"].includes(item.group)).map((item) => item.name).join(" · ");
-        const moving = [...palace.annualStars, ...palace.monthlyStars].map((item) => item.name).join(" · ");
-        const detailLines = [
-            `Chính tinh: ${major}`,
-            transforms ? `Tứ hóa: ${transforms}` : "",
-            natal ? `Phụ tinh: ${natal}` : "",
-            moving ? `Sao lưu: ${moving}` : ""
-        ].filter(Boolean);
-        const height = 34 + detailLines.reduce((sum, line) => sum + wrapPdfText(line, page.widthPt - 124, 11.5, 400).length * 16, 0) + 14;
-        if (y + height > bottom) startPage();
-        rectElement(page, 48, y, page.widthPt - 96, height, "#ffffff", LINE, 0.7);
-        textElement(page, `${palace.name}${palace.isBody ? " - Thân" : ""} tại ${palace.branch}`, 62, y + 22, 14, 700, RED_DARK, "H3");
-        let detailY = y + 35;
-        detailLines.forEach((line) => {
-            detailY = textBlock(page, line, 62, detailY, page.widthPt - 124, 11.5, 16, 400, INK) + 3;
+    for (let index = 0; index < cards.length; index += 2) {
+        const pair = cards.slice(index, index + 2);
+        const height = Math.max(...pair.map((card) => card.height));
+        if (!page || y + height > bottom) {
+            page = newTextPage("portrait");
+            page.bookmark = pages.length ? "Chi tiết sao - tiếp theo" : "Chi tiết sao trên lá số";
+            if (!pages.length) page.contents = ["Chi tiết sao"];
+            y = tuviPageTitle(page, pages.length ? "Chi tiết sao - tiếp theo" : "Chi tiết sao trên lá số");
+            pages.push(page);
+        }
+        pair.forEach((card, column) => {
+            const x = PAGE_MARGIN + column * (width + gap);
+            const isLife = card.palace.id === chart.lifePalace;
+            rectElement(page, x, y, width, height, isLife ? RED_SOFT : WHITE, isLife ? "#e3aab0" : LINE, 0.8, 9);
+            textElement(page, `${card.palace.name} tại ${card.palace.branch}`, x + 14, y + 22, 12.5, 700, RED, "H3");
+            if (card.palace.isBody) pillElement(page, "Thân", x + width - 12, y + 11, GOLD, INK, 7.5);
+            textElement(page, card.major, x + 14, y + 39, shrinkToWidth(card.major, inner, 10.5, 700, 8), 700, INK, "P");
+            let top = y + 48;
+            card.lines.forEach((line) => {
+                textElement(page, line.label, x + 14, top + 9.5, 8.5, 400, MUTED, "P");
+                top = textBlock(page, line.text, x + 62, top, inner - 48, 9.5, 13, 400, line.color, "P") + 3;
+            });
         });
-        y += height + 8;
+        y += height + gap;
     }
     return pages;
 }
@@ -1392,91 +1652,148 @@ function buildTuviChartDetailPages(chart) {
 function buildTuviInterpretationPages(chart, selectedTopics) {
     const pages = [];
     const order = topicOrder(chart).filter((topic) => selectedTopics.includes(topic));
-    const bottom = PAGE_PORTRAIT.heightPt - 52;
+    const bottom = PAGE_PORTRAIT.heightPt - 58;
+    const topStart = 62;
+    const textX = PAGE_MARGIN + 140;
+    const textWidth = PAGE_PORTRAIT.widthPt - PAGE_MARGIN - textX;
+    const titleWidth = 122;
+    const freshPageTopics = new Set(["Tổng quan", "12 cung"]);
     let page = null;
     let y = 0;
-    let currentTopic = "";
-    function startPage(topic, subtitle = "") {
+
+    function startPage(topic) {
         page = newTextPage("portrait");
-        page.bookmark = subtitle || topic || "Luận giải chi tiết";
-        y = selectableHeader(page, "Luận giải chi tiết", subtitle || viewScopeLabel(chart));
-        if (topic) {
-            textElement(page, topic, 48, y + 17, 17, 700, RED, "H2");
-            lineElement(page, 48, y + 27, page.widthPt - 48, y + 27, LINE, 0.7);
-            y += 45;
-        }
+        page.bookmark = topic;
+        textElement(page, "Luận giải chi tiết", PAGE_MARGIN, 36, 8.5, 400, MUTED, "Artifact");
+        const label = topic;
+        textElement(page, label, page.widthPt - PAGE_MARGIN - measurePdfText(label, 8.5, 700), 36, 8.5, 700, RED, "Artifact");
+        y = topStart;
         pages.push(page);
     }
-    function ensureSpace(required, topic, itemTitle = "") {
-        if (!page || y + required > bottom) startPage(topic, itemTitle ? `${topic} - ${itemTitle}` : topic);
+
+    function drawTopic(topic) {
+        rectElement(page, PAGE_MARGIN, y, 30, 3, GOLD, null, 0, 1.5);
+        textElement(page, topic, PAGE_MARGIN, y + 32, 25, 700, RED, "H2");
+        page.contents = [...(page.contents || []), topic];
+        y += 56;
     }
-    function drawItemTitle(title, topic, continued = false) {
-        ensureSpace(45, topic, title);
-        const label = continued ? `${title} - tiếp theo` : title;
-        textBlock(page, label, 48, y, page.widthPt - 96, 14, 18, 700, RED_DARK, "H3");
-        y += wrapPdfText(label, page.widthPt - 96, 14, 700).length * 18 + 8;
-    }
-    function drawParagraph(paragraph, topic, itemTitle) {
-        let lines = wrapPdfText(paragraph, page.widthPt - 96, PDF_BODY_FONT_SIZE, 400);
-        let continuation = false;
-        while (lines.length) {
-            let available = Math.floor((bottom - y) / PDF_BODY_LINE_HEIGHT);
-            if (available < 2) {
-                startPage(topic, `${topic} - ${itemTitle}`);
-                drawItemTitle(itemTitle, topic, true);
-                continuation = true;
-                available = Math.floor((bottom - y) / PDF_BODY_LINE_HEIGHT);
-            }
-            const take = Math.min(lines.length, available);
-            const part = lines.splice(0, take);
-            const group = nextSemanticGroup(page);
-            part.forEach((line, index) => textElement(page, line, 48, y + PDF_BODY_FONT_SIZE + index * PDF_BODY_LINE_HEIGHT, PDF_BODY_FONT_SIZE, 400, INK, "P", group));
-            y += part.length * PDF_BODY_LINE_HEIGHT + 10;
-            if (lines.length && !continuation) continuation = true;
+
+    // Cột trái: tên mục, kèm chính tinh hoặc cung của mục đó.
+    function sideNotes(item) {
+        const palaceMatch = /^palace-(\d+)$/.exec(item.id || "");
+        const palace = palaceMatch ? chart.palaces.find((entry) => entry.id === Number(palaceMatch[1])) : null;
+        if (palace) {
+            const major = palace.stars.filter((star) => star.group === "major").map((star) => star.name);
+            return [[major.join(", ") || "Vô chính diệu", RED_DARK], [`${palace.decadeStart}-${palace.decadeEnd} tuổi`, MUTED]];
         }
+        const decadeMatch = /^Đại hạn (\d+)-/.exec(item.title);
+        const decade = decadeMatch ? chart.palaces.find((entry) => entry.decadeStart === Number(decadeMatch[1])) : null;
+        if (decade) return [[`Cung ${decade.name}`, RED_DARK], ...(decade.id === chart.analysis.activeDecadePalaceId ? [["Đại hạn hiện tại", GOLD_DARK]] : [])];
+        return [];
     }
+
+    function drawSide(item, continued) {
+        let top = textBlock(page, item.title, PAGE_MARGIN, y - 1, titleWidth, 12.5, 16.5, 700, INK, "H3");
+        if (continued) return textBlock(page, "tiếp theo", PAGE_MARGIN, top, titleWidth, 9.5, 13, 400, MUTED, "P");
+        sideNotes(item).forEach(([note, color]) => { top = textBlock(page, note, PAGE_MARGIN, top + 2, titleWidth, 9.5, 13, 400, color, "P"); });
+        return top;
+    }
+
+    const sideHeight = (item) => wrapPdfText(item.title, titleWidth, 12.5, 700).length * 16.5 + sideNotes(item).reduce((sum, [note]) => sum + wrapPdfText(note, titleWidth, 9.5, 400).length * 13 + 2, 0);
+    // Đoạn dài hơn một trang mới phải tách theo câu, còn lại giữ nguyên đoạn.
+    const fitParagraph = (paragraph) => {
+        const limit = Math.floor((bottom - topStart - 20) / PDF_BODY_LINE_HEIGHT);
+        if (wrapPdfText(paragraph, textWidth, PDF_BODY_FONT_SIZE).length <= limit) return [paragraph];
+        const parts = [];
+        sentenceUnits(paragraph).forEach((sentence) => {
+            const candidate = parts.length ? `${parts[parts.length - 1]} ${sentence}` : sentence;
+            if (parts.length && wrapPdfText(candidate, textWidth, PDF_BODY_FONT_SIZE).length <= limit) parts[parts.length - 1] = candidate;
+            else parts.push(sentence);
+        });
+        return parts;
+    };
+
+    function drawItem(item, topic, first) {
+        const timeline = item.id === "overview-timeline";
+        const blocks = itemParagraphs(item).flatMap(fitParagraph).map((paragraph) => {
+            const milestone = timeline ? /^(\d+-\d+ tuổi) \(([^)]+)\): (.+)$/su.exec(paragraph) : null;
+            if (!milestone) return { lines: wrapPdfText(paragraph, textWidth, PDF_BODY_FONT_SIZE), height: wrapPdfText(paragraph, textWidth, PDF_BODY_FONT_SIZE).length * PDF_BODY_LINE_HEIGHT };
+            const lines = wrapPdfText(sentenceCase(milestone[3]), textWidth - 20, PDF_BODY_FONT_SIZE);
+            return { milestone, lines, height: 19 + lines.length * PDF_BODY_LINE_HEIGHT };
+        });
+        if (!first) {
+            if (y + 26 + Math.max(sideHeight(item), blocks[0].height) > bottom) startPage(topic);
+            else {
+                lineElement(page, PAGE_MARGIN, y + 6, PAGE_PORTRAIT.widthPt - PAGE_MARGIN, y + 6, LINE, 0.7);
+                y += 24;
+            }
+        }
+        let sideBottom = drawSide(item, false);
+        blocks.forEach((block, index) => {
+            if (index && y + block.height > bottom) {
+                startPage(topic);
+                sideBottom = drawSide(item, true);
+            }
+            let textTop = y;
+            let x = textX;
+            if (block.milestone) {
+                x += 20;
+                if (blocks[index + 1] && y + block.height + 9 + blocks[index + 1].height <= bottom) lineElement(page, textX + 4, y + 8, textX + 4, y + block.height + 16, "#e9b9bd", 1);
+                rectElement(page, textX, y + 3, 8, 8, RED, null, 0, 4);
+                textElement(page, block.milestone[1], x, y + 11, 12, 700, RED, "P");
+                textElement(page, sentenceCase(block.milestone[2]), x + measurePdfText(block.milestone[1], 12, 700) + 8, y + 11, 10.5, 400, MUTED, "P");
+                textTop += 19;
+            }
+            const group = nextSemanticGroup(page);
+            block.lines.forEach((line, row) => textElement(page, line, x, textTop + PDF_BODY_FONT_SIZE - 1 + row * PDF_BODY_LINE_HEIGHT, PDF_BODY_FONT_SIZE, 400, INK, "P", group));
+            y += block.height + 9;
+        });
+        y = Math.max(y, sideBottom + 6);
+    }
+
     for (const topic of order) {
         const items = [...(topic === "Tổng quan" ? chart.wholePersonInterpretations || [] : []), ...chart.interpretations.filter((item) => item.topic === topic)];
         if (!items.length) continue;
-        if (!page) {
-            startPage(topic);
-            currentTopic = topic;
-        } else if (currentTopic !== topic) {
-            if (y + 70 > bottom) startPage(topic);
-            else {
-                textElement(page, topic, 48, y + 17, 17, 700, RED, "H2");
-                lineElement(page, 48, y + 27, page.widthPt - 48, y + 27, LINE, 0.7);
-                y += 45;
-            }
-            currentTopic = topic;
-        }
-        for (const item of items) {
-            drawItemTitle(item.title, topic, false);
-            for (const paragraph of itemParagraphs(item)) drawParagraph(paragraph, topic, item.title);
-            y += 8;
-        }
+        if (!page || freshPageTopics.has(topic) || y + 230 > bottom) startPage(topic);
+        else y += 26;
+        drawTopic(topic);
+        items.forEach((item, index) => drawItem(item, topic, index === 0));
     }
     return pages;
 }
 
+function sentenceCase(value) {
+    return `${value.charAt(0).toLocaleUpperCase("vi")}${value.slice(1)}`;
+}
+
 function buildTuviComparisonPages(comparison) {
     const pages = [];
-    let page = newTextPage("portrait");
-    let y = selectableHeader(page, "So sánh hai khung giờ sinh", `${comparison.labelA} và ${comparison.labelB}`);
-    pages.push(page);
-    const bottom = page.heightPt - 52;
+    const columns = [PAGE_MARGIN, PAGE_MARGIN + 133, PAGE_MARGIN + 313];
+    const widths = [112, 162, 170];
+    const bottom = PAGE_PORTRAIT.heightPt - 58;
+    let page;
+    let y;
+    function startPage() {
+        page = newTextPage("portrait");
+        page.bookmark = "So sánh hai khung giờ sinh";
+        if (!pages.length) page.contents = ["So sánh giờ sinh"];
+        y = tuviPageTitle(page, "So sánh hai khung giờ sinh", `${comparison.changedCount} mục khác nhau, đánh dấu bằng chấm đỏ`);
+        pages.push(page);
+        rectElement(page, PAGE_MARGIN, y, page.widthPt - PAGE_MARGIN * 2, 28, RED, null, 0, 7);
+        ["Hạng mục", comparison.labelA, comparison.labelB].forEach((label, index) => textElement(page, label, columns[index] + 12, y + 18, 10.5, 700, WHITE, "P"));
+        y += 34;
+    }
+    startPage();
     for (const row of comparison.rows) {
-        const text = `${row.label}: ${comparison.labelA} - ${row.valueA}; ${comparison.labelB} - ${row.valueB}.`;
-        const lines = wrapPdfText(text, page.widthPt - 124, 11.5, row.changed ? 700 : 400);
-        const height = 18 + lines.length * 16;
-        if (y + height > bottom) {
-            page = newTextPage("portrait");
-            y = selectableHeader(page, "So sánh hai khung giờ sinh", "Tiếp theo");
-            pages.push(page);
-        }
-        rectElement(page, 48, y, page.widthPt - 96, height, row.changed ? RED_SOFT : "#ffffff", row.changed ? "#e3aab0" : LINE, 0.7);
-        textBlock(page, text, 62, y + 9, page.widthPt - 124, 11.5, 16, row.changed ? 700 : 400, row.changed ? RED_DARK : INK);
-        y += height + 7;
+        const cells = [row.label, row.valueA, row.valueB].map((value, index) => wrapPdfText(value, widths[index] - 12, 11, index && !row.changed ? 400 : 700));
+        const height = Math.max(...cells.map((lines) => lines.length)) * 15.5 + 14;
+        if (y + height > bottom) startPage();
+        if (row.changed) rectElement(page, PAGE_MARGIN, y + height / 2 - 2.5, 5, 5, RED, null, 0, 2.5);
+        [row.label, row.valueA, row.valueB].forEach((value, index) => {
+            textBlock(page, value, columns[index] + 12, y + 7, widths[index] - 12, 11, 15.5, index && !row.changed ? 400 : 700, index ? (row.changed ? RED_DARK : INK) : INK, "P");
+        });
+        lineElement(page, PAGE_MARGIN, y + height, page.widthPt - PAGE_MARGIN, y + height, LINE, 0.6);
+        y += height;
     }
     return pages;
 }
@@ -1485,12 +1802,14 @@ function buildTuviSelectablePages(chart, exportOptions) {
     const options = normalizeExportOptions(chart, exportOptions);
     const pages = [];
     if (options.cover) pages.push(buildTuviCoverPage(chart));
-    if (options.overview) pages.push(buildTuviOverviewPage(chart));
+    const overview = options.overview ? buildTuviOverviewPage(chart) : null;
+    if (overview) pages.push(overview);
     if (options.chart) pages.push(buildTuviChartPage(chart), ...buildTuviChartDetailPages(chart));
     const detailedTopics = options.overview ? ["Tổng quan", ...options.topics] : options.topics;
     pages.push(...buildTuviInterpretationPages(chart, detailedTopics));
     if (options.comparison) pages.push(...buildTuviComparisonPages(options.comparison));
     if (pages.length > MAX_PDF_PAGES) throw new Error(`Báo cáo có ${pages.length} trang, vượt giới hạn ${MAX_PDF_PAGES} trang A4.`);
+    if (overview) fillTuviContents(overview, pages);
     pages.forEach((page, index) => { if (!(options.cover && index === 0)) tuviFooter(page, chart, index + 1, pages.length); });
     return pages;
 }
@@ -1656,6 +1975,7 @@ function buildAstrologySelectablePages(chart, chartCanvas, options = {}) {
 
 async function downloadAstrologyPdf(chart, chartCanvas, options = {}) {
     await Promise.all([ensureFontsReady(), ensureBrandLogoReady()]);
+    prepareEmbeddedFonts();
     const pages = buildAstrologySelectablePages(chart, chartCanvas, options);
     const blob = await buildSelectablePdfBlob(pages, { title: "Bản đồ sao cá nhân", author: "MXiao Huyền Học", subject: "Báo cáo Bản đồ sao cá nhân", keywords: "Bản đồ sao, Natal Chart, Chiêm tinh Tây phương" });
     const url = URL.createObjectURL(blob);
@@ -1842,6 +2162,7 @@ function buildNumerologySelectablePages(profile, narrative, options = {}) {
 
 async function downloadNumerologyPdf(profile, narrative, options = {}) {
     await Promise.all([ensureFontsReady(), ensureBrandLogoReady()]);
+    prepareEmbeddedFonts();
     const pages = buildNumerologySelectablePages(profile, narrative, options);
     const blob = await buildSelectablePdfBlob(pages, { title: "Báo cáo Thần số học cá nhân", author: "MXiao Huyền Học", subject: "Báo cáo Thần số học Pythagoras", keywords: "Thần số học, Pythagoras, biểu đồ ngày sinh, năm cá nhân" });
     const url = URL.createObjectURL(blob);

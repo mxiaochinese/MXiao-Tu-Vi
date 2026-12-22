@@ -465,7 +465,7 @@
     if (chartA.analysis.activeDecadeLabel) rows.splice(rows.length - 1, 0, [`Đại vận năm ${chartA.input.viewYear}`, chartA.analysis.activeDecadeLabel, chartB.analysis.activeDecadeLabel]);
     if (chartA.analysis.minorFortuneLabel) rows.splice(rows.length - 1, 0, ["Tiểu hạn", chartA.analysis.minorFortuneLabel, chartB.analysis.minorFortuneLabel]);
     if (chartA.analysis.monthlyLabel) rows.splice(rows.length - 1, 0, ["Lưu nguyệt", chartA.analysis.monthlyLabel, chartB.analysis.monthlyLabel]);
-    const normalizedRows = rows.map(([label, valueA, valueB]) => ({ label, valueA, valueB, changed: valueA !== valueB || label === "Vị trí 14 chính tinh" }));
+    const normalizedRows = rows.map(([label, valueA, valueB]) => ({ label, valueA, valueB, changed: valueA !== valueB || (label === "Vị trí 14 chính tinh" && movedMajor > 0) }));
     return {
       labelA: `Giờ ${BRANCH_LABELS[branchA]} (${branchRange(branchA)})`,
       labelB: `Giờ ${BRANCH_LABELS[branchB]} (${branchRange(branchB)})`,
