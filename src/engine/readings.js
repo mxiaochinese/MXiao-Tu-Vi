@@ -56,7 +56,7 @@ exports.STAR_PALACE = {
         "Vũ Khúc ở Phúc Đức, cả đời bận rộn, khó ngồi yên. Về già mới được nghỉ ngơi, có của để dành.",
         "Vũ Khúc ở Điền Trạch, giữ được nhà đất, có khả năng mua thêm. Của cha mẹ để lại nếu có thì biết làm cho tăng lên.",
         "Vũ Khúc ở Quan Lộc, hợp tài chính, ngân hàng, kinh doanh, cơ khí, quân sự. Thăng tiến nhờ thành tích thật.",
-        "Vũ Khúc ở Nô Bộc, bạn ít nhưng đáng tin. Người dưới quyền làm được việc, quan hệ thiên về công việc.",
+        "Vũ Khúc ở Nô Bộc, quen ít người nhưng đều đáng tin. Người dưới quyền làm được việc, quan hệ thiên về công việc.",
         "Vũ Khúc ở Thiên Di, đi xa làm ăn có tiền. Ra ngoài thẳng thắn, không khéo nói, cần mềm mỏng hơn.",
         "Vũ Khúc ở Tật Ách, thể chất khỏe, chịu đựng tốt. Cần để ý phổi, đường hô hấp và chấn thương tay chân.",
         "Vũ Khúc ở Tài Bạch, sao tài tinh ở đúng cung, có số giàu. Biết tính toán, giữ được tiền, làm ăn lâu dài thì có tích lũy lớn.",
@@ -221,61 +221,10 @@ exports.EMPTY_PALACE = byPalace([
     "Huynh Đệ vô chính diệu, anh chị em ít hoặc ít gần gũi. Có việc mới tìm đến nhau."
 ]);
 
-exports.STAR_BORROW = {
-    "tu-vi": "{opp} có Tử Vi chiếu về, thêm uy tín và quý nhân.",
-    "liem-trinh": "{opp} có Liêm Trinh chiếu về, thêm phần cứng rắn, dễ có tranh chấp.",
-    "thien-dong": "{opp} có Thiên Đồng chiếu về, thêm phúc, mọi việc bớt căng.",
-    "vu-khuc": "{opp} có Vũ Khúc chiếu về, thêm tính quyết đoán và cơ hội tiền bạc.",
-    "thai-duong": "{opp} có Thái Dương chiếu về, thêm danh tiếng và sự rộng rãi.",
-    "thien-co": "{opp} có Thiên Cơ chiếu về, thêm mưu trí nhưng cũng thêm thay đổi.",
-    "thien-phu": "{opp} có Thiên Phủ chiếu về, thêm sự ổn định và của cải.",
-    "thai-am": "{opp} có Thái Âm chiếu về, thêm sự khéo léo và tích lũy.",
-    "tham-lang": "{opp} có Tham Lang chiếu về, thêm giao thiệp và ham muốn.",
-    "cu-mon": "{opp} có Cự Môn chiếu về, dễ có thị phi, cần giữ lời.",
-    "thien-tuong": "{opp} có Thiên Tướng chiếu về, thêm người giúp đỡ.",
-    "thien-luong": "{opp} có Thiên Lương chiếu về, thêm sự che chở của người lớn tuổi.",
-    "that-sat": "{opp} có Thất Sát chiếu về, thêm biến động và áp lực.",
-    "pha-quan": "{opp} có Phá Quân chiếu về, hay thay đổi, khó giữ nguyên lâu."
-};
-
-exports.STAR_BRIGHT = {
-    "tu-vi": "Tử Vi sáng, uy quyền và quý nhân đều có thực lực.",
-    "liem-trinh": "Liêm Trinh sáng, giữ được sự liêm chính, cứng rắn đúng chỗ.",
-    "thien-dong": "Thiên Đồng sáng, phúc lộc tốt, ít sóng gió.",
-    "vu-khuc": "Vũ Khúc sáng, làm ăn có kết quả, giữ được của.",
-    "thai-duong": "Thái Dương sáng, danh tiếng tốt, công sức được ghi nhận.",
-    "thien-co": "Thiên Cơ sáng, tính toán chính xác, thay đổi theo hướng tốt.",
-    "thien-phu": "Thiên Phủ sáng, tài lộc vững, giữ của tốt.",
-    "thai-am": "Thái Âm sáng, tiền tài và nhà đất đều thuận.",
-    "tham-lang": "Tham Lang sáng, tài năng dùng đúng chỗ, dễ gặp thời.",
-    "cu-mon": "Cự Môn sáng, lời nói có trọng lượng, thị phi giảm.",
-    "thien-tuong": "Thiên Tướng sáng, được tin dùng, có người nâng đỡ.",
-    "thien-luong": "Thiên Lương sáng, phúc thọ tốt, gặp khó có người giải.",
-    "that-sat": "Thất Sát sáng, có uy, quyết đoán đúng lúc, dễ lập công.",
-    "pha-quan": "Phá Quân sáng, thay đổi đem lại kết quả tốt hơn trước."
-};
-
-exports.STAR_DIM = {
-    "tu-vi": "Tử Vi không sáng, có chí nhưng thiếu người phò tá, phải tự lo nhiều.",
-    "liem-trinh": "Liêm Trinh hãm, dễ nóng giận, tranh chấp và vướng giấy tờ pháp lý.",
-    "thien-dong": "Thiên Đồng hãm, hay thay đổi, thiếu quyết tâm, phúc giảm.",
-    "vu-khuc": "Vũ Khúc hãm, làm nhiều nhưng khó giữ tiền, tính cứng nhắc.",
-    "thai-duong": "Thái Dương hãm, vất vả, công nhiều mà ít được ghi nhận.",
-    "thien-co": "Thiên Cơ hãm, tính nhiều mà quyết chậm, hay lỡ cơ hội.",
-    "thien-phu": "Thiên Phủ yếu, giữ của kém hơn, hay lo thiếu.",
-    "thai-am": "Thái Âm hãm, tiền khó tụ, hay buồn lo.",
-    "tham-lang": "Tham Lang hãm, dễ ham vui, bỏ dở việc chính.",
-    "cu-mon": "Cự Môn hãm, nhiều thị phi, nói đúng vẫn dễ mất lòng.",
-    "thien-tuong": "Thiên Tướng hãm, cả nể, dễ chịu thiệt vì người khác.",
-    "thien-luong": "Thiên Lương hãm, lo việc người nhiều, uy tín giảm.",
-    "that-sat": "Thất Sát hãm, nóng vội, dễ thất bại hoặc bị thương vì liều.",
-    "pha-quan": "Phá Quân hãm, hao tán nhiều, thay đổi hay gặp thất bại lúc đầu."
-};
-
 exports.TRANSFORM_PALACE = {
     "Hóa Lộc": byPalace(["Có Hóa Lộc, được nhiều người quý, tài lộc theo mình suốt đời.", "Có Hóa Lộc, được cha mẹ hoặc cấp trên giúp vốn, giúp việc.", "Có Hóa Lộc, đời sống sung túc, được hưởng thụ.", "Có Hóa Lộc, mua bán nhà đất có lời.", "Có Hóa Lộc, công việc đem lại thu nhập tốt, làm nghề nào cũng ra tiền.", "Có Hóa Lộc, nhờ bạn bè, đối tác mà có tiền.", "Có Hóa Lộc, đi xa có lộc, kiếm tiền bên ngoài dễ hơn ở nhà.", "Có Hóa Lộc, sức khỏe tốt, có bệnh cũng nhẹ. Dễ tăng cân.", "Có Hóa Lộc, tiền bạc dồi dào, có hơn một nguồn thu.", "Có Hóa Lộc, con cái đem lại may mắn, có con rồi làm ăn khá lên.", "Có Hóa Lộc, được nhờ vợ hoặc chồng, cưới xong khá hơn.", "Có Hóa Lộc, anh chị em khá giả, giúp được mình."]),
     "Hóa Quyền": byPalace(["Có Hóa Quyền, tính cứng, có tài chỉ huy, dễ nắm quyền.", "Có Hóa Quyền, cha mẹ quyết đoán, can thiệp nhiều vào việc của con.", "Có Hóa Quyền, tự đòi hỏi cao, khó nghỉ ngơi.", "Có Hóa Quyền, có quyền quyết định nhà đất trong gia đình.", "Có Hóa Quyền, dễ lên chức, nắm quyền thực tế trong công việc.", "Có Hóa Quyền, quen người có thế lực, cũng dễ bị họ lấn át.", "Có Hóa Quyền, ra ngoài có tiếng nói, được giao việc lớn.", "Có Hóa Quyền, sức mạnh nhưng dễ làm quá sức.", "Có Hóa Quyền, nắm được tiền, hợp tự kinh doanh.", "Có Hóa Quyền, con mạnh mẽ, có tài, khó bảo.", "Có Hóa Quyền, người phối ngẫu giỏi và nắm quyền trong nhà.", "Có Hóa Quyền, anh chị em có người nắm quyền, muốn mình theo ý."]),
-    "Hóa Khoa": byPalace(["Có Hóa Khoa, học hành thi cử tốt, có danh tiếng, gặp nạn được giải.", "Có Hóa Khoa, cha mẹ có học, coi trọng việc học của con.", "Có Hóa Khoa, tinh thần thanh thản, có người trong họ đỗ đạt.", "Có Hóa Khoa, giấy tờ nhà đất rõ ràng, nơi ở văn minh.", "Có Hóa Khoa, có bằng cấp, uy tín nghề nghiệp tốt.", "Có Hóa Khoa, bạn bè có học thức, giúp bằng lời khuyên đúng.", "Có Hóa Khoa, ra ngoài có tiếng tốt, được giới thiệu.", "Có Hóa Khoa, là sao giải, có bệnh gặp thầy giỏi.", "Có Hóa Khoa, tiền đến từ chuyên môn, ổn định.", "Có Hóa Khoa, con học giỏi, có thành tích.", "Có Hóa Khoa, người phối ngẫu có học, cư xử đúng mực.", "Có Hóa Khoa, anh chị em có người học giỏi, thành danh."]),
+    "Hóa Khoa": byPalace(["Có Hóa Khoa, học hành thi cử tốt, có danh tiếng, gặp nạn được giải.", "Có Hóa Khoa, cha mẹ có học, coi trọng việc học của con.", "Có Hóa Khoa, tinh thần thanh thản, có người trong họ đỗ đạt.", "Có Hóa Khoa, giấy tờ nhà đất rõ ràng, nơi ở văn minh.", "Có Hóa Khoa, có bằng cấp, uy tín nghề nghiệp tốt.", "Có Hóa Khoa, bạn bè có học thức, giúp bằng lời khuyên đúng.", "Có Hóa Khoa, ra ngoài có tiếng tốt, được giới thiệu.", "Có Hóa Khoa, có bệnh gặp thầy giỏi.", "Có Hóa Khoa, tiền đến từ chuyên môn, ổn định.", "Có Hóa Khoa, con học giỏi, có thành tích.", "Có Hóa Khoa, người phối ngẫu có học, cư xử đúng mực.", "Có Hóa Khoa, anh chị em có người học giỏi, thành danh."]),
     "Hóa Kỵ": byPalace(["Có Hóa Kỵ, hay lo nghĩ, dễ bị hiểu lầm, việc hay trắc trở lúc đầu.", "Có Hóa Kỵ, với cha mẹ có khúc mắc lâu ngày, khó nói với nhau.", "Có Hóa Kỵ, tinh thần khó yên, hay tự trách mình.", "Có Hóa Kỵ, nhà đất hay vướng thủ tục, tranh chấp.", "Có Hóa Kỵ, công việc hay thay đổi, bị ganh ghét, làm nhiều lần mới xong.", "Có Hóa Kỵ, hay phiền vì bạn bè, dễ mất tiền khi hợp tác.", "Có Hóa Kỵ, đi xa hay gặp trục trặc, nên chuẩn bị kỹ.", "Có Hóa Kỵ, dễ có bệnh kéo dài, tái phát khi lo nghĩ nhiều.", "Có Hóa Kỵ, tiền hay kẹt, bị nợ khó đòi.", "Có Hóa Kỵ, lo lắng nhiều về con, có con muộn.", "Có Hóa Kỵ, vợ chồng hay hiểu lầm, nên nói rõ mọi chuyện.", "Có Hóa Kỵ, anh chị em có bất hòa, thường vì tiền."])
 };
 
@@ -287,28 +236,6 @@ exports.PAIR_PALACE = [
     { names: ["Thiên Khôi", "Thiên Việt"], tone: "support", lines: byPalace(["Có {s}, hay gặp quý nhân, được người trên nâng đỡ.", "Có {s}, cha mẹ là người mở đường cho mình.", "Có {s}, có duyên gặp thầy tốt, bạn tốt.", "Có {s}, mua nhà gặp người tốt chỉ dẫn.", "Có {s}, được cấp trên để ý, cất nhắc.", "Có {s}, quen được người có vị trí.", "Có {s}, ra ngoài gặp quý nhân.", "Có {s}, có bệnh gặp được thầy giỏi.", "Có {s}, có người giới thiệu mối làm ăn.", "Có {s}, con được thầy cô quý mến, học khá.", "Có {s}, thường nên duyên nhờ người giới thiệu.", "Có {s}, anh chị em có người thành đạt giúp mình."]) },
     { names: ["Văn Xương", "Văn Khúc"], tone: "support", lines: byPalace(["Có {s}, thông minh, học giỏi, có khiếu văn chương nghệ thuật.", "Có {s}, cha mẹ có học, coi trọng giáo dục.", "Có {s}, thích đọc sách, âm nhạc, nghệ thuật.", "Có {s}, nhà cửa trang nhã, có nhiều sách vở.", "Có {s}, hợp nghề viết, dạy, văn phòng, nghệ thuật.", "Có {s}, bạn bè có học thức.", "Có {s}, ra ngoài ăn nói lưu loát, dễ được cảm tình.", "Có {s}, dễ mệt đầu óc, cần nghỉ ngơi.", "Có {s}, kiếm tiền bằng kiến thức, giấy tờ, hợp đồng.", "Có {s}, con thông minh, có năng khiếu.", "Có {s}, người phối ngẫu có học, khéo nói.", "Có {s}, anh chị em học hành tốt."]) }
 ];
-
-exports.STAR_CLAUSE = {
-    "Lộc Tồn": "giữ được tiền, có lộc lâu dài", "Tả Phù": "có người giúp sức", "Hữu Bật": "có người hỗ trợ", "Văn Xương": "lợi về học hành, giấy tờ", "Văn Khúc": "lợi về ăn nói, nghệ thuật", "Thiên Khôi": "có quý nhân bề trên", "Thiên Việt": "có quý nhân giúp đúng lúc", "Thiên Mã": "hay đi lại, thay đổi", "Quốc Ấn": "có chức danh, được tin cậy", "Đào Hoa": "có duyên với người khác phái", "Hồng Loan": "dễ có tin vui về tình cảm, cưới hỏi", "Thiên Hỷ": "có tin vui", "Thiên Giải": "gặp khó được giải", "Địa Giải": "giảm bớt tai họa", "Giải Thần": "hóa giải được bất hòa", "Ân Quang": "được giúp đỡ nhờ ơn nghĩa cũ", "Thiên Quý": "được người khác quý mến", "Thiên Thọ": "bền sức, điềm đạm", "Thiên Phúc": "có phúc che chở", "Thiên Quan": "được người có chức trách giúp", "Thiên Đức": "sống có đức, tránh được điều xấu", "Nguyệt Đức": "tính ôn hòa, bớt xung đột", "Bát Tọa": "vị trí vững", "Tam Thai": "tiến từng bước", "Thai Phụ": "lợi bằng cấp, giấy tờ", "Phong Cáo": "được khen thưởng, công nhận", "Long Trì": "được nể trọng", "Phượng Các": "có khiếu thẩm mỹ", "Hoa Cái": "thích cái đẹp, hơi kiêu", "Đường Phù": "nền nếp, đàng hoàng", "Thiên Tài": "nhanh trí", "Thiên Trù": "có lộc ăn uống", "Thiên Y": "gặp thầy gặp thuốc", "Lưu Niên Văn Tinh": "lợi việc học và viết", "Đẩu Quân": "tính kỹ, nghiêm", "Kình Dương": "dễ xung đột, tranh giành", "Đà La": "việc chậm trễ, dây dưa", "Địa Không": "dễ hụt việc đang tính", "Địa Kiếp": "dễ hao tốn, mất mát bất ngờ", "Hỏa Tinh": "nóng nảy, việc gấp", "Linh Tinh": "bực bội ngấm ngầm", "Thiên Hình": "nghiêm khắc, tránh phạm luật", "Thiên Khốc": "hay buồn phiền", "Thiên Hư": "lo lắng, dễ thất vọng", "Cô Thần": "hay một mình, khó chia sẻ", "Quả Tú": "dễ cô đơn", "Kiếp Sát": "có việc bất ngờ, gấp gáp", "Phá Toái": "hao tốn lặt vặt", "Thiên Không": "việc gần xong dễ hỏng", "Lưu Hà": "dễ gặp rủi ro khi đi lại, sông nước", "Thiên La": "bị ràng buộc, khó bứt ra", "Địa Võng": "vướng trách nhiệm cũ", "Thiên Riêu": "đa nghi, dễ vướng tình cảm phức tạp", "Thiên Sứ": "phải giải quyết việc tồn đọng", "Thiên Thương": "hao sức vì người khác", "Hóa Lộc": "có lộc, có cơ hội kiếm tiền", "Hóa Quyền": "có quyền, nhiều trách nhiệm", "Hóa Khoa": "có danh tiếng, được giải nạn", "Hóa Kỵ": "dễ trắc trở, hiểu lầm", "Thái Tuế": "chú ý lời nói, giấy tờ", "Tang Môn": "dễ có chuyện buồn trong nhà", "Bạch Hổ": "dễ có tranh chấp, thương tích", "Nguyệt": "là nơi tập trung việc của tháng", "Nhật": "là nơi tập trung việc của ngày", "Thời": "là nơi tập trung việc của giờ"
-};
-
-exports.PORTRAIT = {
-    "tu-vi": "Người này có tư cách, tự trọng cao, thích nắm quyền quyết định. Rộng rãi với người dưới, biết lo việc lớn. Nhược điểm là chủ quan, thích được khen, ít chịu nghe góp ý.",
-    "liem-trinh": "Người này thẳng tính, có nguyên tắc, trọng danh dự. Làm việc nghiêm túc, chịu được cạnh tranh. Nhược điểm là nóng, cố chấp, giận lâu và dễ làm mất lòng người khác.",
-    "thien-dong": "Người này tính hiền, dễ gần, được nhiều người quý. Thích thoải mái, không thích tranh giành. Nhược điểm là hay thay đổi, thiếu kiên trì, việc khó dễ bỏ giữa chừng.",
-    "vu-khuc": "Người này thực tế, chăm làm, quyết đoán, giữ lời. Giỏi tính toán và quản lý tiền bạc. Nhược điểm là cứng nhắc, ít tình cảm, nói năng khô khan.",
-    "thai-duong": "Người này nhiệt tình, hào phóng, ngay thẳng, thích giúp người. Có chí tiến thủ và muốn có danh tiếng. Nhược điểm là nóng vội, ôm việc, thích thể hiện.",
-    "thien-co": "Người này thông minh, nhanh trí, khéo tay, giỏi tính toán. Thích học cái mới, biết lo xa. Nhược điểm là nghĩ quá nhiều, hay do dự, dễ thay đổi ý định.",
-    "thien-phu": "Người này điềm đạm, cẩn thận, bao dung, biết giữ của. Được tin cậy, hợp giao việc lâu dài. Nhược điểm là bảo thủ, ngại mạo hiểm, đôi khi tính toán quá kỹ.",
-    "thai-am": "Người này dịu dàng, tinh tế, kín đáo, sống tình cảm. Có khiếu thẩm mỹ, biết chăm lo cho gia đình. Nhược điểm là hay buồn, đa cảm, giận thì để trong lòng.",
-    "tham-lang": "Người này hoạt bát, khéo giao tiếp, nhiều tài lẻ, ham học hỏi. Dễ thích nghi với mọi hoàn cảnh. Nhược điểm là ham vui, tham nhiều việc, thiếu tập trung.",
-    "cu-mon": "Người này có tài ăn nói, giỏi phân tích, nghiên cứu kỹ. Không dễ tin người. Nhược điểm là đa nghi, hay tranh cãi, nói thẳng nên dễ gây mất lòng.",
-    "thien-tuong": "Người này đứng đắn, lịch sự, trung thành, hay giúp đỡ người khác. Làm việc cẩn thận, giữ chữ tín. Nhược điểm là cả nể, thiếu quyết đoán, dễ bị người khác chi phối.",
-    "thien-luong": "Người này nhân hậu, chính trực, chín chắn, thích giúp đỡ và khuyên bảo. Được người khác tôn trọng. Nhược điểm là bảo thủ, hay lo việc người, thích dạy bảo.",
-    "that-sat": "Người này mạnh mẽ, gan dạ, quyết đoán, chịu được áp lực. Thích tự lập, không muốn bị quản. Nhược điểm là nóng nảy, liều lĩnh, ít chia sẻ với người thân.",
-    "pha-quan": "Người này dám nghĩ dám làm, thích đổi mới, không ngại khó. Có sức sáng tạo và khả năng làm lại từ đầu. Nhược điểm là bướng, thiếu kiên nhẫn, làm việc theo cảm hứng."
-};
-exports.EMPTY_PORTRAIT = "Mệnh vô chính diệu, người này linh hoạt, dễ thích nghi, học hỏi nhanh. Tính cách thay đổi theo môi trường và người ở gần. Nhược điểm là thiếu chủ kiến, dễ bị người khác tác động.";
 
 exports.STRESS = {
     "tu-vi": "Gặp khó thường tự mình gánh, không muốn nhờ ai. Nên có người thân tín để bàn bạc trước khi quyết.",
@@ -328,31 +255,8 @@ exports.STRESS = {
 };
 exports.EMPTY_STRESS = "Gặp khó hay hỏi ý kiến nhiều người nên khó quyết. Nên chọn một, hai người đáng tin để nghe theo.";
 
-exports.BODY = {
-    "Mệnh": "Thân cư Mệnh, trước sau tính tình không đổi nhiều. Cuộc đời do mình tự quyết là chính, tốt hay xấu đều rõ rệt.",
-    "Phúc Đức": "Thân cư Phúc Đức, sau ba mươi tuổi chịu ảnh hưởng nhiều của gia đình, dòng họ và phúc phần. Coi trọng sự bình yên hơn danh lợi.",
-    "Quan Lộc": "Thân cư Quan Lộc, sau ba mươi tuổi dồn sức cho sự nghiệp. Công việc thuận thì mọi mặt khác cũng thuận theo.",
-    "Thiên Di": "Thân cư Thiên Di, hay đi xa, làm việc bên ngoài nhiều. Hậu vận chịu ảnh hưởng lớn của môi trường xã hội và nơi sinh sống.",
-    "Tài Bạch": "Thân cư Tài Bạch, sau ba mươi tuổi coi trọng việc kiếm tiền và quản lý tài sản. Các quyết định lớn thường gắn với tiền bạc.",
-    "Phu Thê": "Thân cư Phu Thê, cuộc đời chịu ảnh hưởng lớn của vợ hoặc chồng. Hôn nhân tốt thì hậu vận tốt, nên chọn người kỹ."
-};
-exports.BUREAU = {
-    "same": "Mệnh và Cục cùng hành, bản thân hợp với hoàn cảnh, đời ít trắc trở lớn.",
-    "source-generates-target": "Mệnh sinh Cục, phải bỏ nhiều công sức cho hoàn cảnh và người khác, thành quả đến chậm.",
-    "target-generates-source": "Cục sinh Mệnh, được hoàn cảnh nâng đỡ, gặp khó thường có người giúp. Đây là thế tốt.",
-    "source-controls-target": "Mệnh khắc Cục, phải phấn đấu nhiều nhưng làm chủ được hoàn cảnh.",
-    "target-controls-source": "Cục khắc Mệnh, hoàn cảnh gây nhiều trở ngại, nhất là tuổi trẻ. Càng về sau càng đỡ.",
-    "neutral": "Mệnh và Cục không sinh khắc rõ, tốt xấu do các cung khác quyết định."
-};
-
-exports.BEST = byPalace(["Cung tốt nhất là Mệnh. Bản thân có năng lực, tự lập được, đi đâu làm gì cũng xoay xở tốt.", "Cung tốt nhất là Phụ Mẫu. Được cha mẹ và người trên nâng đỡ, đây là chỗ dựa lâu dài.", "Cung tốt nhất là Phúc Đức. Phúc nhà dày, gặp khó thường qua, hậu vận yên ổn.", "Cung tốt nhất là Điền Trạch. Có số mua được nhà đất và giữ được tài sản.", "Cung tốt nhất là Quan Lộc. Đường sự nghiệp thuận, có chức vụ hoặc uy tín trong nghề.", "Cung tốt nhất là Nô Bộc. Bạn bè, cộng sự giúp đỡ nhiều, hợp làm ăn chung.", "Cung tốt nhất là Thiên Di. Ra ngoài gặp quý nhân, đi xa làm ăn thuận lợi.", "Cung tốt nhất là Tật Ách. Sức khỏe tốt, ít bệnh nặng, gặp nạn dễ qua.", "Cung tốt nhất là Tài Bạch. Đường tiền bạc tốt, kiếm được và có dư.", "Cung tốt nhất là Tử Tức. Con cái ngoan, thành đạt, về già được nhờ.", "Cung tốt nhất là Phu Thê. Hôn nhân tốt, vợ chồng giúp nhau làm ăn.", "Cung tốt nhất là Huynh Đệ. Anh chị em hòa thuận, giúp được nhau."]);
-exports.WORST = byPalace(["Cung yếu nhất là Mệnh. Tuổi trẻ vất vả, phải sửa tính nóng vội hoặc hay lo thì mới khá.", "Cung yếu nhất là Phụ Mẫu. Ít nhờ được cha mẹ, hoặc có bất đồng lâu ngày.", "Cung yếu nhất là Phúc Đức. Hay lo nghĩ, tinh thần khó yên, phải tự vun đắp phúc.", "Cung yếu nhất là Điền Trạch. Nhà đất có trắc trở, mua bán phải cẩn thận giấy tờ.", "Cung yếu nhất là Quan Lộc. Sự nghiệp nhiều thay đổi, thành công đến muộn.", "Cung yếu nhất là Nô Bộc. Dễ bị bạn bè, cấp dưới làm phiền hoặc làm hao tiền.", "Cung yếu nhất là Thiên Di. Ra ngoài hay gặp trở ngại, đi xa cần chuẩn bị kỹ.", "Cung yếu nhất là Tật Ách. Sức khỏe cần giữ gìn, tránh làm quá sức.", "Cung yếu nhất là Tài Bạch. Tiền khó giữ, tránh đầu cơ và cho vay lớn.", "Cung yếu nhất là Tử Tức. Đường con cái chậm hoặc phải lo nhiều.", "Cung yếu nhất là Phu Thê. Tình duyên trắc trở, nên lập gia đình muộn.", "Cung yếu nhất là Huynh Đệ. Anh chị em ít giúp được nhau, dễ bất hòa."]);
-
-exports.JOB = { "tu-vi": "việc quản lý, lãnh đạo", "liem-trinh": "nghề kỷ luật, cạnh tranh", "thien-dong": "dịch vụ, giáo dục, y tế", "vu-khuc": "tài chính, kinh doanh, kỹ thuật", "thai-duong": "việc công, giáo dục, truyền thông", "thien-co": "kế hoạch, công nghệ, tư vấn", "thien-phu": "quản trị, kho quỹ, tài chính", "thai-am": "bất động sản, thiết kế, chăm sóc", "tham-lang": "kinh doanh, ngoại giao, nghệ thuật", "cu-mon": "luật, giảng dạy, bán hàng", "thien-tuong": "hành chính, nhân sự, trợ lý", "thien-luong": "y dược, giáo dục, luật", "that-sat": "quân đội, xây dựng, kinh doanh", "pha-quan": "nghề khai phá, vận tải, xây dựng" };
 exports.MONEY = { "tu-vi": "tiền đến theo chức vụ", "liem-trinh": "tiền đến từ cạnh tranh", "thien-dong": "tiền tăng dần, tiêu dễ dãi", "vu-khuc": "giỏi làm ra tiền và giữ tiền", "thai-duong": "kiếm được nhưng tiêu nhiều", "thien-co": "thu nhập không đều", "thien-phu": "giữ tiền tốt, tích lũy chắc", "thai-am": "tiền vào đều, có của để dành", "tham-lang": "nhiều nguồn thu, chi tiêu cũng lớn", "cu-mon": "kiếm tiền bằng chuyên môn, lời nói", "thien-tuong": "thu nhập ổn định", "thien-luong": "tiền đến chậm nhưng bền", "that-sat": "tiền đến từng đợt", "pha-quan": "tiền vào ra đều lớn" };
 exports.LOVE = { "tu-vi": "tự trọng cao, chọn người có năng lực", "liem-trinh": "yêu mạnh, hay ghen", "thien-dong": "tình cảm, dễ chiều", "vu-khuc": "ít lời, có trách nhiệm", "thai-duong": "rộng rãi, chủ động", "thien-co": "hay lo, hay đoán ý", "thien-phu": "thực tế, coi trọng ổn định", "thai-am": "dịu dàng, kín đáo", "tham-lang": "đào hoa, có duyên", "cu-mon": "hay tranh cãi", "thien-tuong": "đứng đắn, giữ nghĩa", "thien-luong": "chín chắn, hay lo cho nhau", "that-sat": "dứt khoát, nóng tính", "pha-quan": "thất thường, thích đổi mới" };
-exports.BODYSTYLE = { "tu-vi": "sức khá, dễ làm quá sức", "liem-trinh": "nóng trong, khó ngủ", "thien-dong": "bệnh nhẹ, mau khỏi", "vu-khuc": "khỏe, chịu đựng tốt", "thai-duong": "hay mỏi mắt, đau đầu", "thien-co": "thần kinh căng, dễ mất ngủ", "thien-phu": "sức khỏe tốt, dễ tăng cân", "thai-am": "nhạy với thời tiết, giấc ngủ kém", "tham-lang": "dễ yếu vì sinh hoạt thất thường", "cu-mon": "yếu đường tiêu hóa", "thien-tuong": "ít bệnh nặng", "thien-luong": "gặp thầy gặp thuốc", "that-sat": "dễ bị thương, va chạm", "pha-quan": "sức khỏe lên xuống" };
-
 exports.TOPIC = {
     career: {
         "tu-vi": "Có năng lực tổ chức, làm việc có tầm nhìn. Nên phấn đấu lên vị trí quản lý, làm nhân viên lâu thì khó phát huy.",
@@ -414,56 +318,16 @@ exports.TOPIC = {
         "tham-lang": "Khỏe hay yếu do lối sống. Thức khuya, tiệc tùng nhiều thì xuống sức nhanh.",
         "cu-mon": "Hệ tiêu hóa là chỗ yếu. Lo buồn hay làm ăn uống kém đi.",
         "thien-tuong": "Ít bệnh nặng, chủ yếu mệt mỏi do ôm việc của người khác.",
-        "thien-luong": "Có sao giải nên bệnh thường qua. Tuổi thọ tốt.",
+        "thien-luong": "Bệnh thường qua được. Tuổi thọ tốt.",
         "that-sat": "Dễ bị va chạm, thương tích. Ít ốm vặt nhưng khi bệnh thì nặng hơn người.",
         "pha-quan": "Sức khỏe lên xuống theo từng thời kỳ. Làm quá sức thì lâu hồi phục."
     }
 };
 
-exports.RELATED = {
-    career: {
-        "Thiên Di": { good: "Thiên Di tốt, ra ngoài gặp quý nhân, đi xa có lợi cho sự nghiệp.", mixed: "Thiên Di trung bình, đổi chỗ làm có được có mất.", hard: "Thiên Di xấu, chuyển việc hoặc đi xa hay gặp trở ngại, nên tính kỹ." },
-        "Tài Bạch": { good: "Tài Bạch cũng tốt, công việc và tiền bạc đi cùng nhau.", mixed: "Tài Bạch trung bình, thu nhập tương xứng với công sức.", hard: "Tài Bạch yếu, có danh nhưng tiền chưa nhiều." }
-    },
-    money: {
-        "Quan Lộc": { good: "Quan Lộc tốt, nghề nghiệp ổn định nên nguồn thu vững.", mixed: "Quan Lộc trung bình, đổi việc thì thu nhập cũng thay đổi.", hard: "Quan Lộc yếu, công việc trục trặc thường kéo theo thiếu tiền." },
-        "Điền Trạch": { good: "Điền Trạch tốt, nên chuyển tiền thành nhà đất để giữ.", mixed: "Điền Trạch trung bình, mua nhà được nhưng tốn thêm chi phí sửa sang, giấy tờ.", hard: "Điền Trạch yếu, mua bán nhà đất dễ lỗ hoặc vướng thủ tục." }
-    },
-    love: {
-        "Phúc Đức": { good: "Phúc Đức tốt, hôn nhân được phúc nhà che chở.", mixed: "Phúc Đức trung bình, tâm trạng thất thường ảnh hưởng đến tình cảm.", hard: "Phúc Đức yếu, hay buồn phiền, dễ mang chuyện cũ vào hôn nhân." },
-        "Mệnh": { good: "Mệnh tốt, bản thân có sức hút và biết giữ gìn quan hệ.", mixed: "Mệnh có tốt có xấu, tính tình lúc dễ lúc khó.", hard: "Mệnh nhiều sao xấu, tính nóng hoặc cố chấp, cần nhường nhịn hơn." }
-    },
-    family: {
-        "Phụ Mẫu": { good: "Phụ Mẫu tốt, được cha mẹ thương và giúp đỡ.", mixed: "Phụ Mẫu trung bình, với cha mẹ có lúc bất đồng nhưng vẫn quan tâm nhau.", hard: "Phụ Mẫu xấu, xa cách cha mẹ hoặc phải tự lập sớm." },
-        "Huynh Đệ": { good: "Huynh Đệ tốt, anh chị em giúp được nhau.", mixed: "Huynh Đệ trung bình, anh chị em ít qua lại nhưng có việc vẫn có mặt.", hard: "Huynh Đệ xấu, anh chị em dễ bất hòa, khó nhờ cậy." },
-        "Nô Bộc": { good: "Nô Bộc tốt, có bạn bè thân thiết giúp đỡ.", mixed: "Nô Bộc trung bình, bạn bè có người tốt người xấu, nên chọn lọc.", hard: "Nô Bộc xấu, dễ bị bạn bè làm phiền, không nên tin vội." }
-    },
-    health: {
-        "Mệnh": { good: "Mệnh tốt, thể chất bẩm sinh khá.", mixed: "Mệnh trung bình, sức khỏe tùy cách giữ gìn.", hard: "Mệnh nhiều sao xấu, dễ căng thẳng và hao sức." },
-        "Phúc Đức": { good: "Phúc Đức tốt, tinh thần yên ổn, sống thọ.", mixed: "Phúc Đức trung bình, có lúc lo nghĩ nhiều.", hard: "Phúc Đức yếu, hay lo buồn, tinh thần ảnh hưởng đến sức khỏe." }
-    }
-};
-
-exports.VERDICT = {
-    career: { good: "Quan Lộc có {s}, tính chung là tốt. Sự nghiệp thuận, có cơ hội thăng tiến, làm lâu trong một nghề thì có vị trí.", mixed: "Quan Lộc có tốt có xấu. Sự nghiệp có lúc lên lúc xuống, từ trung niên ổn định hơn.", hard: "Quan Lộc gặp {c}, tính chung là vất vả. Công việc hay thay đổi, bị cản trở, sau bốn mươi tuổi mới vững." },
-    money: { good: "Tài Bạch có {s}, tính chung là tốt. Có số giữ được tiền, về sau khá giả.", mixed: "Tài Bạch có tốt có xấu. Tiền đủ dùng, có năm dư có năm thiếu.", hard: "Tài Bạch gặp {c}, tiền khó tụ. Tránh đầu cơ, cho vay và bảo lãnh cho người khác." },
-    love: { good: "Phu Thê có {s}, tính chung là tốt. Gặp được người hợp, hôn nhân bền.", mixed: "Phu Thê có tốt có xấu. Vợ chồng có lúc cãi vã, biết nhường nhau thì ở được lâu dài.", hard: "Phu Thê gặp {c}, tình duyên trắc trở. Mối đầu khó thành, kết hôn muộn thì tốt hơn." },
-    family: { good: "Phúc Đức có {s}, phúc nhà dày. Họ hàng hòa thuận, có người làm nên.", mixed: "Phúc Đức có tốt có xấu. Họ hàng có người giúp được, có người phải lo cho họ.", hard: "Phúc Đức gặp {c}, họ hàng ít nhờ cậy được. Bản thân phải tự lập và tự vun đắp phúc." },
-    health: { good: "Tật Ách có {s}, tính chung là tốt. Ít bệnh nặng, đau ốm mau khỏi.", mixed: "Tật Ách có tốt có xấu. Sức khỏe trung bình, giữ nếp sinh hoạt đều thì ổn.", hard: "Tật Ách gặp {c}, dễ đau ốm hoặc bị thương. Không nên làm quá sức." }
-};
-exports.OVERVIEW_TOPIC = {
-    career: { good: "Đường công danh thuận, lên đều.", mixed: "Sự nghiệp có lên có xuống, trung niên mới vững.", hard: "Sự nghiệp vất vả, thành công muộn." },
-    money: { good: "Tiền bạc khá, có tích lũy.", mixed: "Tiền đủ dùng, có năm dư năm thiếu.", hard: "Tiền khó giữ, dễ hao bất ngờ." },
-    love: { good: "Hôn nhân thuận, vợ chồng giúp nhau.", mixed: "Hôn nhân bình thường, có lúc va chạm.", hard: "Tình duyên trắc trở, nên cưới muộn." },
-    family: { good: "Phúc nhà dày, họ hàng hòa thuận.", mixed: "Họ hàng bình thường, có tốt có xấu.", hard: "Ít nhờ được họ hàng, phải tự lập." }
-};
-
 exports.DECADE_LONG = byPalace(["Giai đoạn thơ ấu, chịu ảnh hưởng chính từ gia đình và người nuôi dạy.", "Giai đoạn này gắn với cha mẹ, việc học và người dạy dỗ. Chưa tự quyết được nhiều, hay bất đồng với người lớn.", "Giai đoạn này chú trọng đời sống tinh thần và chuyện gia đình, dòng họ. Hay suy nghĩ về hướng đi của mình.", "Giai đoạn này có việc nhà cửa như mua, xây, sửa hoặc chuyển chỗ. Dễ phải chi khoản lớn cho nhà đất.", "Giai đoạn này sự nghiệp là chính. Có thay đổi về chức vụ, vai trò hoặc nơi làm việc.", "Giai đoạn này gặp nhiều người, có cộng sự và cấp dưới mới. Tốt xấu phụ thuộc vào việc chọn người.", "Giai đoạn này hay đi xa, đổi chỗ ở hoặc môi trường làm việc. Quan hệ xã hội mở rộng.", "Giai đoạn này cần giữ sức khỏe. Công việc nên giảm bớt, tránh ôm nhiều.", "Giai đoạn này tập trung kiếm tiền và quản lý tài sản. Thu chi đều tăng.", "Giai đoạn này phải lo cho con cái hoặc một công việc gây dựng lâu dài.", "Giai đoạn này có chuyện yêu đương, kết hôn hoặc hợp tác lâu dài. Vợ chồng, đối tác ảnh hưởng lớn đến công việc.", "Giai đoạn này gắn với anh chị em, bạn bè cùng lứa. Có hợp tác và cũng có cạnh tranh."]);
 exports.DECADE_SHORT = byPalace(["Tuổi nhỏ, tính cách hình thành. Chịu ảnh hưởng nhiều của gia đình và người nuôi dạy.", "Lo học hành, còn phụ thuộc cha mẹ. Có lúc bất đồng với người lớn trong nhà.", "Hay suy nghĩ về hướng đi của mình. Có việc liên quan đến gia đình, dòng họ.", "Có việc mua, sửa hoặc chuyển nhà. Bắt đầu tích lũy tài sản, chi khoản lớn.", "Sự nghiệp là chính. Có thay đổi về chức vụ, vai trò hoặc nơi làm việc.", "Có nhiều quan hệ mới. Việc tốt hay xấu phần lớn do chọn cộng sự.", "Hay đi xa, đổi môi trường sống hoặc làm việc. Quan hệ xã hội mở rộng.", "Cần giữ sức khỏe. Nên giảm bớt công việc, không ôm nhiều trách nhiệm.", "Tập trung kiếm tiền và quản lý tài sản. Thu chi đều tăng so với trước.", "Lo cho con cái hoặc một việc gây dựng lâu dài. Phải bỏ nhiều thời gian.", "Có chuyện yêu đương, kết hôn hoặc hợp tác lâu dài. Việc riêng ảnh hưởng đến công việc.", "Gắn với anh chị em, bạn cùng lứa. Có hợp tác làm ăn và cũng có cạnh tranh."]);
 exports.CHILD = { "tu-vi": "Tử Vi: từ nhỏ đã có chủ kiến, tự ái cao, thích được khen.", "liem-trinh": "Liêm Trinh: thẳng tính, hay cãi khi thấy bất công, khó nuôi lúc nhỏ.", "thien-dong": "Thiên Đồng: ngoan, ham chơi, được nhiều người chiều.", "vu-khuc": "Vũ Khúc: cứng cỏi, ít khóc, sớm biết tự làm.", "thai-duong": "Thái Dương: hiếu động, nhiệt tình, hay bênh bạn.", "thien-co": "Thiên Cơ: thông minh, tò mò, hay hỏi, khó ngủ.", "thien-phu": "Thiên Phủ: điềm đạm, dễ nuôi, biết giữ đồ.", "thai-am": "Thái Âm: nhút nhát, tình cảm, gần mẹ, dễ tủi thân.", "tham-lang": "Tham Lang: lanh lợi, thích văn nghệ, ham vui.", "cu-mon": "Cự Môn: hay lý sự, nói nhiều với người quen, lúc nhỏ hay ốm vặt.", "thien-tuong": "Thiên Tướng: lễ phép, sạch sẽ, hòa đồng với bạn.", "thien-luong": "Thiên Lương: già dặn trước tuổi, biết nghe lời, có người lớn che chở.", "that-sat": "Thất Sát: gan, bướng, dễ bị ngã, bị thương.", "pha-quan": "Phá Quân: nghịch, hay phá đồ, có thể phải chuyển chỗ ở hoặc chuyển trường." };
-exports.EMPTY_CHILD = "Mệnh vô chính diệu nên lúc nhỏ hay thay đổi theo người nuôi dạy, sức khỏe chưa vững.";
 exports.STAR_DECADE = { "tu-vi": "Tử Vi chủ quyền lực, dễ lên chức hoặc tự đứng ra làm chủ, có quý nhân giúp.", "liem-trinh": "Liêm Trinh chủ cạnh tranh, công việc tiến nhanh nhưng dễ vướng tranh chấp, giấy tờ.", "thien-dong": "Thiên Đồng chủ sự thay đổi nhẹ nhàng, đời sống dễ chịu, dễ sinh lười.", "vu-khuc": "Vũ Khúc chủ tiền bạc, làm nhiều có của, ít thời gian cho gia đình.", "thai-duong": "Thái Dương chủ danh tiếng, có vị trí, nhưng việc nhiều và vất vả.", "thien-co": "Thiên Cơ chủ thay đổi, dễ đổi việc, đổi kế hoạch, phải tính toán nhiều.", "thien-phu": "Thiên Phủ chủ tích lũy, ổn định, tài sản tăng dần.", "thai-am": "Thái Âm chủ nhà đất và tiền để dành, mọi việc đi chậm mà chắc.", "tham-lang": "Tham Lang chủ giao thiệp, nhiều cơ hội và nhiều cám dỗ, dễ có chuyện tình cảm.", "cu-mon": "Cự Môn chủ thị phi, được việc nhờ ăn nói, cũng dễ bị hiểu lầm.", "thien-tuong": "Thiên Tướng chủ sự giúp đỡ, được tin dùng, công việc ổn định.", "thien-luong": "Thiên Lương chủ che chở, gặp khó có người giúp, uy tín tăng.", "that-sat": "Thất Sát chủ biến động, có bước ngoặt lớn, thành bại đều nhanh.", "pha-quan": "Phá Quân chủ thay đổi, bỏ cái cũ làm cái mới, hao tiền trước rồi mới có lại." };
-exports.EMPTY_DECADE = ["Cung vô chính diệu, vận chưa ổn định, tốt xấu theo hoàn cảnh bên ngoài.", "Không có chính tinh, công việc hay thay đổi, nên giữ mức vừa phải.", "Vô chính diệu nên khó đoán trước, cần có người đáng tin giúp đỡ.", "Cung trống chính tinh, nên đi chậm, không quyết việc lớn vội vàng."];
 exports.ELDER = byPalace(["Tuổi già tính tình ít thay đổi. Sống theo ý mình, ít nhờ con cháu.", "Tuổi già hay nhớ cha mẹ, quê hương. Lo việc thờ cúng, giỗ chạp trong họ.", "Tuổi già nhờ phúc con cháu. Tinh thần thoải mái thì sức khỏe cũng tốt.", "Tuổi già lo việc nhà đất. Nên sắp xếp sớm phần để lại cho con cháu.", "Tuổi già đã nghỉ việc nhưng vẫn được người trong nghề kính trọng, hỏi ý kiến.", "Tuổi già vui với bạn bè cùng lứa. Có người qua lại thăm hỏi thường xuyên.", "Tuổi già vẫn thích đi lại, thăm hỏi người quen. Đi xa cần có người đi cùng.", "Tuổi già cần chú ý sức khỏe. Sinh hoạt điều độ, tránh lao lực và lo nghĩ.", "Tuổi già lo sắp xếp tiền bạc, tài sản cho gia đình. Nên giữ phần dưỡng già.", "Tuổi già gần gũi con cháu. Được con cháu chăm sóc, trong nhà đông vui.", "Tuổi già nặng tình nghĩa vợ chồng. Hai người nương tựa nhau là chính.", "Tuổi già gần lại với anh chị em trong nhà. Chuyện bất hòa cũ dễ bỏ qua."]);
 exports.NOUN = byPalace(["bản thân", "cha mẹ, gia đình", "tinh thần, họ hàng", "nhà cửa", "sự nghiệp", "bạn bè, cộng sự", "việc bên ngoài, đi lại", "sức khỏe", "tiền bạc", "con cái", "tình cảm, hôn nhân", "anh chị em"]);
 exports.YEAR_PALACE = byPalace(["Tiểu hạn vào Mệnh, năm có thay đổi về bản thân như công việc, chỗ ở hoặc cách sống.", "Tiểu hạn vào Phụ Mẫu, năm có việc liên quan đến cha mẹ, cấp trên hoặc giấy tờ.", "Tiểu hạn vào Phúc Đức, năm có việc họ hàng, giỗ chạp, mồ mả. Tinh thần cần được nghỉ ngơi.", "Tiểu hạn vào Điền Trạch, năm có việc nhà cửa như mua, bán, sửa hoặc chuyển nhà.", "Tiểu hạn vào Quan Lộc, năm công việc có thay đổi, dễ nhận thêm trách nhiệm hoặc đổi vị trí.", "Tiểu hạn vào Nô Bộc, năm nhiều quan hệ mới. Cẩn thận khi hợp tác và cho mượn tiền.", "Tiểu hạn vào Thiên Di, năm hay đi xa, đi công tác hoặc đổi chỗ làm.", "Tiểu hạn vào Tật Ách, năm cần giữ sức khỏe, tránh làm quá sức.", "Tiểu hạn vào Tài Bạch, năm tiền bạc vào ra nhiều, có khoản thu và khoản chi lớn.", "Tiểu hạn vào Tử Tức, năm có việc về con cái, hoặc khởi đầu một công việc riêng.", "Tiểu hạn vào Phu Thê, năm có chuyện tình cảm, cưới hỏi, hoặc việc giữa hai vợ chồng.", "Tiểu hạn vào Huynh Đệ, năm có việc của anh chị em, bạn bè cần giúp."]);
@@ -473,53 +337,12 @@ exports.MOVE_TILT = {
     hard: ["Tháng này có trở ngại, nên cẩn thận.", "Không nên quyết việc lớn.", "Dễ bực mình, cần giữ bình tĩnh.", "Việc hay chậm, nên kiên nhẫn.", "Hạn chế tranh cãi."],
     mixed: ["Tốt xấu ngang nhau.", "Có người giúp nhưng cũng có người cản.", "Việc xong nhưng tốn công.", "Được việc này, mất việc kia.", "Nên làm từng việc một."]
 };
-exports.QUIET_MOVE = {
-    good: ["Không có sao lưu xấu, cung gốc tốt, mọi việc yên ổn.", "Cung gốc tốt, ít biến động.", "Tháng bình yên, làm việc thuận.", "Không có việc gì đáng lo.", "Yên ổn, có thể tính việc dài hạn."],
-    hard: ["Không có sao lưu, nhưng cung gốc xấu nên vẫn cần cẩn thận.", "Cung gốc yếu, việc cũ dễ trở lại.", "Ít việc mới, còn việc tồn đọng phải lo.", "Nên giữ mức cũ, không mở thêm việc.", "Cẩn thận trong lời nói và tiền bạc."],
-    mixed: ["Không có sao lưu đáng kể, tháng bình thường.", "Ít biến động, không tốt không xấu.", "Công việc đều đều.", "Bình thường, hợp thu xếp việc nhỏ.", "Không có việc lớn."]
-};
 exports.YEAR_TOPIC = {
     "Quan Lộc": { good: "Năm nay công việc thuận, có quý nhân, dễ được đề bạt hoặc có việc mới tốt hơn.", hard: "Năm nay công việc nhiều trở ngại, dễ bất đồng với cấp trên, đồng nghiệp. Không nên đổi việc vội.", mixed: "Năm nay công việc có cơ hội nhưng áp lực cũng tăng, phải cạnh tranh mới được.", quiet: "Quan Lộc không có sao lưu, công việc năm nay ít thay đổi. Nên giữ việc đang làm, chưa phải lúc mở rộng." },
     "Tài Bạch": { good: "Năm nay tài lộc tốt, thu nhập tăng, có khoản để dành.", hard: "Năm nay dễ hao tiền vì việc bất ngờ. Tránh đầu tư lớn và cho vay.", mixed: "Năm nay tiền vào nhiều nhưng chi cũng nhiều, cuối năm khó dư.", quiet: "Tài Bạch không có sao lưu, tiền bạc năm nay như mọi năm. Thu nhập theo công sức, ít có khoản bất ngờ." },
     "Phu Thê": { good: "Năm nay tình cảm thuận, người độc thân dễ gặp duyên, vợ chồng hòa hợp.", hard: "Năm nay tình cảm dễ cãi vã, xa cách. Người đang yêu không nên quyết định vội.", mixed: "Năm nay tình cảm có vui có buồn, giận nhau rồi lại hòa.", quiet: "Phu Thê không có sao lưu, tình cảm năm nay ít thay đổi. Người độc thân chưa có duyên rõ, vợ chồng sống như cũ." },
     "Tật Ách": { good: "Năm nay sức khỏe tốt, bệnh cũ thuyên giảm.", hard: "Năm nay dễ mệt mỏi, đau ốm hoặc va chạm khi đi lại. Cần giữ gìn hơn mọi năm.", mixed: "Năm nay sức khỏe lúc tốt lúc kém, mệt khi nhiều việc.", quiet: "Tật Ách không có sao lưu, sức khỏe năm nay bình thường. Giữ nếp ăn ngủ như cũ là được, ít lo bệnh mới." }
 };
-exports.YEAR_HIT = { "Lưu Lộc Tồn": "Lưu Lộc Tồn ở cung {p}, có lộc về {n}.", "Lưu Hóa Lộc": "Lưu Hóa Lộc ở {p}, thêm cơ hội về {n}.", "Lưu Hóa Quyền": "Lưu Hóa Quyền ở {p}, thêm quyền và trách nhiệm về {n}.", "Lưu Hóa Khoa": "Lưu Hóa Khoa ở {p}, có tiếng tốt, có người giúp về {n}.", "Lưu Hóa Kỵ": "Lưu Hóa Kỵ ở {p}, dễ trắc trở về {n}.", "Lưu Thiên Mã": "Lưu Thiên Mã ở {p}, có thay đổi, di chuyển liên quan đến {n}.", "Lưu Kình Dương": "Lưu Kình Dương ở {p}, dễ xung đột về {n}.", "Lưu Đà La": "Lưu Đà La ở {p}, việc chậm trễ về {n}." };
-exports.YEAR_NATURE = {
-    "Quan Lộc": { good: "Cung gốc tốt, gặp năm xấu cũng không ảnh hưởng nhiều.", mixed: "Cung gốc trung bình, tốt xấu theo vận từng năm.", hard: "Cung gốc yếu, gặp năm xấu thì vất vả hơn." },
-    "Tài Bạch": { good: "Cung gốc tốt, tiền bạc có nền vững.", mixed: "Cung gốc trung bình, tiền bạc lên xuống theo từng năm.", hard: "Cung gốc yếu, năm nào cũng nên giữ khoản dự phòng." },
-    "Phu Thê": { good: "Cung gốc tốt, có bất hòa cũng dễ qua.", mixed: "Cung gốc trung bình, tình cảm thay đổi theo từng năm.", hard: "Cung gốc yếu, gặp năm xấu dễ mâu thuẫn." },
-    "Tật Ách": { good: "Cung gốc tốt, ít lo bệnh nặng.", mixed: "Cung gốc trung bình, cần giữ sinh hoạt điều độ.", hard: "Cung gốc yếu, gặp năm xấu dễ đau ốm." }
-};
-
-// Hai chính tinh đồng cung: self dùng cho Mệnh, work cho Quan Lộc, Tài Bạch, Điền Trạch, people cho các cung chỉ người thân, bạn bè.
-exports.MAJOR_PAIR = {
-    "thien-phu+tu-vi": { self: "Tử Phủ đồng cung, vừa có uy vừa biết giữ của, hợp làm người đứng đầu. Dễ tự mãn và ngại thay đổi.", work: "Tử Phủ đồng cung, có quyền và có của, hợp cơ quan lớn hoặc quản lý tài sản.", people: "Tử Phủ đồng cung, người thân có địa vị, giúp được mình nhưng hay áp đặt." },
-    "tham-lang+tu-vi": { self: "Tử Tham đồng cung, tài hoa, khéo giao thiệp nhưng ham vui. Có kỷ luật thì mới thành việc lớn.", work: "Tử Tham đồng cung, tiến nhờ quan hệ và tài ngoại giao, cần tránh chạy theo hình thức.", people: "Tử Tham đồng cung, quan hệ sôi nổi, nhiều người vây quanh, khó giữ được lâu." },
-    "thien-tuong+tu-vi": { self: "Tử Tướng đồng cung, có uy, có tình nghĩa nhưng bướng. Không thích bị người khác sai bảo.", work: "Tử Tướng đồng cung, làm quản lý tốt, được cấp dưới nể. Hay bất đồng với cấp trên.", people: "Tử Tướng đồng cung, người thân có tự trọng, giúp nhau lúc khó nhưng ít chịu nhường." },
-    "that-sat+tu-vi": { self: "Tử Sát đồng cung, quyết đoán, nhiều tham vọng, dám làm lớn. Dễ độc đoán, cần nghe thêm người khác.", work: "Tử Sát đồng cung, có quyền lực, lập nghiệp nhanh. Thành công đi kèm áp lực lớn.", people: "Tử Sát đồng cung, ai cũng muốn quyết nên hay va chạm, phân rõ việc thì yên." },
-    "pha-quan+tu-vi": { self: "Tử Phá đồng cung, thích đổi mới, không chịu theo lối cũ. Đời nhiều thay đổi, phải tự gây dựng.", work: "Tử Phá đồng cung, hợp mở cái mới, cải tổ việc cũ. Tiền và chức đều có lúc lên lúc xuống.", people: "Tử Phá đồng cung, quan hệ có hợp có tan, người thân cá tính mạnh." },
-    "liem-trinh+thien-phu": { self: "Liêm Phủ đồng cung, bề ngoài cứng, bên trong cẩn thận. Làm việc chắc chắn, giữ được của.", work: "Liêm Phủ đồng cung, công việc ổn định, tiền vào chậm nhưng bền.", people: "Liêm Phủ đồng cung, quan hệ có nguyên tắc, ít lời nhưng giúp thật." },
-    "liem-trinh+tham-lang": { self: "Liêm Tham đồng cung, nhiều ham muốn, dễ bị lôi kéo. Tuổi trẻ lận đận, giữ mình nghiêm thì khá.", work: "Liêm Tham đồng cung, công việc và tiền bạc nhiều trắc trở, cần tránh việc sai quy định.", people: "Liêm Tham đồng cung, quan hệ dễ rắc rối, giận hờn, tình cảm phải rõ ràng." },
-    "liem-trinh+thien-tuong": { self: "Liêm Tướng đồng cung, nghiêm túc, trung thành, biết giữ khuôn phép. Hơi cứng và hay để bụng.", work: "Liêm Tướng đồng cung, hợp việc hành chính, pháp lý, kỹ thuật, lên dần theo năm.", people: "Liêm Tướng đồng cung, đối với nhau có trách nhiệm, giận thì im lặng lâu." },
-    "liem-trinh+that-sat": { self: "Liêm Sát đồng cung, gan dạ, chịu khổ được, lập nghiệp bằng sức mình. Tính nóng, dễ gây xung đột.", work: "Liêm Sát đồng cung, thành công nhờ cạnh tranh và chịu khó, phải đề phòng tranh chấp.", people: "Liêm Sát đồng cung, tính nhau đều cứng, ở gần hay xung khắc, ở xa thì tốt hơn." },
-    "liem-trinh+pha-quan": { self: "Liêm Phá đồng cung, ngang tàng, dám bỏ cái cũ. Tuổi trẻ nhiều vấp váp, về sau mới vững.", work: "Liêm Phá đồng cung, đổi nghề, đổi hướng nhiều lần, hợp việc khó người khác ngại làm.", people: "Liêm Phá đồng cung, quan hệ khó bền, có lúc cắt đứt rồi mới nối lại." },
-    "thien-phu+vu-khuc": { self: "Vũ Phủ đồng cung, giỏi tiền bạc, chắc chắn, có số giàu. Hơi khô khan và tính toán.", work: "Vũ Phủ đồng cung, là thế tốt về tiền bạc, kiếm được và giữ được.", people: "Vũ Phủ đồng cung, người thân khá giả, giúp nhau bằng việc thực tế." },
-    "tham-lang+vu-khuc": { self: "Vũ Tham đồng cung, tham vọng lớn, chịu làm. Tuổi trẻ chưa thành, sau ba mươi tuổi mới phát.", work: "Vũ Tham đồng cung, tiền đến muộn mà nhiều, sau ba mươi tuổi kinh doanh có lợi.", people: "Vũ Tham đồng cung, quan hệ gắn với lợi ích, tiền bạc cần nói rõ." },
-    "thien-tuong+vu-khuc": { self: "Vũ Tướng đồng cung, thực tế mà biết điều, có người giúp. Đời ít thiếu thốn.", work: "Vũ Tướng đồng cung, làm ăn có người hỗ trợ, thu nhập ổn định.", people: "Vũ Tướng đồng cung, người thân đứng đắn, có việc thì giúp nhau được." },
-    "that-sat+vu-khuc": { self: "Vũ Sát đồng cung, cứng rắn, quyết liệt, ít nhượng bộ. Lập thân vất vả nhưng tự làm nên.", work: "Vũ Sát đồng cung, kiếm tiền bằng sức và gan, tránh tranh chấp tiền bạc.", people: "Vũ Sát đồng cung, dễ mâu thuẫn vì tiền, nên phân minh từ đầu." },
-    "pha-quan+vu-khuc": { self: "Vũ Phá đồng cung, làm nhiều nhưng tiêu cũng nhiều, thích tự làm chủ. Phải rời quê hoặc rời nghề cũ mới khá.", work: "Vũ Phá đồng cung, tiền khó tụ, có lần phá sản vốn cũ rồi mới gây lại.", people: "Vũ Phá đồng cung, tình cảm và tiền bạc đều hay thay đổi, khó nhờ cậy lâu dài." },
-    "thai-am+thai-duong": { self: "Nhật Nguyệt đồng cung, lúc sôi nổi lúc trầm lặng, tính thay đổi trong ngày. Có tài nhưng hay phân vân.", work: "Nhật Nguyệt đồng cung, việc và tiền lúc nhiều lúc ít, làm hai nghề cùng lúc cũng được.", people: "Nhật Nguyệt đồng cung, tình cảm khi gần khi xa, cần kiên nhẫn với nhau." },
-    "cu-mon+thai-duong": { self: "Cự Nhật đồng cung, nói năng có sức thuyết phục, thích tranh luận. Có danh nhờ tài ăn nói.", work: "Cự Nhật đồng cung, hợp giảng dạy, luật, truyền thông, có danh trước, có tiền sau.", people: "Cự Nhật đồng cung, thương nhau nhưng hay to tiếng, nói xong rồi thôi." },
-    "thai-duong+thien-luong": { self: "Dương Lương đồng cung, ngay thẳng, thích giúp đời, có danh tiếng. Ít coi trọng tiền bạc.", work: "Dương Lương đồng cung, hợp giáo dục, y dược, việc công, danh nhiều hơn lợi.", people: "Dương Lương đồng cung, người thân tốt bụng, che chở nhau, hay dạy bảo." },
-    "thai-am+thien-co": { self: "Cơ Nguyệt đồng cung, thông minh, nhạy cảm, khéo tính. Hay lo và dễ đổi ý.", work: "Cơ Nguyệt đồng cung, hợp việc trí óc, thiết kế, kế toán, hay đi lại hoặc đổi chỗ làm.", people: "Cơ Nguyệt đồng cung, quan tâm nhau tinh tế nhưng hay đoán ý, dễ hiểu lầm." },
-    "cu-mon+thien-co": { self: "Cơ Cự đồng cung, đầu óc sắc bén, giỏi nghiên cứu, hay tranh luận. Tay trắng làm nên, đừng tự phá thành quả.", work: "Cơ Cự đồng cung, hợp nghiên cứu, kỹ thuật, phân tích, phải đổi vài lần mới định được nghề.", people: "Cơ Cự đồng cung, hay cãi lý với nhau, ít người chịu nhận sai." },
-    "thien-co+thien-luong": { self: "Cơ Lương đồng cung, có mưu trí và lòng tốt, hợp làm cố vấn. Nói hay, cần làm nhiều hơn.", work: "Cơ Lương đồng cung, hợp tư vấn, giáo dục, y dược, không hợp tranh giành quyền lực.", people: "Cơ Lương đồng cung, người thân có hiểu biết, cho lời khuyên tốt." },
-    "thai-am+thien-dong": { self: "Đồng Âm đồng cung, hiền, tình cảm, có duyên. Sống theo cảm xúc, cần cứng rắn hơn.", work: "Đồng Âm đồng cung, hợp dịch vụ, nghệ thuật, chăm sóc, tiền tăng dần theo tuổi.", people: "Đồng Âm đồng cung, tình cảm êm đềm, chiều nhau, hay tủi thân." },
-    "cu-mon+thien-dong": { self: "Đồng Cự đồng cung, ngoài vui trong buồn, có chuyện ít nói ra. Dễ bị hiểu lầm.", work: "Đồng Cự đồng cung, công việc và tiền bạc hay vướng thị phi, đi chậm thì chắc.", people: "Đồng Cự đồng cung, giận nhau vì chuyện nhỏ, để lâu thì thành xa cách." },
-    "thien-dong+thien-luong": { self: "Đồng Lương đồng cung, hiền hậu, thích giúp người, đời ít sóng gió. Thiếu ý chí tranh đua.", work: "Đồng Lương đồng cung, hợp y tế, giáo dục, công tác xã hội, ổn định hơn là giàu nhanh.", people: "Đồng Lương đồng cung, người thân tốt tính, giúp đỡ nhau lâu dài." }
-};
-
 // Tổ hợp phụ tinh trong cùng một cung. Mỗi phần tử của all là một nhóm, chỉ cần có một sao trong nhóm. Xếp theo độ ưu tiên.
 exports.STAR_COMBO = [
     { all: [["Hóa Lộc"], ["Hóa Kỵ"]], self: "Lộc Kỵ đồng cung, được rồi lại mất, vui buồn đi liền nhau.", work: "Lộc Kỵ đồng cung, có tiền vào nhưng cũng có khoản kẹt, đừng tính là lãi khi chưa cầm tiền.", people: "Lộc Kỵ đồng cung, có giúp nhau nhưng cũng dễ giận nhau vì quyền lợi." },
@@ -544,13 +367,6 @@ exports.STAR_COMBO = [
     { all: [["Thiên Khôi", "Thiên Việt"], ["Địa Không", "Địa Kiếp"]], self: "{a} gặp {b}, quý nhân có nhưng giúp không trọn.", work: "{a} gặp {b}, được hứa giúp mà hay lỡ.", people: "{a} gặp {b}, người muốn giúp lại không đủ sức." }
 ];
 
-// Câu kết khi tốt xấu trong cung trái chiều nhau: {m} chính tinh, {s} sao tốt, {c} sao xấu, {n} việc của cung (AREA).
-exports.CONFLICT = {
-    saved: ["{m} ở đây vốn kém, nhờ {s} nâng đỡ nên {n} vẫn khá.", "Có {s} hóa giải cho {m}, tính chung {n} tốt nhiều hơn xấu.", "{m} gây khó lúc đầu, có {s} nên {n} về sau thuận."],
-    spoiled: ["{m} tốt nhưng gặp {c}, {n} giảm tốt.", "Vì {c}, cái tốt của {m} về {n} chỉ còn một nửa.", "{m} vẫn giữ được nền, nhưng {c} làm {n} hay trục trặc."],
-    crowded: ["Cung này vừa có {s} vừa gặp {c}, {n} khi thuận khi trở ngại.", "Sao tốt là {s}, sao xấu là {c}, về {n} được mất ngang nhau.", "Có {s} đỡ, có {c} cản, {n} phải qua trắc trở mới thành."]
-};
-
 // Vận năm của người dưới 18 tuổi mụ và từ 70 tuổi mụ, khi chuyện nghề nghiệp, cưới hỏi không còn hợp.
 exports.YEAR_TOPIC_YOUNG = {
     "Quan Lộc": { good: "Tuổi này Quan Lộc xem về học hành. Năm nay học tiến bộ, thi cử thuận, được thầy cô quý.", hard: "Tuổi này Quan Lộc xem về học hành. Năm nay học hay mất tập trung, kết quả thất thường, cần người kèm.", mixed: "Tuổi này Quan Lộc xem về học hành. Năm nay học có tiến bộ nhưng áp lực, môn được môn không.", quiet: "Tuổi này Quan Lộc xem về học hành. Năm nay không có sao lưu, việc học giữ mức như năm trước." },
@@ -569,28 +385,4 @@ exports.MONTH_PALACE_OLD = { "Quan Lộc": "có người đến hỏi ý kiến,
 exports.NOUN_YOUNG = { "Quan Lộc": "học hành", "Phu Thê": "bạn bè thân", "Tử Tức": "sở thích riêng", "Nô Bộc": "bạn bè" };
 exports.NOUN_OLD = { "Quan Lộc": "uy tín, việc chung", "Phu Thê": "nghĩa vợ chồng", "Tử Tức": "con cháu" };
 
-exports.AREA = byPalace(["cuộc đời", "quan hệ với cha mẹ", "đời sống tinh thần", "nhà đất", "sự nghiệp", "quan hệ bạn bè", "việc ra ngoài", "sức khỏe", "tiền bạc", "đường con cái", "hôn nhân", "tình anh em"]);
-
-// Sao lưu gặp lại sao cùng loại đã có sẵn trong cung gốc.
-exports.YEAR_COMBO = [
-    { natal: ["Hóa Kỵ"], moving: ["Hóa Kỵ"], line: "Lưu Hóa Kỵ gặp Hóa Kỵ gốc, chuyện cũ về {n} dễ tái diễn, năm nay phải cẩn thận gấp đôi." },
-    { natal: ["Lộc Tồn", "Hóa Lộc"], moving: ["Lộc Tồn", "Hóa Lộc"], line: "Lộc lưu gặp lộc gốc, năm nay {n} có lộc rõ hơn các năm khác." },
-    { natal: ["Kình Dương", "Đà La"], moving: ["Kình Dương", "Đà La"], line: "Kình Đà lưu gặp Kình Đà gốc, năm nay {n} dễ va chạm, nên nhịn." },
-    { natal: ["Lộc Tồn", "Hóa Lộc"], moving: ["Hóa Kỵ"], line: "Cung gốc có lộc mà gặp Lưu Hóa Kỵ, {n} được rồi dễ mất, nên giữ hơn là mở rộng." },
-    { natal: ["Hóa Kỵ"], moving: ["Lộc Tồn", "Hóa Lộc"], line: "Cung gốc có Hóa Kỵ, năm nay gặp lộc nên vướng mắc cũ về {n} được gỡ bớt." }
-];
-
-// Lời riêng cho cung Tật Ách, vì nghĩa chung của các sao này nói về danh, lợi hoặc tranh chấp.
-exports.HEALTH_CLAUSE = {
-    "Lộc Tồn": "thể chất được bồi đắp, ít bệnh nặng", "Hóa Lộc": "sức khỏe được chăm lo, bệnh mau khỏi", "Hóa Quyền": "sức chịu đựng tốt nhưng hay cố quá", "Hóa Khoa": "là sao giải, có bệnh gặp thầy giỏi", "Hóa Kỵ": "bệnh cũ dễ trở lại, cần theo dõi", "Thiên Mã": "đi lại nhiều nên dễ mệt", "Kình Dương": "dễ trầy xước, va chạm", "Đà La": "bệnh lâu khỏi, hay tái lại", "Hỏa Tinh": "dễ nóng sốt, bỏng", "Linh Tinh": "hay bứt rứt, khó ngủ", "Địa Không": "sức khỏe xuống bất ngờ", "Địa Kiếp": "dễ hao sức", "Thiên Hình": "dễ bị thương, đứt tay chân", "Thái Tuế": "hay mệt vì chuyện bên ngoài", "Tang Môn": "tinh thần buồn, ăn ngủ kém", "Bạch Hổ": "đi lại phải cẩn thận kẻo bị thương", "Thiên Hư": "người hay mệt, thiếu sức", "Thiên Khốc": "hay buồn nên ăn ngủ kém", "Thiên Sứ": "có bệnh nên chữa sớm", "Thiên Thương": "dễ xuống sức vì lo cho người khác", "Thiên La": "bệnh hay dây dưa", "Địa Võng": "bệnh cũ khó dứt", "Kiếp Sát": "đau ốm hay đến đột ngột", "Thiên Không": "sức khỏe thất thường", "Nguyệt Đức": "bệnh tật được giảm nhẹ", "Thiên Đức": "gặp nạn thường qua", "Thiên Quý": "ốm đau có người thương", "Thiên Phúc": "có phúc nên bệnh dễ qua", "Tả Phù": "ốm đau có người chăm", "Hữu Bật": "ốm đau có người giúp", "Văn Xương": "biết cách giữ gìn sức khỏe", "Văn Khúc": "tinh thần dễ chịu nên khỏe hơn", "Thiên Khôi": "gặp được thầy thuốc tốt", "Thiên Việt": "được chỉ đúng chỗ chữa"
-};
-exports.YEAR_HIT_HEALTH = { "Lưu Lộc Tồn": "Lưu Lộc Tồn ở Tật Ách, sức khỏe khá hơn.", "Lưu Hóa Lộc": "Lưu Hóa Lộc ở Tật Ách, bệnh cũ dễ thuyên giảm.", "Lưu Hóa Quyền": "Lưu Hóa Quyền ở Tật Ách, khỏe nhưng hay cố quá sức.", "Lưu Hóa Khoa": "Lưu Hóa Khoa ở Tật Ách, có bệnh gặp thầy giỏi.", "Lưu Hóa Kỵ": "Lưu Hóa Kỵ ở Tật Ách, bệnh cũ dễ trở lại.", "Lưu Thiên Mã": "Lưu Thiên Mã ở Tật Ách, đi lại nhiều nên dễ mệt.", "Lưu Kình Dương": "Lưu Kình Dương ở Tật Ách, dễ va chạm, trầy xước.", "Lưu Đà La": "Lưu Đà La ở Tật Ách, bệnh vặt lâu khỏi." };
-// Sao sáng, hãm ở các cung chỉ người thân và sức khỏe.
-exports.STATE_PALACE = {
-    "Tật Ách": ["{m} sáng, bệnh nhẹ và mau khỏi.", "{m} hãm, bệnh dễ kéo dài hơn."],
-    "Phụ Mẫu": ["{m} sáng, cha mẹ khỏe mạnh, làm ăn được.", "{m} hãm, cha mẹ vất vả."],
-    "Phu Thê": ["{m} sáng, người bạn đời có năng lực.", "{m} hãm, vợ chồng phải nhường nhau nhiều."],
-    "Tử Tức": ["{m} sáng, con cái khỏe mạnh, có tương lai.", "{m} hãm, nuôi dạy con vất vả hơn."],
-    "Nô Bộc": ["{m} sáng, bạn bè, cấp dưới được việc.", "{m} hãm, bạn bè, cấp dưới khó nhờ."],
-    "Huynh Đệ": ["{m} sáng, anh chị em khá giả.", "{m} hãm, anh chị em vất vả."]
-};
+exports.AREA = byPalace(["bản thân", "quan hệ với cha mẹ", "đời sống tinh thần", "nhà đất", "sự nghiệp", "quan hệ bạn bè", "việc ra ngoài", "sức khỏe", "tiền bạc", "đường con cái", "hôn nhân", "tình anh em"]);

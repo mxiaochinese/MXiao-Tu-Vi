@@ -448,6 +448,12 @@ a { color: inherit; }
 }
 .report-copy p { margin: 0; color: var(--ink-700); line-height: 1.72; font-size: 16px; text-align: left; }
 .report-copy p + p { margin-top: 12px; }
+.report-copy .report-headline { color: var(--ink-900, #1f1a1b); font-size: 19px; font-weight: 800; line-height: 1.45; }
+.report-entry strong { display: block; color: var(--mx-red-800); font-size: 14px; line-height: 1.5; }
+.report-takeaway { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #fff1e6; }
+.report-takeaway strong { display: block; margin-bottom: 4px; color: var(--mx-red-800); font-size: 14px; }
+.report-card .report-takeaway p { color: var(--ink-900, #1f1a1b); }
+.report-card .report-basis { margin-top: 14px; color: var(--ink-500); font-size: 13px; line-height: 1.55; }
 
 .tool-switcher { width: min(1180px, calc(100% - 40px)); margin: 18px auto 0; padding: 5px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.9); box-shadow: 0 10px 30px rgba(83,24,31,.06); }
 .tool-switcher button { min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-500); font: inherit; font-weight: 800; cursor: pointer; }

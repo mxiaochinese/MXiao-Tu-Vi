@@ -66,10 +66,10 @@ assert.ok(pdfModule.CANVAS_BODY_FONT_SIZE * 595.28 / 1240 >= 12);
 assert.equal(typeof pdfModule.buildTuviSelectablePages, 'function');
 assert.equal(typeof pdfModule.buildNumerologySelectablePages, 'function');
 assert.equal(typeof pdfModule.downloadNumerologyPdf, 'function');
-const optionChart = { input: { viewScope: 'single_month', viewYear: 2026, viewMonth: 4, viewLeap: false }, interpretations: [{ topic: 'Tổng quan' }, { topic: 'Đại vận' }, { topic: 'Tiểu vận' }, { topic: 'Vận hạn 2026' }, { topic: 'Lưu nguyệt tháng 4' }, { topic: 'Tài chính' }] };
-const fortuneOptions = pdfModule.normalizeExportOptions(optionChart, { cover: true, overview: true, chart: false, topics: ['Đại vận', 'Tiểu vận', 'Vận hạn 2026', 'Lưu nguyệt tháng 4'] });
+const optionChart = { input: { viewScope: 'single_month', viewYear: 2026, viewMonth: 4, viewLeap: false }, interpretations: [{ topic: 'Tổng quan' }, { topic: 'Đại vận' }, { topic: 'Vận hạn 2026' }, { topic: 'Lưu nguyệt tháng 4' }, { topic: 'Tài chính' }] };
+const fortuneOptions = pdfModule.normalizeExportOptions(optionChart, { cover: true, overview: true, chart: false, topics: ['Đại vận', 'Vận hạn 2026', 'Lưu nguyệt tháng 4'] });
 assert.equal(fortuneOptions.chart, false);
-assert.deepEqual(fortuneOptions.topics, ['Đại vận', 'Tiểu vận', 'Vận hạn 2026', 'Lưu nguyệt tháng 4']);
+assert.deepEqual(fortuneOptions.topics, ['Vận hạn 2026', 'Lưu nguyệt tháng 4', 'Đại vận']);
 assert.throws(() => pdfModule.normalizeExportOptions(optionChart, { cover: false, overview: false, chart: false, topics: [] }), /ít nhất một phần/);
 
 for (const file of ['index.html', 'assets/styles.css', 'assets/app.js', 'assets/calendar.js', 'src/pdf/client-pdf.cjs']) {

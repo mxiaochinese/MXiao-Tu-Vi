@@ -3,7 +3,7 @@ const path = require('node:path');
 const { loadPdfFonts } = require('./pdf-font-data.cjs');
 
 const root = path.resolve(__dirname, '..');
-const moduleNames = ['constants', 'profiles', 'time-correction', 'core', 'nayin', 'brightness', 'stars', 'fortune', 'patterns', 'content-pipeline', 'readings', 'interpreter', 'engine'];
+const moduleNames = ['constants', 'profiles', 'time-correction', 'core', 'nayin', 'brightness', 'stars', 'fortune', 'patterns', 'content-pipeline', 'readings', 'verdicts', 'interpreter', 'engine'];
 
 function clean(source) {
   return source.replace(/^"use strict";\s*/, '').replace(/\/\/# sourceMappingURL=.*$/gm, '');

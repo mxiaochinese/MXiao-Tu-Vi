@@ -22,7 +22,7 @@ const PDF_BODY_LINE_HEIGHT = 17.5;
 const FONT_FAMILY = '"MXiao Gilroy", Arial, "Segoe UI", sans-serif';
 const BRAND_LOGO_ASSET = "assets/mxiao-logo-white.png";
 const BRAND_LOGO_SOURCE = { x: 426, y: 1780, width: 3284, height: 811 };
-const TOPIC_ORDER = ["Tổng quan", "Mệnh - Thân", "12 cung", "Đại vận", "Tiểu vận", "Sự nghiệp", "Tài chính", "Tình cảm", "Gia đình - Quan hệ", "Sức khỏe - Nhịp sống"];
+const TOPIC_ORDER = ["Tổng quan", "Sự nghiệp", "Tài chính", "Tình cảm", "Gia đình - Quan hệ", "Sức khỏe - Nhịp sống", "Đại vận", "Mệnh - Thân", "12 cung"];
 
 function createCanvas(orientation) {
     if (typeof document === "undefined") throw new Error("Báo cáo PDF cần được tạo trên trình duyệt.");
@@ -487,7 +487,7 @@ function drawChartPage(chart) {
 function topicOrder(chart) {
     const present = new Set(chart.interpretations.map((item) => item.topic));
     const periodTopics = Array.from(present).filter((topic) => topic.startsWith("Vận hạn ") || topic.startsWith("Lưu nguyệt "));
-    const desired = [...TOPIC_ORDER.slice(0, 5), ...periodTopics, ...TOPIC_ORDER.slice(5)];
+    const desired = [...TOPIC_ORDER.slice(0, 6), ...periodTopics, ...TOPIC_ORDER.slice(6)];
     return desired.filter((topic) => present.has(topic));
 }
 
@@ -1651,6 +1651,10 @@ function buildTuviChartDetailPages(chart) {
     return pages;
 }
 
+const BODY_STYLE = { size: PDF_BODY_FONT_SIZE, leading: PDF_BODY_LINE_HEIGHT, weight: 400, color: INK };
+const HEADLINE_STYLE = { size: 14, leading: 19, weight: 700, color: INK };
+const BASIS_STYLE = { size: 9, leading: 12.5, weight: 400, color: MUTED };
+
 function buildTuviInterpretationPages(chart, selectedTopics) {
     const pages = [];
     const order = topicOrder(chart).filter((topic) => selectedTopics.includes(topic));
@@ -1715,39 +1719,79 @@ function buildTuviInterpretationPages(chart, selectedTopics) {
         return parts;
     };
 
-    function drawItem(item, topic, first) {
-        const timeline = item.id === "overview-timeline";
-        const blocks = itemParagraphs(item).flatMap(fitParagraph).map((paragraph) => {
-            const milestone = timeline ? /^(\d+-\d+ tuổi) \(([^)]+)\): (.+)$/su.exec(paragraph) : null;
-            if (!milestone) return { lines: wrapPdfText(paragraph, textWidth, PDF_BODY_FONT_SIZE), height: wrapPdfText(paragraph, textWidth, PDF_BODY_FONT_SIZE).length * PDF_BODY_LINE_HEIGHT };
+    // Mỗi mục gồm: câu kết luận đậm, các đoạn giải thích, khung "Rút ra cho mình" và dòng căn cứ nhỏ.
+    const styledBlock = (kind, content, style, inset = 0) => {
+        const lines = wrapPdfText(content, textWidth - inset * 2, style.size, style.weight);
+        return { kind, lines, style, height: lines.length * style.leading };
+    };
+
+    function paragraphBlock(paragraph, item) {
+        const milestone = ["overview-timeline", "overview-years"].includes(item.id) ? /^(\d+-\d+ tuổi|\d{4}) \(([^)]+)\): (.+)$/su.exec(paragraph) : null;
+        if (milestone) {
             const lines = wrapPdfText(sentenceCase(milestone[3]), textWidth - 20, PDF_BODY_FONT_SIZE);
-            return { milestone, lines, height: 19 + lines.length * PDF_BODY_LINE_HEIGHT };
-        });
+            return { kind: "milestone", milestone, lines, style: BODY_STYLE, height: 19 + lines.length * PDF_BODY_LINE_HEIGHT };
+        }
+        const labelled = ["overview-structure", "overview-summary"].includes(item.id) ? /^([^:.]+): (.+)$/su.exec(paragraph) : null;
+        if (labelled) {
+            const block = styledBlock("labelled", labelled[2], BODY_STYLE);
+            return { ...block, label: labelled[1], height: block.height + 15 };
+        }
+        return styledBlock("body", paragraph, BODY_STYLE);
+    }
+
+    function itemBlocks(item) {
+        const blocks = itemParagraphs(item).flatMap(fitParagraph).map((paragraph) => paragraphBlock(paragraph, item));
+        if (item.headline) blocks.unshift(styledBlock("headline", item.headline, HEADLINE_STYLE));
+        if (item.takeaway) {
+            const block = styledBlock("takeaway", item.takeaway, BODY_STYLE, 14);
+            blocks.push({ ...block, height: block.height + 38 });
+        }
+        if (item.basis) blocks.push(styledBlock("basis", `Căn cứ: ${item.basis}`, BASIS_STYLE));
+        return blocks;
+    }
+
+    function drawItem(item, topic, first) {
+        const blocks = itemBlocks(item);
         if (!first) {
-            if (y + 26 + Math.max(sideHeight(item), blocks[0].height) > bottom) startPage(topic);
+            if (y + 26 + Math.max(sideHeight(item), blocks[0].height + (blocks[0].kind === "headline" || blocks[1]?.kind === "milestone" ? 9 + blocks[1].height : 0)) > bottom) startPage(topic);
             else {
                 lineElement(page, PAGE_MARGIN, y + 6, PAGE_PORTRAIT.widthPt - PAGE_MARGIN, y + 6, LINE, 0.7);
                 y += 24;
             }
         }
         let sideBottom = drawSide(item, false);
+        // Khung "Rút ra cho mình" và dòng căn cứ đi cùng đoạn ngay trước, không đứng một mình ở trang sau.
+        const heightWithTail = (index) => {
+            const next = blocks[index + 1];
+            return blocks[index].height + (next && ["takeaway", "basis"].includes(next.kind) ? 9 + heightWithTail(index + 1) : 0);
+        };
         blocks.forEach((block, index) => {
-            if (index && y + block.height > bottom) {
+            if (index && y + (["takeaway", "basis"].includes(block.kind) ? block.height : heightWithTail(index)) > bottom) {
                 startPage(topic);
                 sideBottom = drawSide(item, true);
             }
             let textTop = y;
             let x = textX;
-            if (block.milestone) {
+            if (block.kind === "labelled") {
+                textElement(page, block.label, x, y + 10, 10, 700, RED, "P");
+                textTop += 15;
+            }
+            if (block.kind === "takeaway") {
+                rectElement(page, textX, y, textWidth, block.height - 2, RED_SOFT, null, 0, 8);
+                x += 14;
+                textElement(page, "Rút ra cho mình", x, y + 20, 10, 700, RED, "P");
+                textTop += 27;
+            }
+            if (block.kind === "milestone") {
                 x += 20;
-                if (blocks[index + 1] && y + block.height + 9 + blocks[index + 1].height <= bottom) lineElement(page, textX + 4, y + 8, textX + 4, y + block.height + 16, "#e9b9bd", 1);
+                if (blocks[index + 1]?.kind === "milestone" && y + block.height + 9 + blocks[index + 1].height <= bottom) lineElement(page, textX + 4, y + 8, textX + 4, y + block.height + 16, "#e9b9bd", 1);
                 rectElement(page, textX, y + 3, 8, 8, RED, null, 0, 4);
                 textElement(page, block.milestone[1], x, y + 11, 12, 700, RED, "P");
                 textElement(page, sentenceCase(block.milestone[2]), x + measurePdfText(block.milestone[1], 12, 700) + 8, y + 11, 10.5, 400, MUTED, "P");
                 textTop += 19;
             }
             const group = nextSemanticGroup(page);
-            block.lines.forEach((line, row) => textElement(page, line, x, textTop + PDF_BODY_FONT_SIZE - 1 + row * PDF_BODY_LINE_HEIGHT, PDF_BODY_FONT_SIZE, 400, INK, "P", group));
+            block.lines.forEach((line, row) => textElement(page, line, x, textTop + block.style.size - 1 + row * block.style.leading, block.style.size, block.style.weight, block.style.color, "P", group));
             y += block.height + 9;
         });
         y = Math.max(y, sideBottom + 6);

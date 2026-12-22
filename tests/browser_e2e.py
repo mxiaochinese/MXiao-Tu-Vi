@@ -208,11 +208,11 @@ try:
         assert desktop.locator('#pdf-options-panel').is_hidden()
         desktop.locator('#pdf-options-button').click()
         assert desktop.locator('#pdf-options-panel').is_visible()
-        assert desktop.locator('[data-pdf-section]').count() == 14
-        assert desktop.locator('[data-pdf-section]:checked').count() == 14
-        assert '14/14' in desktop.locator('#pdf-options-summary').inner_text()
+        assert desktop.locator('[data-pdf-section]').count() == 13
+        assert desktop.locator('[data-pdf-section]:checked').count() == 13
+        assert '13/13' in desktop.locator('#pdf-options-summary').inner_text()
         desktop.locator('[data-pdf-preset="fortune"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 7
+        assert desktop.locator('[data-pdf-section]:checked').count() == 6
         assert desktop.locator('[data-pdf-section="tai_chinh"]').is_checked() is False
         assert desktop.locator('[data-pdf-section="van_han"]').is_checked()
         assert desktop.locator('#print-button').count() == 0
@@ -227,7 +227,7 @@ try:
         selected_page_count = int(selected_count_match.group(1))
         assert 4 <= selected_page_count <= 16
         desktop.locator('[data-pdf-preset="full"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 14
+        assert desktop.locator('[data-pdf-section]:checked').count() == 13
 
         desktop.locator('#timezoneSearch').fill('New York')
         assert desktop.locator('#timezone option[value="America/New_York"]').count() == 1
@@ -259,10 +259,10 @@ try:
         desktop.locator('#compareHourB').select_option('6')
         desktop.locator('#run-hour-comparison').click()
         assert desktop.locator('.comparison-row.changed').count() >= 1
-        assert desktop.locator('[data-pdf-section]').count() == 15
+        assert desktop.locator('[data-pdf-section]').count() == 14
         assert desktop.locator('[data-pdf-section="so_sanh_gio"]').is_checked()
         desktop.locator('[data-pdf-preset="full"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 15
+        assert desktop.locator('[data-pdf-section]:checked').count() == 14
         desktop.screenshot(path=ROOT / 'screenshots/desktop-v2.png', full_page=True)
         with desktop.expect_download(timeout=90000) as info:
             desktop.locator('#pdf-button').click()
@@ -477,7 +477,7 @@ try:
         assert mobile.locator('.chart-panel').evaluate('e => e.scrollWidth > e.clientWidth')
         mobile.locator('#pdf-options-button').click()
         assert mobile.locator('#pdf-options-panel').is_visible()
-        assert mobile.locator('[data-pdf-section]').count() == 14
+        assert mobile.locator('[data-pdf-section]').count() == 13
         assert mobile.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         mobile.screenshot(path=ROOT / 'screenshots/mobile-v2.png', full_page=True)
         mobile.locator('#tool-astrology').click()

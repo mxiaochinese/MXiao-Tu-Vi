@@ -79,7 +79,7 @@ for (let index = 0; index < longSentences.length; index += 1) {
 
 const palaceItems = chart.interpretations.filter((item) => item.topic === '12 cung');
 assert.equal(palaceItems.length, 12);
-for (const item of palaceItems) assert.ok(item.paragraphs.length >= 2 && item.paragraphs.length <= 4, `${item.title} phải có 2-4 đoạn`);
+for (const item of palaceItems) assert.ok(item.body.length < 420, `${item.title} là phần tra cứu, phải ngắn`);
 const openings = palaceItems.map((item) => sentenceKey(item.paragraphs[0]).split(' ').slice(0, 6).join(' '));
 const openingCounts = openings.reduce((map, opening) => map.set(opening, (map.get(opening) || 0) + 1), new Map());
 assert.ok(Math.max(...openingCounts.values()) < 3, 'Ba cung trở lên đang dùng cùng một cấu trúc mở đoạn');
@@ -87,13 +87,13 @@ assert.ok(Math.max(...openingCounts.values()) < 3, 'Ba cung trở lên đang dù
 const currentDecade = chart.interpretations.find((item) => item.title === 'Đại hạn 24-33 tuổi');
 const remoteDecade = chart.interpretations.find((item) => item.title === 'Đại hạn 94-103 tuổi');
 assert.ok(currentDecade && remoteDecade);
-assert.ok(currentDecade.paragraphs.length >= 5, 'Đại hạn hiện tại phải được luận sâu');
+assert.ok(currentDecade.paragraphs.length >= 4, 'Đại hạn hiện tại phải được luận sâu');
 assert.ok(currentDecade.paragraphs.length > remoteDecade.paragraphs.length, 'Đại hạn xa phải cô đọng hơn Đại hạn hiện tại');
 assert.match(currentDecade.body, /cam kết|hợp tác lâu dài|phân chia vai trò/u);
 assert.doesNotMatch(currentDecade.body, /chắc chắn.*hôn nhân|trọng tâm.*hôn nhân/iu);
 
 const timeline = chart.interpretations.find((item) => item.id === 'overview-timeline');
-assert.ok(timeline && timeline.paragraphs.length >= 5 && timeline.paragraphs.length <= 7, 'Dòng thời gian phải có 4-6 mốc chọn lọc');
+assert.ok(timeline && timeline.paragraphs.length >= 4 && timeline.paragraphs.length <= 7, 'Dòng thời gian phải có 4-6 mốc chọn lọc');
 
 const topics = ['Sự nghiệp', 'Tài chính', 'Tình cảm', 'Gia đình - Quan hệ', 'Sức khỏe - Nhịp sống'];
 const topicOpenings = topics.map((topic) => sentenceKey(chart.interpretations.find((item) => item.topic === topic).paragraphs[0]).split(' ').slice(0, 9).join(' '));

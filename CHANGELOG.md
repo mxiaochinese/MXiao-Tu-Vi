@@ -1,5 +1,14 @@
 # Changelog
 
+## Luận giải có kết luận cụ thể
+
+- Mỗi mục mở bằng một câu kết luận về con người hoặc tình hình, sau đó giải thích bằng lời thường, năm tốt và năm xấu, phần "Rút ra cho mình". Tên sao, tên cung chỉ còn ở dòng căn cứ.
+- Thêm `src/engine/verdicts.js`: 38 kiểu người (14 chính tinh và 24 cặp đồng cung) cho tính cách, công việc, tiền bạc, tình cảm; các bảng xét hai cung cạnh nhau để ra kết luận chung.
+- Tính từng năm trong mười năm tới bằng công thức sao lưu và tiểu hạn sẵn có: năm thuận, năm khó, năm dễ đổi việc, năm có chuyện lớn về tình cảm, năm hợp mua bán nhà đất.
+- Xếp lại thứ tự: Tổng quan, năm mặt đời sống, vận năm và tháng, Đại vận, Mệnh - Thân, 12 cung để tra cứu. Mục Tiểu vận gộp vào vận năm.
+- `tests/combinations.test.cjs` bắt lỗi nếu tên sao lọt vào lời luận hoặc thiếu kết luận, phần rút ra, căn cứ.
+- Không đổi công thức an sao, Đại hạn, Tiểu hạn hay sao lưu.
+
 ## Giao diện PDF Tử Vi
 
 - Thiết kế lại bìa, tổng quan có mục lục, lá số 12 cung, chi tiết sao, luận giải hai cột và bảng so sánh giờ sinh.
