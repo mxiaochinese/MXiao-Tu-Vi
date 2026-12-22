@@ -44,5 +44,5 @@ const engineBundle = fs.readFileSync(path.join(dist, 'assets/engine.bundle.js'),
 assert.match(engineBundle, /Tử Phủ Vũ Tướng/);
 assert.match(engineBundle, /Sát Phá Tham/);
 assert.match(engineBundle, /giáp cung/);
-assert.match(engineBundle, /Dòng thời gian đáng chú ý/);
+assert.match(engineBundle, /Mười năm tới/);
 console.log(`Final public package validation passed: ${relative.length} files`);

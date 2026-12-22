@@ -1,5 +1,40 @@
 # Changelog
 
+## Soát lời luận qua 10 lá số
+
+- Câu ngược chiều với kết luận được tách riêng hoặc nối bằng "Tuy vậy", "Bù lại", nên một cung không còn vừa khen vừa chê lẫn lộn.
+- Lời rút ra theo tuổi cho trẻ em và người lớn tuổi; lời khuyên của đại hạn tính cả số năm còn lại và quãng kế tiếp.
+- Sửa quãng thuận bị gọi là quãng khó nhất, năm có việc tình cảm mà mục tình cảm nói ít thay đổi, căn cứ thiếu sao lưu ở cung đối.
+- Câu ngắn dưới 20 ký tự không còn bị bỏ mất. Không in đại hạn bắt đầu từ 95 tuổi.
+- Thêm `docs/QUY_UOC_LUAN_GIAI.md` và các kiểm tra tương ứng khi quét 1.500 lá số.
+
+## Luận giải có kết luận cụ thể
+
+- Mỗi mục mở bằng một câu kết luận về con người hoặc tình hình, sau đó giải thích bằng lời thường, năm tốt và năm xấu, phần "Rút ra cho mình". Tên sao, tên cung chỉ còn ở dòng căn cứ.
+- Thêm `src/engine/verdicts.js`: 38 kiểu người (14 chính tinh và 24 cặp đồng cung) cho tính cách, công việc, tiền bạc, tình cảm; các bảng xét hai cung cạnh nhau để ra kết luận chung.
+- Tính từng năm trong mười năm tới bằng công thức sao lưu và tiểu hạn sẵn có: năm thuận, năm khó, năm dễ đổi việc, năm có chuyện lớn về tình cảm, năm hợp mua bán nhà đất.
+- Xếp lại thứ tự: Tổng quan, năm mặt đời sống, vận năm và tháng, Đại vận, Mệnh - Thân, 12 cung để tra cứu. Mục Tiểu vận gộp vào vận năm.
+- `tests/combinations.test.cjs` bắt lỗi nếu tên sao lọt vào lời luận hoặc thiếu kết luận, phần rút ra, căn cứ.
+- Không đổi công thức an sao, Đại hạn, Tiểu hạn hay sao lưu.
+
+## Giao diện PDF Tử Vi
+
+- Thiết kế lại bìa, tổng quan có mục lục, lá số 12 cung, chi tiết sao, luận giải hai cột và bảng so sánh giờ sinh.
+- Nhúng phông Gilroy dạng vector cho cả ba báo cáo, thay cho chữ dựng từ ảnh; bề rộng chữ tính theo phông nên không còn tràn khung.
+- Đoạn văn không bị cắt giữa hai trang.
+- Bảng so sánh giờ sinh không còn đánh dấu khác nhau khi không có chính tinh nào đổi cung.
+
+## Viết lại lời luận Tử Vi
+
+- Thay cách ráp cụm danh từ bằng kho câu viết sẵn trọn vẹn: 14 chính tinh ở từng cung, cung vô chính diệu mượn sao đối cung, Tứ Hóa và các cặp phụ tinh theo cung, đại hạn, tiểu hạn, bốn mặt của vận năm và từng tháng.
+- Dùng giọng thầy xem tử vi: câu ngắn, nói thẳng, không văn vẻ; mỗi mục có nhận định rõ tốt, xấu hay trung bình.
+- Luận theo tổ hợp: 24 cặp chính tinh đồng cung, 20 tổ hợp phụ tinh và Tứ Hóa, sao lưu gặp sao gốc, câu kết khi sao tốt và sao xấu trái chiều.
+- Vận năm và vận tháng có lời riêng cho người dưới 18 tuổi mụ và từ 70 tuổi mụ.
+- Thêm `tests/combinations.test.cjs` quét 1.500 lá số, đủ 468 trường hợp chính tinh theo cung.
+- Tổng quan chỉ ra cung thuận nhất và cung phải để tâm nhất của từng lá số.
+- Tạm tắt phần chân dung do máy chủ tổng hợp ở Tử Vi vì văn phong không khớp lời luận mới.
+- Không đổi công thức an sao, Đại hạn, Tiểu hạn hay sao lưu.
+
 ## Chất lượng luận giải và khả năng đọc PDF
 
 - Viết lại phần tổng hợp 12 cung, Mệnh - Thân, chuyên đề và Đại hạn để loại câu khung lặp, giảm thuật ngữ cơ học và tạo kết luận liên cung cụ thể.

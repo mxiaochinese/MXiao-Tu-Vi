@@ -208,11 +208,11 @@ try:
         assert desktop.locator('#pdf-options-panel').is_hidden()
         desktop.locator('#pdf-options-button').click()
         assert desktop.locator('#pdf-options-panel').is_visible()
-        assert desktop.locator('[data-pdf-section]').count() == 14
-        assert desktop.locator('[data-pdf-section]:checked').count() == 14
-        assert '14/14' in desktop.locator('#pdf-options-summary').inner_text()
+        assert desktop.locator('[data-pdf-section]').count() == 13
+        assert desktop.locator('[data-pdf-section]:checked').count() == 13
+        assert '13/13' in desktop.locator('#pdf-options-summary').inner_text()
         desktop.locator('[data-pdf-preset="fortune"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 7
+        assert desktop.locator('[data-pdf-section]:checked').count() == 6
         assert desktop.locator('[data-pdf-section="tai_chinh"]').is_checked() is False
         assert desktop.locator('[data-pdf-section="van_han"]').is_checked()
         assert desktop.locator('#print-button').count() == 0
@@ -227,7 +227,7 @@ try:
         selected_page_count = int(selected_count_match.group(1))
         assert 4 <= selected_page_count <= 16
         desktop.locator('[data-pdf-preset="full"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 14
+        assert desktop.locator('[data-pdf-section]:checked').count() == 13
 
         desktop.locator('#timezoneSearch').fill('New York')
         assert desktop.locator('#timezone option[value="America/New_York"]').count() == 1
@@ -259,10 +259,10 @@ try:
         desktop.locator('#compareHourB').select_option('6')
         desktop.locator('#run-hour-comparison').click()
         assert desktop.locator('.comparison-row.changed').count() >= 1
-        assert desktop.locator('[data-pdf-section]').count() == 15
+        assert desktop.locator('[data-pdf-section]').count() == 14
         assert desktop.locator('[data-pdf-section="so_sanh_gio"]').is_checked()
         desktop.locator('[data-pdf-preset="full"]').click()
-        assert desktop.locator('[data-pdf-section]:checked').count() == 15
+        assert desktop.locator('[data-pdf-section]:checked').count() == 14
         desktop.screenshot(path=ROOT / 'screenshots/desktop-v2.png', full_page=True)
         with desktop.expect_download(timeout=90000) as info:
             desktop.locator('#pdf-button').click()
@@ -272,7 +272,9 @@ try:
         download.save_as(pdf)
         data = pdf.read_bytes()
         assert data.startswith(b'%PDF-1.7')
-        assert pdf.stat().st_size > 500000
+        # Chữ nhúng dạng vector nên tệp nhẹ hơn chữ dựng từ ảnh trước đây.
+        assert pdf.stat().st_size > 300000
+        assert b'/Subtype /CIDFontType0C' in data
         count_match = re.search(rb'/Count (\d+)\b', data)
         assert count_match
         page_count = int(count_match.group(1))
@@ -306,8 +308,8 @@ try:
         regression_info_text = subprocess.check_output(['pdfinfo', str(regression_pdf)], text=True)
         assert 'Vũ Minh Hiếu' in regression_text
         assert '20/10/2001' in regression_text
-        assert 'Đại hạn 24-33 tuổi' in regression_text
-        assert 'cam kết, hợp tác lâu dài' in regression_text
+        assert 'Đại hạn 24-33 tuổi' in ' '.join(regression_text.split())
+        assert 'yêu đương, kết hôn hoặc hợp tác lâu dài' in ' '.join(regression_text.split())
         assert 'Tagged:' in regression_info_text and 'yes' in regression_info_text.lower()
         assert regression_data.count(b'/Subtype /Image') >= 1
         assert b'/StructTreeRoot' in regression_data
@@ -475,7 +477,7 @@ try:
         assert mobile.locator('.chart-panel').evaluate('e => e.scrollWidth > e.clientWidth')
         mobile.locator('#pdf-options-button').click()
         assert mobile.locator('#pdf-options-panel').is_visible()
-        assert mobile.locator('[data-pdf-section]').count() == 14
+        assert mobile.locator('[data-pdf-section]').count() == 13
         assert mobile.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         mobile.screenshot(path=ROOT / 'screenshots/mobile-v2.png', full_page=True)
         mobile.locator('#tool-astrology').click()

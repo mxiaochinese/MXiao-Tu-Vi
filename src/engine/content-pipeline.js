@@ -176,7 +176,7 @@ function finalizeInterpretations(items) {
                 }
             });
             const combined = kept.join(" ").trim();
-            if (combined.length >= 70) {
+            if (combined.length >= 10) {
                 paragraphs.push(combined);
             }
         });
@@ -184,6 +184,9 @@ function finalizeInterpretations(items) {
             const fallback = cleanSentence(`${item.title} được đặt trong chủ đề ${item.topic}. ${item.paragraphs[0]}`);
             paragraphs.push(fallback);
         }
-        return { id: item.id, topic: item.topic, title: item.title, paragraphs, body: paragraphs.join("\n\n") };
+        const headline = item.headline ? cleanSentence(item.headline) : "";
+        const takeaway = item.takeaway ? cleanSentence(item.takeaway) : "";
+        const basis = item.basis ? cleanSentence(item.basis) : "";
+        return { id: item.id, topic: item.topic, title: item.title, headline, paragraphs, takeaway, basis, body: [headline, ...paragraphs, takeaway].filter(Boolean).join("\n\n") };
     });
 }

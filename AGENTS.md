@@ -29,6 +29,7 @@ Không tuyên bố PDF/UA-1 compliant nếu veraPDF không trả `isCompliant="t
 
 ## Quy tắc nội dung
 
+- Lời luận Tử Vi phải theo `docs/QUY_UOC_LUAN_GIAI.md`.
 - Luận giải chính phải là đoạn văn phân tích logic, không biến trở lại thành bullet dữ kiện.
 - Không thêm khuyến nghị y tế, tài chính hoặc quyết định đời sống mang tính chỉ đạo.
 - Không dùng ngôn ngữ chắc chắn tuyệt đối cho dự báo.
@@ -45,5 +46,6 @@ Không tuyên bố PDF/UA-1 compliant nếu veraPDF không trả `isCompliant="t
 ## Deploy
 
 - `npm run verify` phải xanh trước khi push.
-- GitHub Pages deploy thư mục `dist` qua workflow có sẵn.
+- GitHub Pages deploy thư mục `dist` qua workflow có sẵn, mỗi khi `main` có commit mới.
+- `mxiao.edu.vn/huyen-hoc/` đọc trực tiếp từ GitHub Pages nên tự đổi theo `main`, trễ tối đa khoảng 10 phút do bộ nhớ đệm.
 - Không đưa tests, fixtures, scripts hay tài liệu phát triển vào `dist`.

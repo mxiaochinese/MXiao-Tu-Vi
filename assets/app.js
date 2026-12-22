@@ -21,11 +21,11 @@
     cycle: "Vòng sao"
   };
   const BRANCH_LABELS = ["", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-  const EXPORT_SECTION_IDS = ["cover", "overview", "chart", "menh_than", "cung_12", "dai_van", "tieu_van", "van_han", "luu_nguyet", "su_nghiep", "tai_chinh", "tinh_cam", "gia_dinh", "suc_khoe"];
+  const EXPORT_SECTION_IDS = ["cover", "overview", "chart", "menh_than", "cung_12", "dai_van", "van_han", "luu_nguyet", "su_nghiep", "tai_chinh", "tinh_cam", "gia_dinh", "suc_khoe"];
   const EXPORT_PRESETS = {
     full: EXPORT_SECTION_IDS,
     summary: ["cover", "overview", "chart", "menh_than", "van_han"],
-    fortune: ["cover", "overview", "chart", "dai_van", "tieu_van", "van_han", "luu_nguyet"],
+    fortune: ["cover", "overview", "chart", "dai_van", "van_han", "luu_nguyet"],
     palaces: ["cover", "overview", "chart", "menh_than", "cung_12"]
   };
   const state = { calendarType: "solar", gender: "male", timeMode: "exact", chart: null, lastInput: null, lastNormalized: null, comparison: null, selectedPalaceId: 1, topic: "Tổng quan", wholePersonProfile: null, pdfSections: new Set(EXPORT_SECTION_IDS), pdfPreset: "full" };
@@ -349,7 +349,7 @@
   function orderedTopics(chart) {
     const existing = new Set(chart.interpretations.map((item) => item.topic));
     const periodTopics = Array.from(existing).filter((topic) => topic.startsWith("Vận hạn ") || topic.startsWith("Lưu nguyệt "));
-    const desired = ["Tổng quan", "Mệnh - Thân", "12 cung", "Đại vận", "Tiểu vận", ...periodTopics, "Sự nghiệp", "Tài chính", "Tình cảm", "Gia đình - Quan hệ", "Sức khỏe - Nhịp sống"];
+    const desired = ["Tổng quan", "Sự nghiệp", "Tài chính", "Tình cảm", "Gia đình - Quan hệ", "Sức khỏe - Nhịp sống", ...periodTopics, "Đại vận", "Mệnh - Thân", "12 cung"];
     return desired.filter((topic) => existing.has(topic));
   }
 
@@ -362,17 +362,16 @@
       { id: "cover", label: "Trang bìa" },
       { id: "overview", label: "Tổng quan lá số" },
       { id: "chart", label: "Lá số 12 cung" },
-      { id: "menh_than", label: "Mệnh - Thân", topic: "Mệnh - Thân" },
-      { id: "cung_12", label: "Luận giải 12 cung", topic: "12 cung" },
-      { id: "dai_van", label: "Đại vận", topic: "Đại vận" },
-      { id: "tieu_van", label: "Tiểu vận", topic: "Tiểu vận" },
       { id: "van_han", label: `Vận hạn ${chart.input.viewYear}`, topic: `Vận hạn ${chart.input.viewYear}` },
       { id: "luu_nguyet", label: chart.input.viewScope === "all_months" ? `Lưu nguyệt cả năm ${chart.input.viewYear}` : `Lưu nguyệt tháng ${chart.input.viewMonth || ""}${chart.input.viewLeap ? " nhuận" : ""}`.trim(), topic: monthTopic },
       { id: "su_nghiep", label: "Sự nghiệp", topic: "Sự nghiệp" },
       { id: "tai_chinh", label: "Tài chính", topic: "Tài chính" },
       { id: "tinh_cam", label: "Tình cảm", topic: "Tình cảm" },
       { id: "gia_dinh", label: "Gia đình - Quan hệ", topic: "Gia đình - Quan hệ" },
-      { id: "suc_khoe", label: "Sức khỏe - Nhịp sống", topic: "Sức khỏe - Nhịp sống" }
+      { id: "suc_khoe", label: "Sức khỏe - Nhịp sống", topic: "Sức khỏe - Nhịp sống" },
+      { id: "dai_van", label: "Đại vận", topic: "Đại vận" },
+      { id: "menh_than", label: "Mệnh - Thân", topic: "Mệnh - Thân" },
+      { id: "cung_12", label: "Tra cứu 12 cung", topic: "12 cung" }
     ].map((item) => ({ ...item, available: !item.topic || topics.has(item.topic) })).concat(state.comparison ? [{ id: "so_sanh_gio", label: "So sánh hai khung giờ sinh", available: true }] : []);
   }
 
@@ -465,7 +464,7 @@
     if (chartA.analysis.activeDecadeLabel) rows.splice(rows.length - 1, 0, [`Đại vận năm ${chartA.input.viewYear}`, chartA.analysis.activeDecadeLabel, chartB.analysis.activeDecadeLabel]);
     if (chartA.analysis.minorFortuneLabel) rows.splice(rows.length - 1, 0, ["Tiểu hạn", chartA.analysis.minorFortuneLabel, chartB.analysis.minorFortuneLabel]);
     if (chartA.analysis.monthlyLabel) rows.splice(rows.length - 1, 0, ["Lưu nguyệt", chartA.analysis.monthlyLabel, chartB.analysis.monthlyLabel]);
-    const normalizedRows = rows.map(([label, valueA, valueB]) => ({ label, valueA, valueB, changed: valueA !== valueB || label === "Vị trí 14 chính tinh" }));
+    const normalizedRows = rows.map(([label, valueA, valueB]) => ({ label, valueA, valueB, changed: valueA !== valueB || (label === "Vị trí 14 chính tinh" && movedMajor > 0) }));
     return {
       labelA: `Giờ ${BRANCH_LABELS[branchA]} (${branchRange(branchA)})`,
       labelB: `Giờ ${BRANCH_LABELS[branchB]} (${branchRange(branchB)})`,
@@ -522,9 +521,17 @@
     return String(item.body || "").split(/\n\s*\n/).map((value) => value.trim()).filter(Boolean);
   }
 
+  // Các mục có nhãn đứng đầu dòng: tên mặt, năm, quãng tuổi.
+  const LABELLED_ITEMS = new Set(["overview-structure", "overview-summary", "overview-years", "overview-timeline"]);
+
   function renderReportCard(item) {
     const paragraphs = interpretationParagraphs(item);
-    return `<article class="report-card"><h3>${esc(item.title)}</h3><div class="report-copy">${paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}</div></article>`;
+    const labelled = LABELLED_ITEMS.has(item.id);
+    const copy = paragraphs.map((paragraph) => {
+      const parts = labelled ? /^([^:.]+): (.+)$/su.exec(paragraph) : null;
+      return parts ? `<p class="report-entry"><strong>${esc(parts[1])}</strong> ${esc(parts[2])}</p>` : `<p>${esc(paragraph)}</p>`;
+    }).join("");
+    return `<article class="report-card"><h3>${esc(item.title)}</h3><div class="report-copy">${item.headline ? `<p class="report-headline">${esc(item.headline)}</p>` : ""}${copy}</div>${item.takeaway ? `<div class="report-takeaway"><strong>Rút ra cho mình</strong><p>${esc(item.takeaway)}</p></div>` : ""}${item.basis ? `<p class="report-basis">Căn cứ: ${esc(item.basis)}</p>` : ""}</article>`;
   }
 
   function synthesizedOverviewCards() {
@@ -555,8 +562,11 @@
     renderPdfOptions();
   }
 
+  // Phần Tổng quan đã có chân dung viết riêng cho từng lá số, nên tạm không gọi bản tổng hợp từ máy chủ.
+  const USE_SERVER_PORTRAIT = false;
+
   async function synthesizeOverview(chart) {
-    if (!S || !chart) return;
+    if (!USE_SERVER_PORTRAIT || !S || !chart) return;
     const input = S.tuviInput(chart);
     if (!input.evidence.length) return;
     const profile = await S.requestWholePerson(input);

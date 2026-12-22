@@ -1,8 +1,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { loadPdfFonts } = require('./pdf-font-data.cjs');
 
 const root = path.resolve(__dirname, '..');
-const moduleNames = ['constants', 'profiles', 'time-correction', 'core', 'nayin', 'brightness', 'stars', 'fortune', 'patterns', 'content-pipeline', 'interpreter', 'engine'];
+const moduleNames = ['constants', 'profiles', 'time-correction', 'core', 'nayin', 'brightness', 'stars', 'fortune', 'patterns', 'content-pipeline', 'readings', 'verdicts', 'interpreter', 'engine'];
 
 function clean(source) {
   return source.replace(/^"use strict";\s*/, '').replace(/\/\/# sourceMappingURL=.*$/gm, '');
@@ -20,7 +21,7 @@ fs.copyFileSync(path.join(root, 'src/calendar.js'), path.join(root, 'assets/cale
 fs.writeFileSync(path.join(root, 'assets/engine.bundle.js'), output);
 
 const pdfSource = clean(fs.readFileSync(path.join(root, 'src/pdf/client-pdf.cjs'), 'utf8'));
-const pdfOutput = `(function(global){\n"use strict";\nconst module={exports:{}}; const exports=module.exports;\n${pdfSource}\nglobal.MXiaoPdf=Object.freeze(module.exports);\n})(typeof globalThis!=='undefined'?globalThis:window);\n`;
+const pdfOutput = `(function(global){\n"use strict";\nconst module={exports:{}}; const exports=module.exports;\nconst MXIAO_PDF_FONTS=${JSON.stringify(loadPdfFonts(root))};\n${pdfSource}\nglobal.MXiaoPdf=Object.freeze(module.exports);\n})(typeof globalThis!=='undefined'?globalThis:window);\n`;
 fs.writeFileSync(path.join(root, 'assets/pdf.bundle.js'), pdfOutput);
 
 const astrologyModules = ['synthesis', 'engine'];

@@ -79,7 +79,7 @@ for (let index = 0; index < longSentences.length; index += 1) {
 
 const palaceItems = chart.interpretations.filter((item) => item.topic === '12 cung');
 assert.equal(palaceItems.length, 12);
-for (const item of palaceItems) assert.ok(item.paragraphs.length >= 2 && item.paragraphs.length <= 4, `${item.title} phải có 2-4 đoạn`);
+for (const item of palaceItems) assert.ok(item.body.length < 420, `${item.title} là phần tra cứu, phải ngắn`);
 const openings = palaceItems.map((item) => sentenceKey(item.paragraphs[0]).split(' ').slice(0, 6).join(' '));
 const openingCounts = openings.reduce((map, opening) => map.set(opening, (map.get(opening) || 0) + 1), new Map());
 assert.ok(Math.max(...openingCounts.values()) < 3, 'Ba cung trở lên đang dùng cùng một cấu trúc mở đoạn');
@@ -87,16 +87,35 @@ assert.ok(Math.max(...openingCounts.values()) < 3, 'Ba cung trở lên đang dù
 const currentDecade = chart.interpretations.find((item) => item.title === 'Đại hạn 24-33 tuổi');
 const remoteDecade = chart.interpretations.find((item) => item.title === 'Đại hạn 94-103 tuổi');
 assert.ok(currentDecade && remoteDecade);
-assert.ok(currentDecade.paragraphs.length >= 5, 'Đại hạn hiện tại phải được luận sâu');
+assert.ok(currentDecade.paragraphs.length >= 4, 'Đại hạn hiện tại phải được luận sâu');
 assert.ok(currentDecade.paragraphs.length > remoteDecade.paragraphs.length, 'Đại hạn xa phải cô đọng hơn Đại hạn hiện tại');
 assert.match(currentDecade.body, /cam kết|hợp tác lâu dài|phân chia vai trò/u);
 assert.doesNotMatch(currentDecade.body, /chắc chắn.*hôn nhân|trọng tâm.*hôn nhân/iu);
 
 const timeline = chart.interpretations.find((item) => item.id === 'overview-timeline');
-assert.ok(timeline && timeline.paragraphs.length >= 5 && timeline.paragraphs.length <= 7, 'Dòng thời gian phải có 4-6 mốc chọn lọc');
+assert.ok(timeline && timeline.paragraphs.length >= 4 && timeline.paragraphs.length <= 7, 'Dòng thời gian phải có 4-6 mốc chọn lọc');
 
 const topics = ['Sự nghiệp', 'Tài chính', 'Tình cảm', 'Gia đình - Quan hệ', 'Sức khỏe - Nhịp sống'];
 const topicOpenings = topics.map((topic) => sentenceKey(chart.interpretations.find((item) => item.topic === topic).paragraphs[0]).split(' ').slice(0, 9).join(' '));
 assert.equal(new Set(topicOpenings).size, topics.length, 'Các chuyên đề không được dùng cùng một câu mở đầu');
+
+// Quét nhiều lá số để bắt câu ráp lỗi và khuôn văn cũ quay lại.
+const assembled = /undefined|null|NaN|[{}$]|\.\.|,,|\s[,.;]|\s{2}/u;
+const stiff = ['ở trạng thái', 'phần phải xử lý', 'khả năng làm kết luận thay đổi rõ nhất', 'yếu tố giải thích nhận định này', 'ở người này', 'khiến người này', 'đáng chú ý nằm ở', 'không phải', 'chứ không', 'giống như', 'nói cách khác', '—'];
+let scanned = 0;
+for (let index = 0; index < 60; index += 1) {
+  const birth = { ...normalizedBirth(), hourBranch: 1 + (index * 5) % 12 };
+  const [year, month, day] = [1950 + index, 1 + (index * 5) % 12, 1 + (index * 7) % 28];
+  const lunar = calendar.solarToLunar(day, month, year, 7);
+  Object.assign(birth, { solar: { year, month, day }, originalSolar: { year, month, day }, lunar, yearStem: core.getYearStem(lunar.year), yearBranch: core.getYearBranch(lunar.year), yearCanChi: core.getYearCanChi(lunar.year) });
+  const sample = engine.buildTuviChart({ fullName: 'Quét văn phong', gender: index % 2 ? 'male' : 'female', calendarType: 'solar', lunarLeap: false, timezone: 'Asia/Ho_Chi_Minh', viewScope: index % 3 ? 'yearly' : 'natal_overview', ...(index % 3 ? { viewYear: 2026 } : {}), timePrecision: 'branch', birthHourBranch: birth.hourBranch, calculationProfileId: 'VN_TAN_BIEN_1956' }, birth);
+  for (const paragraph of sample.interpretations.flatMap((item) => item.paragraphs)) {
+    scanned += 1;
+    assert.doesNotMatch(paragraph, assembled, `Câu ráp lỗi: ${paragraph}`);
+    for (const phrase of stiff) assert.ok(!paragraph.includes(phrase), `Khuôn văn cũ quay lại (${phrase}): ${paragraph}`);
+    assert.doesNotMatch(paragraph, /(?:^|[.!?] )Bạn (?!bè|đời|cùng)/u, `Lời luận không xưng "bạn": ${paragraph}`);
+  }
+}
+assert.ok(scanned > 3000);
 
 console.log(`Content quality regression passed: ${paragraphs.length} paragraphs for Vũ Minh Hiếu`);

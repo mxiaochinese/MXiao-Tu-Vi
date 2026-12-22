@@ -137,8 +137,8 @@ assert.equal(natalScoped.annualStars.length, 0);
 assert.equal(natalScoped.monthlyStars.length, 0);
 assert.equal(natalScoped.dailyStars.length, 0);
 assert.equal(natalScoped.hourlyStars.length, 0);
-assert.equal(natalScoped.interpretations.filter((item) => item.topic === 'Đại vận').length, 12);
-assert.ok(!natalScoped.interpretations.some((item) => item.topic === 'Tiểu vận' || item.topic.startsWith('Vận hạn ') || item.topic.startsWith('Lưu nguyệt ')));
+assert.equal(natalScoped.interpretations.filter((item) => item.topic === 'Đại vận').length, natalScoped.palaces.filter((palace) => palace.decadeStart < 95).length);
+assert.ok(!natalScoped.interpretations.some((item) => item.topic.startsWith('Vận hạn ') || item.topic.startsWith('Lưu nguyệt ')));
 
 const yearlyScoped = engine.buildTuviChart({ ...scopedBase, viewScope: 'yearly', viewYear: 2026 }, leapBirth);
 assert.equal(yearlyScoped.input.viewYear, 2026);
@@ -148,7 +148,8 @@ const annualInterpretations = yearlyScoped.interpretations.filter((item) => item
 assert.equal(annualInterpretations.at(-1).id, 'year-conclusion');
 for (const id of ['year-career', 'year-finance', 'year-relationship', 'year-health']) {
   const item = annualInterpretations.find((entry) => entry.id === id);
-  assert.equal(item.paragraphs.length, 2, `${id} phải trình bày nền lá số và sao lưu, không lặp kết luận`);
+  assert.ok(item.headline && item.basis, `${id} phải có kết luận và căn cứ`);
+  assert.match(item.body, /So với chín năm sau đó/u, `${id} phải đặt năm này cạnh các năm khác`);
   assert.ok(item.paragraphs.every((paragraph) => /^\p{Lu}/u.test(paragraph)), `${id} phải viết hoa đầu đoạn`);
   assert.doesNotMatch(item.body, /Kết luận của năm|Kết quả thực tế cần đặt cùng/u);
 }
@@ -202,11 +203,11 @@ for (const gender of ['male', 'female']) {
         assert.ok(chart.analysis.annualDecadePalaceId === null || chart.analysis.annualDecadePalaceId >= 1);
         assert.ok(chart.analysis.minorFortunePalaceId >= 1 && chart.analysis.minorFortunePalaceId <= 12);
         const topics = new Set(chart.interpretations.map((item) => item.topic));
-        for (const topic of ['Tổng quan', '12 cung', 'Đại vận', 'Tiểu vận', `Vận hạn ${viewYear}`, 'Lưu nguyệt tháng 4', 'Lưu nhật ngày 15', 'Lưu thời giờ 7']) assert.ok(topics.has(topic));
+        for (const topic of ['Tổng quan', '12 cung', 'Đại vận', `Vận hạn ${viewYear}`, 'Lưu nguyệt tháng 4', 'Lưu nhật ngày 15', 'Lưu thời giờ 7']) assert.ok(topics.has(topic));
         assert.ok(chart.interpretations.length >= 30);
         assert.ok(chart.interpretations.every((item) => Array.isArray(item.paragraphs) && item.paragraphs.length >= 1));
         assert.ok(chart.interpretations.every((item) => !Object.prototype.hasOwnProperty.call(item, 'facts')));
-        assert.ok(chart.interpretations.every((item) => item.paragraphs.every((paragraph) => paragraph.length >= 80)));
+        assert.ok(chart.interpretations.every((item) => item.paragraphs.every((paragraph) => paragraph.length >= 20)));
         const interpretationParagraphs = chart.interpretations.flatMap((item) => item.paragraphs);
         assert.equal(new Set(interpretationParagraphs).size, interpretationParagraphs.length);
         assert.ok(interpretationParagraphs.every((paragraph) => !/^\s*(?:[-*•]|\d+[.)])\s+/u.test(paragraph)));
@@ -221,7 +222,7 @@ for (const gender of ['male', 'female']) {
         const validAgeRanges = new Set(chart.palaces.map((palace) => `${palace.decadeStart}-${palace.decadeEnd}`));
         for (const match of timeline.body.matchAll(/(\d+)-(\d+) tuổi/gu)) assert.ok(validAgeRanges.has(`${match[1]}-${match[2]}`));
         const palaceItems = chart.interpretations.filter((item) => item.topic === '12 cung');
-        assert.ok(new Set(palaceItems.map((item) => item.paragraphs.length)).size >= 2);
+        assert.ok(palaceItems.every((item) => item.headline && item.basis));
         const openings = palaceItems.map((item) => item.paragraphs[0].toLowerCase().split(/\s+/).slice(0, 3).join(' '));
         for (let index = 2; index < openings.length; index += 1) {
           assert.ok(!(openings[index] === openings[index - 1] && openings[index] === openings[index - 2]));
