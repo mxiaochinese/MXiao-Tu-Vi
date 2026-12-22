@@ -37,7 +37,7 @@ for (let index = 0; index < CHARTS; index += 1) {
     assert.ok(item.paragraphs.length, `${where}: mục ${item.id} trống`);
     return item.paragraphs;
   });
-  assert.equal(new Set(paragraphs).size, paragraphs.length, `${where}: có hai đoạn giống hệt nhau`);
+  assert.equal(new Set(paragraphs).size, paragraphs.length, `${where}: có hai đoạn giống hệt nhau: ${paragraphs.find((line, order) => paragraphs.indexOf(line) !== order)}`);
   paragraphs.forEach((paragraph) => assert.doesNotMatch(paragraph, broken, `${where}: câu ráp lỗi: ${paragraph}`));
 
   chart.interpretations.forEach((item) => {
@@ -48,6 +48,33 @@ for (let index = 0; index < CHARTS; index += 1) {
   personal.forEach((item) => assert.ok(item.headline && item.takeaway && item.basis, `${where}: ${item.id} thiếu kết luận, phần rút ra hoặc căn cứ`));
   assert.equal(chart.interpretations.find((item) => item.id === 'overview-years').paragraphs.length, 11, `${where}: thiếu dòng mười năm tới`);
   seen.personal.add(personal.map((item) => item.body).join('\n'));
+
+  // Các lỗi gặp khi đọc thử 10 lá số: lời nói ngược kết luận, sai tuổi, sai thời điểm.
+  const age = chart.nominalAge;
+  const find = (id) => chart.interpretations.find((item) => item.id === id);
+  paragraphs.forEach((paragraph) => assert.doesNotMatch(paragraph, /^Tuy vậy/u, `${where}: đoạn mở đầu bằng câu nối: ${paragraph}`));
+  chart.palaces.forEach((palace) => {
+    const item = find(`palace-${palace.id}`);
+    const good = verdicts.PALACE_STATE.good.some((state) => item.headline.endsWith(` ${state}.`));
+    const hard = verdicts.PALACE_STATE.hard.some((state) => item.headline.endsWith(` ${state}.`));
+    palace.stars.filter((star) => star.group === 'major').forEach((star) => {
+      const tone = text.toneInPalace(star.id, palace.name);
+      const line = text.STAR_PALACE[star.id][palace.name].replace(/^[^,]+, /u, '').slice(1);
+      if ((good && tone === '-') || (hard && tone === '+')) assert.ok(!item.paragraphs[0].includes(line) || item.paragraphs[0].includes(verdicts.SIDE_ONLY[good ? 'good' : 'hard']), `${where}: ${palace.name} nói ngược kết luận: ${item.headline} ${item.paragraphs[0]}`);
+    });
+  });
+  const labels = Object.fromEntries(find('overview-timeline').paragraphs.slice(1).map((line) => line.match(/^(\S+) tuổi \(([^)]+)\)/u).slice(1)));
+  for (const id of ['career-synthesis', 'finance-synthesis']) {
+    const [, worst] = find(id).body.match(/Quãng (?:hay phải đổi hoặc làm lại|dễ hụt tiền nhất) là (\S+) tuổi/u) || [];
+    if (worst) assert.notEqual(labels[worst], 'thuận', `${where}: quãng thuận bị gọi là quãng khó nhất`);
+  }
+  const personalTips = personal.map((item) => item.takeaway).join(' ');
+  if (age < 18) assert.doesNotMatch(personalTips, /lương|sếp|vợ chồng|cưới|đầu tư/u, `${where}: lời khuyên người lớn cho trẻ em`);
+  if (age >= 65) assert.doesNotMatch(personalTips, /lương|sếp|ứng tuyển|nghề đúng|trước khi cưới/u, `${where}: lời khuyên người đi làm cho người già`);
+  const decade = chart.interpretations.find((item) => item.topic === 'Đại vận' && item.takeaway);
+  const [, tipYear] = (decade && decade.takeaway.match(/còn lại là (\d{4})/u)) || [];
+  if (tipYear) assert.ok(Number(tipYear) >= (VIEWS[index % VIEWS.length].viewYear || 2026), `${where}: khuyên làm việc lớn vào năm đã qua`);
+  if (find('year-relationship') && age >= 22 && age < 70 && /chuyện tình cảm, cưới hỏi/u.test(find('year-synthesis').headline)) assert.doesNotMatch(find('year-relationship').headline, /ít thay đổi/u, `${where}: việc chính là tình cảm nhưng mục tình cảm nói không đổi`);
 
   chart.palaces.forEach((palace) => {
     const major = palace.stars.filter((star) => star.group === 'major').map((star) => star.id).sort();

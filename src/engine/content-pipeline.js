@@ -176,7 +176,7 @@ function finalizeInterpretations(items) {
                 }
             });
             const combined = kept.join(" ").trim();
-            if (combined.length >= 20) {
+            if (combined.length >= 10) {
                 paragraphs.push(combined);
             }
         });

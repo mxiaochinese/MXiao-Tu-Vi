@@ -279,9 +279,9 @@ exports.ROUGH = {
 
 // Lý do cụ thể khiến một năm tốt hoặc xấu, theo từng mặt.
 exports.CAUSE = {
-    "Quan Lộc": { "Hóa Lộc": "có việc mới tốt hơn hoặc được tăng lương", "Lộc Tồn": "việc ổn và thu nhập chắc", "Hóa Quyền": "được giao quyền hoặc lên vị trí", "Hóa Khoa": "được ghi nhận, thi cử và xét duyệt thuận", "Thiên Mã": "đổi chỗ làm hoặc hay đi công tác", "Hóa Kỵ": "dễ bị hiểu lầm, giấy tờ sai sót, việc phải làm lại", "Kình Dương": "dễ va với cấp trên hoặc đối thủ", "Đà La": "việc kéo dài, chờ mãi chưa chốt", other: "áp lực nhiều, dễ nản" },
+    "Quan Lộc": { "Hóa Lộc": "được tăng lương hoặc có lời mời tốt", "Lộc Tồn": "việc ổn và thu nhập chắc", "Hóa Quyền": "được giao quyền hoặc lên vị trí", "Hóa Khoa": "được ghi nhận, thi cử và xét duyệt thuận", "Thiên Mã": "đổi chỗ làm hoặc hay đi công tác", "Hóa Kỵ": "dễ bị hiểu lầm, giấy tờ sai sót, việc phải làm lại", "Kình Dương": "dễ va với cấp trên hoặc đối thủ", "Đà La": "việc kéo dài, chờ mãi chưa chốt", other: "áp lực nhiều, dễ nản" },
     "Tài Bạch": { "Hóa Lộc": "có thêm nguồn thu", "Lộc Tồn": "tiền vào đều và để dành được", "Hóa Quyền": "tự quyết được chuyện tiền, làm ăn có đà", "Hóa Khoa": "có người giúp vốn hoặc được trả đúng công", "Thiên Mã": "tiền đến từ chỗ xa hoặc việc đi lại", "Hóa Kỵ": "tiền dễ kẹt, nợ khó đòi, giấy tờ sai", "Kình Dương": "dễ mất tiền vì quyết vội hoặc tranh chấp", "Đà La": "khoản thu bị kéo dài, tiền về chậm", other: "có khoản chi ngoài dự tính" },
-    "Phu Thê": { "Hóa Lộc": "tình cảm ngọt, người độc thân dễ gặp duyên", "Lộc Tồn": "yên ấm, hợp tính chuyện lâu dài", "Hóa Quyền": "có việc phải quyết với người kia", "Hóa Khoa": "nói chuyện dễ hiểu nhau, có người tốt giới thiệu", "Thiên Mã": "hay xa nhau vì công việc", "Hóa Kỵ": "dễ hiểu lầm và nghi nhau", "Kình Dương": "dễ cãi to vì lời nói nóng", "Đà La": "giận ngầm kéo dài", other: "có chuyện buồn hoặc phải lo cho nhau" },
+    "Phu Thê": { "Hóa Lộc": "hai người dễ chiều nhau, có người tốt để ý", "Lộc Tồn": "yên ấm, hợp tính chuyện lâu dài", "Hóa Quyền": "dám quyết chuyện lớn cùng nhau", "Hóa Khoa": "nói chuyện dễ hiểu nhau, có người tốt giới thiệu", "Thiên Mã": "hay xa nhau vì công việc", "Hóa Kỵ": "dễ hiểu lầm và nghi nhau", "Kình Dương": "dễ cãi to vì lời nói nóng", "Đà La": "giận ngầm kéo dài", other: "có chuyện buồn hoặc phải lo cho nhau" },
     "Tật Ách": { "Hóa Lộc": "người khỏe, ăn ngủ tốt", "Lộc Tồn": "sức bền, ít ốm", "Hóa Quyền": "có sức làm việc", "Hóa Khoa": "có bệnh cũng gặp đúng thầy", "Thiên Mã": "đi lại nhiều nên mau mệt", "Hóa Kỵ": "bệnh cũ dễ quay lại, hay mất ngủ", "Kình Dương": "dễ va chạm, đứt tay, té xe", "Đà La": "đau nhức dai dẳng", other: "dễ xuống sức vì lo buồn" },
     "Điền Trạch": { "Hóa Lộc": "mua bán có lời", "Lộc Tồn": "giữ được nhà, được đất", "Hóa Quyền": "tự quyết được việc nhà đất", "Hóa Khoa": "giấy tờ thuận", "Thiên Mã": "dễ chuyển chỗ ở", "Hóa Kỵ": "giấy tờ dễ vướng", "Kình Dương": "dễ tranh chấp", "Đà La": "thủ tục kéo dài", other: "nhà có việc phải sửa hoặc phải lo" }
 };
@@ -307,3 +307,60 @@ exports.DECADE_HEAD = {
 exports.DECADE_EMPTY = ["Quãng này chưa có hướng rõ, tốt xấu theo nơi ở và người đi cùng.", "Công việc và chỗ ở hay thay đổi, nên giữ mọi thứ ở mức vừa phải.", "Khó đoán trước, có người đáng tin bên cạnh thì đỡ nhiều."];
 exports.SIDE_YEAR = { good: "Việc này dễ thành.", mixed: "Việc này được nhưng tốn công.", hard: "Việc này nên tính kỹ trước khi làm." };
 exports.QUIET_MONTH = { good: ["Mọi việc yên ổn.", "Tháng bình yên, làm việc thuận.", "Không có gì đáng lo.", "Hợp tính việc dài hạn."], mixed: ["Tháng bình thường.", "Ít biến động.", "Công việc đều đều.", "Hợp thu xếp việc nhỏ.", "Không có việc lớn."], hard: ["Ít việc mới, còn việc tồn phải lo.", "Việc cũ dễ quay lại.", "Nên giữ mức cũ, chưa mở thêm việc.", "Giữ lời nói và tiền bạc cẩn thận."] };
+
+// Khi nền của cung và kết quả trái chiều nhau, dùng để nối hai phần cho khỏi mâu thuẫn.
+exports.TURN = { good: "Tuy vậy, ", mixed: "Tuy vậy, ", hard: "Bù lại, " };
+exports.SIDE_LABEL = { good: "Mặt phải để ý: ", mixed: "Mặt phải để ý: ", hard: "Mặt được: " };
+exports.SIDE_ONLY = { good: "Có người đỡ nên chuyện khó rồi cũng qua.", mixed: "", hard: "Cái tốt có sẵn nhưng hay bị cản, kết quả đến chậm." };
+exports.SIBLING_TURN = { good: "Anh chị em hay cãi nhau nhưng có việc vẫn giúp.", hard: "Anh chị em thương nhau nhưng khó đỡ đần được nhiều." };
+exports.CHILDREN = { good: "Về sau được nhờ con.", mixed: "", hard: "Chuyện con cái phải lo nhiều hơn người khác." };
+
+// Quãng mười năm mà câu chung không hợp với mức thuận, khó. [câu ngắn, câu dài]
+exports.DECADE_TURN = {
+    "Tài Bạch": {
+        mixed: ["Tập trung kiếm tiền và quản lý tài sản. Thu tăng mà chi cũng tăng.", "Giai đoạn này tập trung kiếm tiền và quản lý tài sản. Thu tăng mà chi cũng tăng."],
+        hard: ["Lo chuyện tiền là chính. Tiền vào ra thất thường, dễ có khoản hụt.", "Giai đoạn này lo chuyện tiền là chính. Tiền vào ra thất thường, dễ có khoản hụt."]
+    },
+    "Tật Ách": {
+        good: ["Sức khỏe là chuyện chính, nhìn chung ổn. Công việc nên bớt dần cho vừa sức.", "Giai đoạn này sức khỏe là chuyện chính, nhìn chung ổn. Công việc nên bớt dần cho vừa sức."]
+    }
+};
+
+// Lời rút ra theo tuổi, khi lời dành cho người đang đi làm không còn hợp.
+exports.TAKEAWAY_YOUNG = {
+    career: "Cho thử nhiều môn, nhiều hoạt động, rồi để ý việc nào làm mà quên cả giờ.",
+    money: "Tập giữ tiền tiêu vặt và ghi lại đã tiêu vào đâu.",
+    love: "Tập nói ra khi buồn và nghe người khác nói hết câu.",
+    health: "Giữ giờ ngủ cố định, thiếu ngủ vài hôm là yếu đi thấy rõ."
+};
+exports.TAKEAWAY_OLD = {
+    career: "Nghề đã làm cả đời thì nên dạy lại cho con cháu, để lâu dễ mất.",
+    money: "Giấy tờ nhà đất, sổ tiết kiệm để một chỗ và cho một người trong nhà biết.",
+    love: "Nếu còn hai vợ chồng thì mỗi ngày ngồi nói chuyện với nhau một lúc."
+};
+exports.TAKEAWAY_BLOCKED = "Chỗ mới chắc chắn rồi hãy rời chỗ cũ.";
+exports.LATER = {
+    self: "Tuổi này tính nết còn đang hình thành, những nét dưới đây sẽ rõ dần khi lớn.",
+    career: "Phần này nói về sau này, khi đã đi làm.",
+    money: "Phần này nói về sau này, khi đã tự kiếm tiền.",
+    love: "Phần này nói về sau này, khi đã trưởng thành."
+};
+
+// Năm mà việc chính rơi đúng vào mặt đang xét nhưng sao trong năm không nghiêng về tốt hay xấu.
+exports.YEAR_FOCUS = {
+    "Quan Lộc": ["công việc có thay đổi nhưng không lớn.", "Có việc mới hoặc vị trí mới thì xem kỹ rồi nhận."],
+    "Tài Bạch": ["tiền vào ra nhiều hơn mọi năm, tính lại thì ngang nhau.", "Ghi lại khoản lớn để cuối năm khỏi thắc mắc."],
+    "Phu Thê": ["tình cảm có việc phải bàn, tốt hay xấu do hai người.", "Người độc thân dễ gặp người mới, người đã cưới có việc chung phải quyết."],
+    "Tật Ách": ["sức khỏe cần để ý hơn mọi năm, nhưng chưa thấy điều đáng lo.", "Ăn ngủ đúng giờ là đủ."]
+};
+exports.DECADE_TIP = {
+    young: "Tuổi này việc chính là học và giữ sức khỏe.",
+    old: "Giữ nếp sinh hoạt đều, việc nặng để con cháu làm.",
+    good: "Việc lớn định làm từ lâu thì nên làm trong quãng này, năm hợp nhất còn lại là {year}.",
+    mixed: "Chọn một, hai việc quan trọng nhất, năm hợp nhất còn lại là {year}.",
+    hard: "Tránh vay lớn và đổi hướng đột ngột, giữ sức cho quãng sau.",
+    better: "Việc lớn mới thì để sau {age} tuổi, quãng đó thuận hơn.",
+    worse: "Việc lớn nên xong trước {age} tuổi, vì quãng sau khó hơn.",
+    same: "Làm xong việc đang dở rồi hãy mở việc mới."
+};
+exports.LOOK_BACK = "Nhìn lại cả đời thì như sau.";

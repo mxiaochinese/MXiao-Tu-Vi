@@ -1,5 +1,13 @@
 # Changelog
 
+## Soát lời luận qua 10 lá số
+
+- Câu ngược chiều với kết luận được tách riêng hoặc nối bằng "Tuy vậy", "Bù lại", nên một cung không còn vừa khen vừa chê lẫn lộn.
+- Lời rút ra theo tuổi cho trẻ em và người lớn tuổi; lời khuyên của đại hạn tính cả số năm còn lại và quãng kế tiếp.
+- Sửa quãng thuận bị gọi là quãng khó nhất, năm có việc tình cảm mà mục tình cảm nói ít thay đổi, căn cứ thiếu sao lưu ở cung đối.
+- Câu ngắn dưới 20 ký tự không còn bị bỏ mất. Không in đại hạn bắt đầu từ 95 tuổi.
+- Thêm `docs/QUY_UOC_LUAN_GIAI.md` và các kiểm tra tương ứng khi quét 1.500 lá số.
+
 ## Luận giải có kết luận cụ thể
 
 - Mỗi mục mở bằng một câu kết luận về con người hoặc tình hình, sau đó giải thích bằng lời thường, năm tốt và năm xấu, phần "Rút ra cho mình". Tên sao, tên cung chỉ còn ở dòng căn cứ.

@@ -137,7 +137,7 @@ assert.equal(natalScoped.annualStars.length, 0);
 assert.equal(natalScoped.monthlyStars.length, 0);
 assert.equal(natalScoped.dailyStars.length, 0);
 assert.equal(natalScoped.hourlyStars.length, 0);
-assert.equal(natalScoped.interpretations.filter((item) => item.topic === 'Đại vận').length, 12);
+assert.equal(natalScoped.interpretations.filter((item) => item.topic === 'Đại vận').length, natalScoped.palaces.filter((palace) => palace.decadeStart < 95).length);
 assert.ok(!natalScoped.interpretations.some((item) => item.topic.startsWith('Vận hạn ') || item.topic.startsWith('Lưu nguyệt ')));
 
 const yearlyScoped = engine.buildTuviChart({ ...scopedBase, viewScope: 'yearly', viewYear: 2026 }, leapBirth);

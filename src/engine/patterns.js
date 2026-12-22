@@ -170,7 +170,7 @@ function buildActivationParagraph(palaces, focusIds, label) {
     if (!network.uniqueIds.length)
         return `${label} chưa đủ mốc vận hạn, xem theo lá số gốc.`;
     if (network.exact.length)
-        return `${label}, đại hạn, tiểu hạn và lưu niên cùng gặp nhau ở ${formatList(network.exact.map((item) => `cung ${item.palace.name}`))}. Việc thuộc cung này là quan trọng nhất trong năm.`;
+        return `${label}, các vận gặp nhau ở ${formatList(network.exact.map((item) => `cung ${item.palace.name}`))}, nên việc thuộc cung này nặng hơn mọi năm. Khi quyết việc trong năm thì xét cung này trước các cung khác.`;
     const [linked] = [...network.relations.opposite, ...network.relations.triad];
     if (linked)
         return `${label}, cung ${linked.a.name} và cung ${linked.b.name} ${network.relations.opposite.length ? "xung chiếu" : "tam hợp"} với nhau. Việc ở cung này ảnh hưởng đến cung kia, nên xét cả hai khi quyết định.`;
