@@ -101,7 +101,7 @@ assert.equal(new Set(topicOpenings).size, topics.length, 'Các chuyên đề kh�
 
 // Quét nhiều lá số để bắt câu ráp lỗi và khuôn văn cũ quay lại.
 const assembled = /undefined|null|NaN|[{}$]|\.\.|,,|\s[,.;]|\s{2}/u;
-const stiff = ['ở trạng thái', 'phần phải xử lý', 'khả năng làm kết luận thay đổi rõ nhất', 'yếu tố giải thích nhận định này', 'ở người này', 'khiến người này', 'đáng chú ý nằm ở'];
+const stiff = ['ở trạng thái', 'phần phải xử lý', 'khả năng làm kết luận thay đổi rõ nhất', 'yếu tố giải thích nhận định này', 'ở người này', 'khiến người này', 'đáng chú ý nằm ở', 'không phải', 'chứ không', 'giống như', 'nói cách khác', '—'];
 let scanned = 0;
 for (let index = 0; index < 60; index += 1) {
   const birth = { ...normalizedBirth(), hourBranch: 1 + (index * 5) % 12 };
@@ -113,6 +113,7 @@ for (let index = 0; index < 60; index += 1) {
     scanned += 1;
     assert.doesNotMatch(paragraph, assembled, `Câu ráp lỗi: ${paragraph}`);
     for (const phrase of stiff) assert.ok(!paragraph.includes(phrase), `Khuôn văn cũ quay lại (${phrase}): ${paragraph}`);
+    assert.doesNotMatch(paragraph, /(?:^|[.!?] )Bạn (?!bè|đời|cùng)/u, `Lời luận không xưng "bạn": ${paragraph}`);
   }
 }
 assert.ok(scanned > 3000);

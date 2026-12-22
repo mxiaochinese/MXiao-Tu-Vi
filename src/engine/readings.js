@@ -9,882 +9,485 @@ function byPalace(lines) {
 
 exports.STAR_PALACE = {
     "tu-vi": byPalace([
-        "Tử Vi thủ Mệnh, bạn quen đứng ở vị trí người quyết. Ai xếp chỗ hộ bạn thường thấy khó chịu, còn khi được giao toàn quyền thì bạn làm đâu ra đấy.",
-        "Tử Vi ở cung cha mẹ là hình ảnh người bề trên có uy, nói một là một. Bạn được che chở nhiều, nhưng cũng lớn lên với cảm giác phải xứng đáng.",
-        "Tử Vi vào Phúc Đức cho bạn lòng tự trọng cao. Bạn chịu được vất vả, chịu thiếu thốn cũng được, nhưng khó chịu nhất là bị xem thường.",
-        "Tử Vi ở Điền Trạch hợp với nhà cửa đàng hoàng, vị trí tốt. Bạn thà đợi lâu hơn để có chỗ ở ưng ý chứ không mua tạm cho xong.",
-        "Tử Vi ở Quan Lộc sinh ra để gánh vai trò đứng đầu. Làm lính lâu quá bạn dễ chán, phải có phần việc do chính mình cầm lái mới bền.",
-        "Tử Vi nằm ở Nô Bộc nên bạn bè, cộng sự của bạn nhiều người giỏi và cũng nhiều người có cái tôi lớn. Nhờ được họ thì tốt, sai khiến họ thì khó.",
-        "Tử Vi ở Thiên Di khiến bạn ra ngoài được nể hơn ở nhà. Người lạ thường tin bạn ngay từ lần gặp đầu, và quý nhân hay là người có chức vị.",
-        "Tử Vi ở Tật Ách là tướng người có sức đề kháng khá. Chỗ hao sức nhất là gánh trách nhiệm quá lâu mà không chịu để ai đỡ một tay.",
-        "Tử Vi ở Tài Bạch kiếm tiền bằng vị thế: có chức danh, có uy tín thì tiền theo sau. Bạn cũng tiêu sang, nhất là những khoản liên quan đến thể diện.",
-        "Tử Vi ở Tử Tức báo con cái có chủ kiến từ nhỏ. Dạy bằng mệnh lệnh ít tác dụng, nói lý lẽ và cho con quyền chọn thì con nghe hơn.",
-        "Tử Vi ở Phu Thê đưa đến người bạn đời có bản lĩnh, quen được tôn trọng. Hai người cùng muốn làm chủ thì cần chia rõ việc nào ai quyết.",
-        "Tử Vi ở Huynh Đệ cho thấy trong nhà có người anh hoặc chị nổi trội. Bạn nhờ được người ấy, đôi khi cũng phải sống dưới cái bóng của họ."
+        "Tử Vi thủ Mệnh, có số làm chủ, hợp vị trí lãnh đạo hoặc tự đứng ra làm riêng. Làm dưới quyền người khác lâu ngày dễ bất mãn.",
+        "Tử Vi ở Phụ Mẫu, cha mẹ có uy tín hoặc địa vị, nghiêm với con. Được gia đình nâng đỡ, đổi lại phải nghe lời và chịu kỳ vọng lớn.",
+        "Tử Vi ở Phúc Đức, họ hàng có người làm nên. Phúc khá dày, về già được an nhàn, tính tự trọng cao.",
+        "Tử Vi ở Điền Trạch, có số ở nhà cao cửa rộng. Nhà đất thường tốt dần từ trung niên, ít khi phải ở tạm bợ lâu.",
+        "Tử Vi ở Quan Lộc, có đường công danh, dễ giữ chức vụ quản lý. Càng được giao quyền càng làm tốt.",
+        "Tử Vi ở Nô Bộc, bạn bè và cấp dưới nhiều người giỏi nhưng khó bảo. Quen được người có thế lực, nhờ cậy thì phải khéo.",
+        "Tử Vi ở Thiên Di, ra ngoài được nể trọng, hay gặp quý nhân có chức vị. Làm ăn xa thuận hơn ở quê.",
+        "Tử Vi ở Tật Ách, ít bệnh nặng, sức đề kháng khá. Dễ mệt do làm việc quá sức, hay gặp ở dạ dày và huyết áp.",
+        "Tử Vi ở Tài Bạch, tiền bạc dồi dào, kiếm được nhờ chức vụ và uy tín. Chi tiêu rộng, nhất là khoản giữ thể diện.",
+        "Tử Vi ở Tử Tức, con cái thông minh, có chí, sau này khá giả. Con bướng, cần dạy bằng lý lẽ.",
+        "Tử Vi ở Phu Thê, người phối ngẫu có năng lực, tính cao ngạo. Nên lập gia đình muộn. Hai bên phải nhường nhau trong việc quyết định.",
+        "Tử Vi ở Huynh Đệ, anh chị em có người thành đạt, giúp được mình. Trong nhà người ấy thường lấn quyền."
     ]),
     "liem-trinh": byPalace([
-        "Liêm Trinh thủ Mệnh, bạn sòng phẳng và có vạch giới hạn rất rõ. Bình thường dễ gần, nhưng ai bước qua vạch ấy thì bạn cắt nhanh và ít khi nối lại.",
-        "Liêm Trinh ở Phụ Mẫu là nếp nhà nghiêm, đúng sai phân minh. Tình cảm có đủ nhưng ít được nói ra, nên lúc nhỏ bạn dễ thấy mình bị xét nét.",
-        "Liêm Trinh vào Phúc Đức làm lòng bạn khó yên khi có chuyện chưa công bằng. Một câu nói từ lâu bạn vẫn nhớ, và nhớ cả giọng điệu.",
-        "Liêm Trinh ở Điền Trạch đi cùng giấy tờ, ranh giới và thủ tục. Nhà đất của bạn càng rõ ràng trên văn bản thì càng nhẹ đầu về sau.",
-        "Liêm Trinh ở Quan Lộc hợp nơi có kỷ luật và cạnh tranh thật. Bạn làm tốt khi luật chơi rõ, và bực bội khi người khác được châm chước.",
-        "Liêm Trinh ở Nô Bộc cho những mối quan hệ khá phân cực: thân thì rất thân, mất lòng thì khó cứu. Chuyện tiền nong với bạn bè là chỗ dễ sứt mẻ nhất.",
-        "Liêm Trinh ở Thiên Di khiến bạn ra ngoài sắc sảo hơn hẳn. Người ta nể cách bạn làm việc, cũng có người ngại vì bạn nói thẳng.",
-        "Liêm Trinh ở Tật Ách là người nén bực bội vào trong. Cơn nóng không nói ra thường chuyển thành mất ngủ, căng người hoặc mệt mà không rõ lý do.",
-        "Liêm Trinh ở Tài Bạch kiếm tiền nhờ cạnh tranh và biết giữ nguyên tắc. Tiền vào có lúc rất nhanh, nên thứ cần nhất là kỷ luật khi chi.",
-        "Liêm Trinh ở Tử Tức cho con cái cá tính, nhạy với sự công bằng. Con sẽ cãi nếu thấy bị xử oan, và cũng rất giữ lời nếu được tin.",
-        "Liêm Trinh ở Phu Thê làm tình cảm vừa nồng vừa căng. Hai bên để ý lẽ phải trái nhiều, nên có khi thắng một cuộc cãi nhau mà mất cả buổi tối.",
-        "Liêm Trinh ở Huynh Đệ là kiểu anh em rạch ròi. Mỗi người một tính, giúp nhau thật lòng nhưng không thích ai can thiệp vào việc mình."
+        "Liêm Trinh thủ Mệnh, đời nhiều cạnh tranh, phải tự lập sớm. Thành công nhờ kỷ luật và bản lĩnh, cần tránh việc dính đến kiện tụng, giấy tờ mập mờ.",
+        "Liêm Trinh ở Phụ Mẫu, cha mẹ nghiêm khắc, ít nói lời tình cảm. Con cái và cha mẹ dễ bất đồng, nên ở riêng khi trưởng thành.",
+        "Liêm Trinh ở Phúc Đức, tâm tính hay bực dọc, khó bỏ qua chuyện cũ. Trong họ có người nóng tính hoặc từng vướng pháp luật.",
+        "Liêm Trinh ở Điền Trạch, nhà đất hay có tranh chấp hoặc rắc rối giấy tờ. Của tổ nghiệp khó giữ, tự mua mới bền.",
+        "Liêm Trinh ở Quan Lộc, hợp nghề có kỷ luật như công an, quân đội, luật, kỹ thuật, quản lý. Công việc nhiều cạnh tranh, tiến nhanh nếu giữ mình ngay thẳng.",
+        "Liêm Trinh ở Nô Bộc, bạn bè ít người thân thật sự. Dễ mất lòng nhau vì tiền bạc, không nên đứng tên hoặc bảo lãnh hộ.",
+        "Liêm Trinh ở Thiên Di, ra ngoài sắc sảo, được việc nhưng dễ va chạm. Đi xa có lợi, cần giữ lời nói.",
+        "Liêm Trinh ở Tật Ách, hay nóng trong, mất ngủ, dễ mụn nhọt hoặc bệnh về máu huyết. Cần giữ tâm lý ổn định.",
+        "Liêm Trinh ở Tài Bạch, kiếm tiền vất vả lúc đầu, sau khá dần. Tiền đến từ cạnh tranh, tránh nguồn tiền không rõ ràng.",
+        "Liêm Trinh ở Tử Tức, ít con hoặc con khó nuôi lúc nhỏ. Con có cá tính mạnh, không thích bị áp đặt.",
+        "Liêm Trinh ở Phu Thê, vợ chồng hay tranh cãi đúng sai. Nên kết hôn muộn, chọn người điềm tĩnh thì bền.",
+        "Liêm Trinh ở Huynh Đệ, anh chị em ít hợp tính, mỗi người một nơi. Chuyện tiền bạc trong nhà phải rõ ràng."
     ]),
     "thien-dong": byPalace([
-        "Thiên Đồng thủ Mệnh, bạn hiền tính, dễ chan hòa và ngại va chạm. Bạn đổi ý không hẳn vì thiếu lập trường, phần nhiều vì thấy cách khác nhẹ nhàng hơn cho mọi người.",
-        "Thiên Đồng ở Phụ Mẫu cho không khí gia đình thoải mái, cha mẹ thương nhiều hơn ép. Bù lại, bạn ít khi được nhắc rằng đời có lúc phải gồng.",
-        "Thiên Đồng vào Phúc Đức là phúc biết vui với những thứ nhỏ. Buồn thì có buồn, nhưng một bữa ăn ngon hay vài ngày đi chơi là bạn gượng lại được.",
-        "Thiên Đồng ở Điền Trạch hay đổi chỗ ở hoặc sửa sang nhà cửa. Bạn chọn nhà theo cảm giác dễ chịu trước, tính đến chuyện lời lỗ sau.",
-        "Thiên Đồng ở Quan Lộc hợp việc có con người và có đổi mới. Công việc quá cứng nhắc làm bạn nản sớm, nhiều khi đổi nghề vài lần mới thấy chỗ của mình.",
-        "Thiên Đồng ở Nô Bộc đông bạn, dễ kết thân, ít kẻ thù. Bạn vui thì nhiều, bạn cùng gánh việc lúc khó thì cần thời gian mới lọc ra.",
-        "Thiên Đồng ở Thiên Di đi đâu cũng dễ hòa nhập. Người ta quý bạn vì cảm giác nhẹ nhõm, nhờ vậy cơ hội thường đến qua một lời giới thiệu.",
-        "Thiên Đồng ở Tật Ách là cơ thể phản ứng theo tâm trạng. Vui thì khỏe, buồn thì ăn uống thất thường, sinh hoạt lệch giờ là thấy mệt ngay.",
-        "Thiên Đồng ở Tài Bạch tiền đến từ nhiều nguồn nhỏ và hay đổi cách kiếm. Bạn không quá tham, nhưng tay cũng rộng, tiêu cho niềm vui là chính.",
-        "Thiên Đồng ở Tử Tức cho con hiền, tình cảm, thích được chơi cùng hơn được dạy. Bạn dễ chiều con, và biết rõ là mình đang chiều.",
-        "Thiên Đồng ở Phu Thê mong một mái ấm nhẹ nhàng, có tiếng cười. Người bạn đời dễ thương nhưng đôi lúc trẻ con, chuyện lớn vẫn cần một người chịu ngồi xuống tính.",
-        "Thiên Đồng ở Huynh Đệ là anh em hòa thuận, chơi với nhau như bạn. Giận nhau không lâu, có điều việc khó thì hay đùn qua đẩy lại."
+        "Thiên Đồng thủ Mệnh, đời có phúc, ít gặp tai họa lớn. Lúc trẻ hay đổi việc, đổi chỗ ở, từ trung niên mới ổn định.",
+        "Thiên Đồng ở Phụ Mẫu, cha mẹ hiền, thương con, không khí gia đình thoải mái. Ít được rèn tính tự lập.",
+        "Thiên Đồng ở Phúc Đức, được hưởng phúc, sống thọ, tính vui vẻ. Thích an nhàn nên đôi khi thiếu chí tiến thủ.",
+        "Thiên Đồng ở Điền Trạch, nhà cửa hay thay đổi, bán đi mua lại vài lần. Khởi đầu ít, về sau khá dần.",
+        "Thiên Đồng ở Quan Lộc, hợp nghề dịch vụ, giáo dục, y tế, ẩm thực, du lịch. Hay thay đổi công việc, cần chọn một nghề và theo lâu.",
+        "Thiên Đồng ở Nô Bộc, đông bạn, dễ kết thân, ít kẻ thù. Bạn bè vui chơi nhiều, giúp việc lớn thì ít.",
+        "Thiên Đồng ở Thiên Di, đi đâu cũng được quý mến. Hay đi lại, đổi chỗ làm, ra ngoài thường gặp may.",
+        "Thiên Đồng ở Tật Ách, bệnh thường nhẹ và mau khỏi. Cần để ý tiêu hóa, bàng quang và thói quen ăn uống.",
+        "Thiên Đồng ở Tài Bạch, tay trắng làm nên, tiền tăng dần theo tuổi. Kiếm được đều nhưng tiêu cũng dễ dãi.",
+        "Thiên Đồng ở Tử Tức, con ngoan, tình cảm, hòa thuận với cha mẹ. Dễ chiều con quá mức.",
+        "Thiên Đồng ở Phu Thê, vợ chồng hòa hợp, thương yêu nhau. Người phối ngẫu hiền, hơi trẻ con. Nên chênh tuổi thì tốt.",
+        "Thiên Đồng ở Huynh Đệ, anh chị em hòa thuận, đông người. Giúp nhau về tinh thần nhiều hơn tiền bạc."
     ]),
     "vu-khuc": byPalace([
-        "Vũ Khúc thủ Mệnh, bạn thực tế, làm nhiều hơn nói và quý sự rõ ràng. Lời hứa của bạn chắc, chỉ là cách bạn quan tâm hơi khô nên người thân có lúc tưởng bạn lạnh.",
-        "Vũ Khúc ở Phụ Mẫu là cha mẹ chăm lo bằng việc làm. Cơm áo học hành không thiếu, còn những câu hỏi han thì bạn phải tự hiểu ngầm.",
-        "Vũ Khúc vào Phúc Đức khiến bạn khó ngồi yên. Nghỉ một ngày đã thấy có lỗi, và chỉ thật sự an tâm khi trong tay còn khoản để dành.",
-        "Vũ Khúc ở Điền Trạch có tay giữ của. Bạn tính kỹ từng khoản khi mua nhà đất, mua rồi thì ít khi chịu bán rẻ.",
-        "Vũ Khúc ở Quan Lộc hợp việc đo được bằng con số và kết quả. Bạn không giỏi lấy lòng cấp trên, bạn để thành quả nói thay.",
-        "Vũ Khúc ở Nô Bộc chọn bạn theo sự đáng tin. Vòng bạn bè không rộng, nhưng người ở lại đều là người từng cùng làm hoặc cùng vượt qua việc khó.",
-        "Vũ Khúc ở Thiên Di ra ngoài thẳng thắn, bàn việc vào ngay trọng tâm. Bạn đi xa để làm ăn hợp hơn đi để giao du.",
-        "Vũ Khúc ở Tật Ách là người lì đòn, mệt cũng ít kêu. Chính vì thế khi cơ thể lên tiếng thì thường đã quá sức được một thời gian.",
-        "Vũ Khúc ở Tài Bạch là sao tiền đóng đúng chỗ. Bạn có đầu óc tính toán, tiền làm ra bằng công sức thật và giữ được nhờ không tiêu theo cảm hứng.",
-        "Vũ Khúc ở Tử Tức cho con tính độc lập, ít mè nheo. Bạn dạy con bằng kỷ luật; đứa trẻ sẽ cần nghe thêm rằng bạn thương nó.",
-        "Vũ Khúc ở Phu Thê là hôn nhân xây trên trách nhiệm. Hai người cùng lo làm ăn rất hợp, chỉ cần nhớ rằng nhà không phải nơi họp giao ban.",
-        "Vũ Khúc ở Huynh Đệ là anh em ít lời, ai lo phần nấy. Khi có việc lớn thì góp tiền góp sức rất nhanh, xong việc lại ai về nhà nấy."
+        "Vũ Khúc thủ Mệnh, có số làm ra tiền, hợp kinh doanh, tài chính, kỹ thuật. Tuổi trẻ vất vả, ngoài ba mươi tuổi mới phát.",
+        "Vũ Khúc ở Phụ Mẫu, cha mẹ chịu khó làm ăn, lo cho con đầy đủ vật chất. Tình cảm hơi xa cách, ít tâm sự.",
+        "Vũ Khúc ở Phúc Đức, cả đời bận rộn, khó ngồi yên. Về già mới được nghỉ ngơi, có của để dành.",
+        "Vũ Khúc ở Điền Trạch, giữ được nhà đất, có khả năng mua thêm. Của cha mẹ để lại nếu có thì biết làm cho tăng lên.",
+        "Vũ Khúc ở Quan Lộc, hợp tài chính, ngân hàng, kinh doanh, cơ khí, quân sự. Thăng tiến nhờ thành tích thật.",
+        "Vũ Khúc ở Nô Bộc, bạn ít nhưng đáng tin. Người dưới quyền làm được việc, quan hệ thiên về công việc.",
+        "Vũ Khúc ở Thiên Di, đi xa làm ăn có tiền. Ra ngoài thẳng thắn, không khéo nói, cần mềm mỏng hơn.",
+        "Vũ Khúc ở Tật Ách, thể chất khỏe, chịu đựng tốt. Cần để ý phổi, đường hô hấp và chấn thương tay chân.",
+        "Vũ Khúc ở Tài Bạch, sao tài tinh ở đúng cung, có số giàu. Biết tính toán, giữ được tiền, làm ăn lâu dài thì có tích lũy lớn.",
+        "Vũ Khúc ở Tử Tức, ít con, con tự lập và cứng cỏi. Cha mẹ dạy con nghiêm, nên gần gũi con hơn.",
+        "Vũ Khúc ở Phu Thê, nên lập gia đình muộn. Người phối ngẫu giỏi làm ăn, tính cứng, vợ chồng ít nói lời ngọt ngào.",
+        "Vũ Khúc ở Huynh Đệ, anh chị em ít, tính độc lập. Có việc thì giúp nhau tiền bạc, bình thường ít qua lại."
     ]),
     "thai-duong": byPalace([
-        "Thái Dương thủ Mệnh, bạn rộng rãi, nhiệt tình và không giấu được cảm xúc. Bạn hay nhận việc vì thấy mình nên làm, rồi mới nhận ra không ai chia với mình.",
-        "Thái Dương ở Phụ Mẫu cho thấy vai trò người cha rất đậm trong đời bạn, dù theo nghĩa nương tựa hay khoảng cách. Bạn học được cách sống ngay thẳng từ đó.",
-        "Thái Dương vào Phúc Đức khiến bạn vui khi thấy mình có ích. Giúp được người khác thì khỏe ra, còn bị gạt sang bên thì xuống tinh thần rất nhanh.",
-        "Thái Dương ở Điền Trạch hợp nhà thoáng, sáng, gần đường lớn hoặc chỗ đông người. Của cải nhà cửa hay có dấu tay của người cha hoặc bên nội.",
-        "Thái Dương ở Quan Lộc cần sân khấu. Bạn hợp việc đứng trước người khác: giảng dạy, quản lý, truyền thông, việc công, và làm tốt nhất khi được ghi nhận.",
-        "Thái Dương ở Nô Bộc hay cho đi trước. Bạn bè nhờ bạn được nhiều, vì vậy cũng có lúc bạn tủi vì lúc mình cần lại ít người có mặt.",
-        "Thái Dương ở Thiên Di ra ngoài là sáng. Bạn dễ được chú ý, có tiếng nói ở nơi xa quê, và thường khá lên nhờ dám xuất hiện.",
-        "Thái Dương ở Tật Ách là người hay làm quá giờ. Đầu, mắt và giấc ngủ thường báo mệt trước tiên, nhất là vào những đợt phải lo cho nhiều người.",
-        "Thái Dương ở Tài Bạch kiếm được nhưng tay tiêu cũng thoáng. Danh thường đến trước tiền, và bạn hay chi cho người khác nhiều hơn cho mình.",
-        "Thái Dương ở Tử Tức cho con hoạt bát, thích thể hiện. Con cần được khen đúng lúc; bạn là khán giả quan trọng nhất của nó.",
-        "Thái Dương ở Phu Thê đưa đến người bạn đời rộng lượng, bận bịu việc ngoài. Tình cảm ấm khi cả hai có thời gian cho nhau, nguội đi khi chỉ còn báo cáo lịch làm việc.",
-        "Thái Dương ở Huynh Đệ là có người trong nhà đứng ra lo cho các em, và người đó rất có thể là bạn. Cho nhiều thành quen, nên đôi lúc cũng cần nói mình mệt."
+        "Thái Dương thủ Mệnh, có danh tiếng, hợp việc công, giáo dục, truyền thông, đối ngoại. Lo cho người khác nhiều, bản thân vất vả.",
+        "Thái Dương ở Phụ Mẫu, cha có ảnh hưởng lớn. Cha mẹ hào phóng, có tiếng trong họ hoặc trong nghề.",
+        "Thái Dương ở Phúc Đức, bận rộn, thích hoạt động, ít khi nghỉ ngơi. Họ nội có người thành danh.",
+        "Thái Dương ở Điền Trạch, hợp nhà thoáng, gần đường lớn hoặc nơi đông người. Có phần nhờ bên nội hoặc người cha.",
+        "Thái Dương ở Quan Lộc, công danh rõ ràng, dễ nổi tiếng trong nghề. Hợp cơ quan nhà nước, giáo dục, chính trị, truyền thông.",
+        "Thái Dương ở Nô Bộc, giúp bạn bè nhiều, được giúp lại ít. Quen người có danh tiếng.",
+        "Thái Dương ở Thiên Di, ra ngoài dễ nổi bật, được chú ý. Lập nghiệp xa nhà có lợi về danh.",
+        "Thái Dương ở Tật Ách, cần để ý mắt, đầu, tim mạch và huyết áp. Hay làm việc quá giờ.",
+        "Thái Dương ở Tài Bạch, kiếm được tiền nhưng tiêu cũng nhiều. Có danh trước, có tiền sau.",
+        "Thái Dương ở Tử Tức, con trai dễ thành đạt. Con hoạt bát, thích thể hiện, cần được khen đúng lúc.",
+        "Thái Dương ở Phu Thê, người phối ngẫu rộng rãi, có sự nghiệp. Hay bận việc ngoài nên ít thời gian cho gia đình.",
+        "Thái Dương ở Huynh Đệ, anh em có người thành danh, thường là anh trai. Bản thân cũng phải lo cho các em."
     ]),
     "thien-co": byPalace([
-        "Thiên Cơ thủ Mệnh, đầu óc bạn luôn chạy trước một bước. Bạn nhìn ra vấn đề rất sớm, cũng vì vậy mà đêm nằm còn tính, quyết xong rồi vẫn muốn tính lại.",
-        "Thiên Cơ ở Phụ Mẫu là cha mẹ lanh lợi, hay lo xa. Nhà có thể từng thay đổi chỗ ở hoặc cách làm ăn, nên bạn quen thích nghi từ nhỏ.",
-        "Thiên Cơ vào Phúc Đức làm tâm trí ít khi nghỉ hẳn. Bạn cần một việc cho tay làm, như nấu ăn, trồng cây, sửa đồ, thì đầu mới chịu yên.",
-        "Thiên Cơ ở Điền Trạch hay có chuyện dời đổi. Nhà cửa thời trẻ khó cố định, càng về sau càng biết chọn, và mua bán có tính toán chứ không theo phong trào.",
-        "Thiên Cơ ở Quan Lộc sống bằng cái đầu: phân tích, lập kế hoạch, kỹ thuật, giảng dạy, tư vấn. Việc lặp đi lặp lại là cách nhanh nhất để mất bạn.",
-        "Thiên Cơ ở Nô Bộc quen người lanh trí, nhiều ý tưởng. Quan hệ thay đổi theo từng giai đoạn, mỗi chỗ làm lại có một nhóm bạn khác.",
-        "Thiên Cơ ở Thiên Di ra ngoài rất biết xoay. Bạn đọc tình huống nhanh, hợp đi nhiều, và thường tìm được đường vòng khi đường chính bị tắc.",
-        "Thiên Cơ ở Tật Ách mệt vì nghĩ trước khi mệt vì làm. Suy nghĩ dồn lại hay lộ ra ở giấc ngủ, vai gáy hoặc cái dạ dày.",
-        "Thiên Cơ ở Tài Bạch kiếm tiền bằng ý tưởng và khả năng xoay xở. Thu nhập lên xuống theo từng dự án, nên quen ghi chép thì đỡ hụt hơn.",
-        "Thiên Cơ ở Tử Tức cho con thông minh, hỏi nhiều, chóng chán. Con học nhanh khi được tự mày mò, và chán ngay khi phải chép lại.",
-        "Thiên Cơ ở Phu Thê cần người nói chuyện được. Đẹp hay giàu đều đứng sau việc hai người có hiểu ý nhau không, và im lặng kéo dài là dấu hiệu đáng lo nhất.",
-        "Thiên Cơ ở Huynh Đệ là anh em khéo léo, mỗi người một hướng. Hỏi nhau lời khuyên thì hay, làm ăn chung thì dễ rối vì ai cũng có kế hoạch riêng."
+        "Thiên Cơ thủ Mệnh, sống bằng trí óc, hợp nghề tham mưu, kỹ thuật, nghiên cứu, giảng dạy. Đời nhiều thay đổi, nên có một nghề chuyên môn làm gốc.",
+        "Thiên Cơ ở Phụ Mẫu, cha mẹ khéo léo, lo xa. Gia đình có lúc dời chỗ hoặc đổi nghề, có thể sống xa cha mẹ sớm.",
+        "Thiên Cơ ở Phúc Đức, hay lo nghĩ, khó thư giãn. Thích tìm hiểu triết lý, tôn giáo, huyền học.",
+        "Thiên Cơ ở Điền Trạch, nhà cửa hay thay đổi, tuổi trẻ khó ổn định. Từ trung niên mới có nhà vừa ý.",
+        "Thiên Cơ ở Quan Lộc, hợp lập kế hoạch, công nghệ, tư vấn, giáo dục. Hay đổi việc, giỏi mưu tính hơn trực tiếp quản lý.",
+        "Thiên Cơ ở Nô Bộc, bạn bè thông minh nhưng thay đổi luôn. Cấp dưới nhanh nhẹn, khó giữ lâu.",
+        "Thiên Cơ ở Thiên Di, đi nhiều, ra ngoài xoay xở giỏi. Ở yên một chỗ thì khó phát triển.",
+        "Thiên Cơ ở Tật Ách, dễ mất ngủ, căng thẳng, đau vai gáy. Cần để ý gan và hệ thần kinh.",
+        "Thiên Cơ ở Tài Bạch, kiếm tiền bằng đầu óc, thu nhập không đều. Tiền vào ra liên tục, phải có kế hoạch để dành.",
+        "Thiên Cơ ở Tử Tức, ít con, con lanh lợi, học nhanh. Con hay thay đổi sở thích.",
+        "Thiên Cơ ở Phu Thê, người phối ngẫu thông minh, tính hay lo. Nên chọn người nhỏ tuổi hơn hoặc chênh tuổi nhiều.",
+        "Thiên Cơ ở Huynh Đệ, anh chị em không đông, mỗi người theo một nghề. Hỏi ý kiến nhau thì tốt, chung vốn thì dễ bất đồng."
     ]),
     "thien-phu": byPalace([
-        "Thiên Phủ thủ Mệnh, bạn điềm tĩnh, biết giữ và biết lo xa. Người ta tin giao của, giao việc cho bạn; đổi lại bạn ngại liều, có dịp tốt vẫn đứng ngắm thêm một lúc.",
-        "Thiên Phủ ở Phụ Mẫu là nền nhà vững, cha mẹ biết thu vén. Bạn có chỗ để quay về, và cũng thừa hưởng luôn tính cẩn thận.",
-        "Thiên Phủ vào Phúc Đức cho tâm tính ổn định. Bạn chỉ cần biết trong nhà còn đủ và việc ngày mai đã xếp xong là ngủ được.",
-        "Thiên Phủ ở Điền Trạch là kho đặt đúng nhà. Bạn có duyên tích lũy bất động sản, hợp mua để ở và để dành hơn là lướt sóng.",
-        "Thiên Phủ ở Quan Lộc hợp vị trí quản lý, tài chính, vận hành, những chỗ cần người đáng tin. Bạn lên chậm nhưng ít khi phải lùi.",
-        "Thiên Phủ ở Nô Bộc có bạn bè chững chạc, vài người khá giả. Bạn đối đãi tử tế nên lúc cần nhờ, người ta không nề hà.",
-        "Thiên Phủ ở Thiên Di đi xa vẫn có chỗ tựa. Dáng vẻ đàng hoàng giúp bạn dễ được tin, nhất là trong chuyện hợp tác và tiền bạc.",
-        "Thiên Phủ ở Tật Ách là nền sức khỏe khá, hồi phục tốt. Điểm yếu nằm ở ăn uống và ít vận động, vì bạn thích sự dễ chịu.",
-        "Thiên Phủ ở Tài Bạch giữ tiền giỏi hơn kiếm tiền nhanh. Của cải dày lên theo năm tháng, và bạn khó chịu khi thấy tài khoản tụt dưới mức mình đã định.",
-        "Thiên Phủ ở Tử Tức cho con ngoan, chắc chắn, biết giữ đồ. Con không ồn ào khoe thành tích, để ý kỹ mới thấy nó làm được nhiều.",
-        "Thiên Phủ ở Phu Thê đưa đến người bạn đời biết lo toan. Cuộc sống chung no đủ, đều đặn; cái cần thêm là đôi lúc làm điều gì đó không nằm trong kế hoạch.",
-        "Thiên Phủ ở Huynh Đệ là anh em có của ăn của để, đỡ nhau được khi túng. Tình nghĩa bền vì ít ai đòi hỏi quá phần."
+        "Thiên Phủ thủ Mệnh, đời ổn định, không lo thiếu ăn mặc. Hợp quản lý, tài chính, hành chính. Tiến chậm nhưng chắc.",
+        "Thiên Phủ ở Phụ Mẫu, cha mẹ khá giả hoặc biết vun vén. Được nhờ cha mẹ cả về vật chất lẫn tinh thần.",
+        "Thiên Phủ ở Phúc Đức, phúc dày, sống yên ổn, thọ. Tính lạc quan, biết hưởng thụ vừa phải.",
+        "Thiên Phủ ở Điền Trạch, có nhà đất, được thừa hưởng hoặc tự mua đều giữ được. Đây là cung tốt để tích lũy tài sản.",
+        "Thiên Phủ ở Quan Lộc, công việc bền, hợp tài chính, kho quỹ, quản trị, cơ quan lớn. Ít biến động, thăng tiến đều.",
+        "Thiên Phủ ở Nô Bộc, bạn bè tử tế, có người khá giả giúp đỡ. Người dưới quyền trung thành.",
+        "Thiên Phủ ở Thiên Di, ra ngoài được tin cậy, gặp quý nhân giúp vốn. Đi xa vẫn yên ổn.",
+        "Thiên Phủ ở Tật Ách, sức khỏe tốt, ít bệnh. Cần để ý dạ dày và cân nặng.",
+        "Thiên Phủ ở Tài Bạch, giữ tiền giỏi, tích lũy tăng theo năm. Không giàu nhanh nhưng luôn có dự phòng.",
+        "Thiên Phủ ở Tử Tức, con ngoan, hiếu thuận, sau này khá giả.",
+        "Thiên Phủ ở Phu Thê, người phối ngẫu đảm đang, biết lo toan. Vợ chồng sống sung túc, ít biến động.",
+        "Thiên Phủ ở Huynh Đệ, anh chị em có của ăn của để, nhờ cậy được. Quan hệ hòa thuận lâu dài."
     ]),
     "thai-am": byPalace([
-        "Thái Âm thủ Mệnh, bạn tinh ý và kín đáo. Có chuyện buồn bạn thường im trước, đợi người khác nhận ra, rồi buồn thêm vì họ không nhận ra.",
-        "Thái Âm ở Phụ Mẫu là bóng dáng người mẹ rất đậm. Bạn được nuôi bằng sự chăm chút, và đến giờ vẫn để ý xem mẹ vui hay buồn.",
-        "Thái Âm vào Phúc Đức cho đời sống nội tâm phong phú. Bạn cần những buổi tối ở một mình để lòng lắng lại; đông người quá lâu là cạn sức.",
-        "Thái Âm ở Điền Trạch rất có duyên với nhà đất. Bạn thích nhà yên, có cây, có nước, và của cải thường tích dần chứ không đến một lúc.",
-        "Thái Âm ở Quan Lộc hợp việc cần sự tỉ mỉ, thẩm mỹ hoặc chăm sóc con người. Bạn làm tốt ở phía sau, và nhiều khi người khác lên nhận lời khen.",
-        "Thái Âm ở Nô Bộc có những người bạn âm thầm mà bền, đặc biệt là bạn nữ. Họ giúp bạn bằng cách lắng nghe nhiều hơn bằng lời khuyên.",
-        "Thái Âm ở Thiên Di ra ngoài nhẹ nhàng, tạo cảm giác an tâm. Bạn đi xa thì nhớ nhà, nhưng chính nơi xa lại hay cho bạn cơ hội tích góp.",
-        "Thái Âm ở Tật Ách nhạy với thời tiết, giấc ngủ và cảm xúc. Bạn thường mệt theo đợt, và mỗi đợt đều có một chuyện chưa nói ra ở phía sau.",
-        "Thái Âm ở Tài Bạch tiền vào lặng lẽ mà đều. Bạn có khiếu để dành, ít khoe, và người ngoài thường đoán bạn có ít hơn thực tế.",
-        "Thái Âm ở Tử Tức cho con dịu dàng, nhạy cảm, có khiếu nghệ thuật. Một câu nặng lời con nhớ rất lâu, dù ngoài mặt chỉ thấy nó im.",
-        "Thái Âm ở Phu Thê mong được hiểu mà không phải giải thích. Người bạn đời tinh tế, chu đáo; hai bên cùng giữ ý thì chuyện nhỏ dễ thành khoảng lặng.",
-        "Thái Âm ở Huynh Đệ là anh chị em thương nhau kín đáo, chị em gái thường gần hơn. Có giận cũng không nói thẳng, phải để ý mới biết."
+        "Thái Âm thủ Mệnh, có duyên với nhà đất và tiền tích lũy. Hợp nghề cần tỉ mỉ, thẩm mỹ, chăm sóc. Được phái nữ trong nhà giúp đỡ.",
+        "Thái Âm ở Phụ Mẫu, mẹ có ảnh hưởng lớn và gần gũi. Cha mẹ hiền, biết chăm lo.",
+        "Thái Âm ở Phúc Đức, thích yên tĩnh, sống nội tâm. Được hưởng phúc bên ngoại, dễ buồn vô cớ.",
+        "Thái Âm ở Điền Trạch, sao chủ nhà đất ở đúng cung, có số nhiều bất động sản. Hợp nơi yên tĩnh, gần nước hoặc cây xanh.",
+        "Thái Âm ở Quan Lộc, hợp tài chính, bất động sản, thiết kế, y tế, giáo dục, văn hóa. Làm hậu phương tốt, ít phô trương.",
+        "Thái Âm ở Nô Bộc, bạn bè hiền lành, bạn nữ giúp nhiều. Quan hệ bền, ít ồn ào.",
+        "Thái Âm ở Thiên Di, ra ngoài được quý mến, hay gặp quý nhân là nữ. Đi xa có của tích góp.",
+        "Thái Âm ở Tật Ách, cần để ý thận, nội tiết và giấc ngủ. Dễ mệt khi thời tiết thay đổi.",
+        "Thái Âm ở Tài Bạch, tiền vào đều, biết để dành. Hợp đầu tư nhà đất và các khoản dài hạn.",
+        "Thái Âm ở Tử Tức, con gái nhiều hoặc con gái thành đạt. Con dịu dàng, có năng khiếu nghệ thuật.",
+        "Thái Âm ở Phu Thê, người phối ngẫu dịu dàng, chu đáo, ngoại hình ưa nhìn. Hai bên ít nói ra khi giận.",
+        "Thái Âm ở Huynh Đệ, chị em gái giúp đỡ nhiều. Anh em hòa thuận, tính kín đáo."
     ]),
     "tham-lang": byPalace([
-        "Tham Lang thủ Mệnh, bạn ham sống, ham biết và có duyên với người khác. Cái gì cũng muốn thử, nên biết nhiều thứ trước khi thật sự giỏi một thứ.",
-        "Tham Lang ở Phụ Mẫu là cha mẹ khéo giao thiệp, nhiều mối quan tâm. Bạn học được sự hoạt bát từ nhà, có lúc cũng thèm được chú ý nhiều hơn.",
-        "Tham Lang vào Phúc Đức khiến bạn chóng chán khi đời quá phẳng. Bạn cần cái mới để thấy mình đang sống, và cần một điểm dừng để khỏi mệt vì nó.",
-        "Tham Lang ở Điền Trạch hay thay đổi, thích nhà đẹp, chỗ sầm uất. Tài sản đến phần nhiều do tự tay gây dựng hơn là được để lại.",
-        "Tham Lang ở Quan Lộc hợp kinh doanh, giải trí, đối ngoại, sáng tạo. Bạn bán được ý tưởng, thuyết phục được người; việc phải kiên trì một mình mới là chỗ thử sức.",
-        "Tham Lang ở Nô Bộc quen biết rất rộng. Tiệc nào cũng có người gọi, chỉ cần nhớ rằng số người cùng vui luôn nhiều hơn số người cùng làm.",
-        "Tham Lang ở Thiên Di ra ngoài như cá gặp nước. Bạn bắt chuyện nhanh, nắm cơ hội nhanh, và cũng dễ bị kéo vào những cuộc vui ngoài dự tính.",
-        "Tham Lang ở Tật Ách là sức khỏe tùy thuộc vào mức điều độ. Bạn vui quá đà, thức quá khuya là hôm sau cơ thể tính sổ ngay.",
-        "Tham Lang ở Tài Bạch thấy cơ hội kiếm tiền ở nhiều nơi. Tiền vào có duyên, tiền ra cũng có duyên, nhất là với những thứ mới và lạ.",
-        "Tham Lang ở Tử Tức cho con lanh, đa tài, thích được chú ý. Con thử nhiều môn một lúc; việc của bạn là giúp nó chọn ra một môn để đi xa.",
-        "Tham Lang ở Phu Thê cần sức hút và sự mới mẻ. Yêu nhanh thì dễ, giữ lửa khi cuộc sống thành nếp mới là phần hai người phải cùng cố gắng.",
-        "Tham Lang ở Huynh Đệ là anh em vui tính, nhiều sở thích. Rủ nhau đi chơi thì hợp, hùn vốn thì nên nói rõ từ đầu."
+        "Tham Lang thủ Mệnh, đời nhiều cơ hội và nhiều cám dỗ. Hợp kinh doanh, ngoại giao, nghệ thuật. Thường phát sau ba mươi tuổi, trước đó hay thay đổi.",
+        "Tham Lang ở Phụ Mẫu, cha mẹ khéo giao thiệp, có nhiều mối quan hệ. Tình cảm cha con, mẹ con không quá gần.",
+        "Tham Lang ở Phúc Đức, ham vui, nhiều ham muốn, khó thấy đủ. Thích ăn uống, giải trí, đi lại.",
+        "Tham Lang ở Điền Trạch, của tổ tiên khó giữ, trung niên tự mua được nhà. Nhà hay sửa sang, thích trang trí.",
+        "Tham Lang ở Quan Lộc, hợp kinh doanh, giải trí, quảng cáo, du lịch, làm đẹp. Khéo quan hệ nên có nhiều cơ hội.",
+        "Tham Lang ở Nô Bộc, quen biết rộng, nhiều bạn ăn chơi. Dễ tốn kém vì bạn bè.",
+        "Tham Lang ở Thiên Di, ra ngoài hoạt bát, được lòng người. Nhiều tiệc tùng, cần tránh sa đà.",
+        "Tham Lang ở Tật Ách, cần để ý gan, thận và chuyện sinh hoạt điều độ. Rượu bia, thức khuya ảnh hưởng rõ.",
+        "Tham Lang ở Tài Bạch, có tài kiếm tiền, có lúc phát nhanh. Tiêu cho ăn chơi, sở thích nhiều nên khó tích lũy khi còn trẻ.",
+        "Tham Lang ở Tử Tức, con lanh lợi, nhiều tài lẻ, thích giao du. Cần định hướng sớm.",
+        "Tham Lang ở Phu Thê, người phối ngẫu có duyên, khéo giao tiếp. Dễ có chuyện người thứ ba, nên kết hôn muộn.",
+        "Tham Lang ở Huynh Đệ, anh chị em nhiều sở thích, tính tình khác nhau. Vui chơi hợp hơn làm ăn chung."
     ]),
     "cu-mon": byPalace([
-        "Cự Môn thủ Mệnh, bạn hay hỏi vì sao và không dễ tin ngay. Lời nói là thế mạnh của bạn, cũng là thứ khiến bạn mất lòng người khác lúc không ngờ nhất.",
-        "Cự Môn ở Phụ Mẫu là nhà có nhiều điều không nói thẳng. Bạn và cha mẹ thương nhau nhưng dễ hiểu lầm vì cách nói, nhiều khi phải lớn rồi mới gỡ được.",
-        "Cự Môn vào Phúc Đức khiến bạn hay tự tranh luận trong đầu. Chuyện đã qua vẫn lật lại xem mình nói thế có đúng không, nên lòng ít khi yên hẳn.",
-        "Cự Môn ở Điền Trạch dễ có bàn cãi quanh nhà cửa, từ hàng xóm đến người trong nhà. Mọi thỏa thuận viết ra giấy sẽ đỡ được nhiều lời qua tiếng lại.",
-        "Cự Môn ở Quan Lộc kiếm sống bằng lời: dạy học, luật, tư vấn, bán hàng, nghiên cứu, báo chí. Bạn giỏi tìm ra lỗ hổng, chỉ cần chọn lúc để chỉ nó ra.",
-        "Cự Môn ở Nô Bộc hay gặp chuyện lời ra tiếng vào. Bạn thân của bạn là người chịu được sự thẳng thắn, số còn lại nên giữ ở mức lịch sự.",
-        "Cự Môn ở Thiên Di ra ngoài hay phải giải thích về mình. Lần đầu gặp người ta có thể hiểu sai, làm việc cùng một thời gian thì họ mới thấy bạn có lý.",
-        "Cự Môn ở Tật Ách là chuyện từ miệng mà ra: ăn uống, tiêu hóa, cổ họng. Lời phải nuốt vào cũng làm bạn mệt không kém.",
-        "Cự Môn ở Tài Bạch tiền làm ra nhờ kiến thức và tài ăn nói. Chỗ dễ mất tiền là những thỏa thuận miệng mà mỗi người nhớ một kiểu.",
-        "Cự Môn ở Tử Tức cho con hay lý sự, hỏi đến cùng. Trả lời qua loa là con biết ngay; chịu khó giải thích thì con lại rất nể.",
-        "Cự Môn ở Phu Thê thương nhau mà hay cãi. Hai người đều có lý, nên cái cần giữ là giọng nói chứ đúng sai thì hiếm khi phân được.",
-        "Cự Môn ở Huynh Đệ là anh em hay tranh luận, dễ giận vì một câu nói. Người ngoài tưởng bất hòa, thật ra việc chung vẫn lo cho nhau."
+        "Cự Môn thủ Mệnh, sống bằng nghề ăn nói, chuyên môn. Hay gặp thị phi, trước khó sau dễ, thành công nhờ kiên trì học hỏi.",
+        "Cự Môn ở Phụ Mẫu, cha mẹ và con hay bất đồng, dễ hiểu lầm vì lời nói. Có thể sống xa nhau từ sớm.",
+        "Cự Môn ở Phúc Đức, hay lo nghĩ, đa nghi, tinh thần khó yên. Trong họ có chuyện bất hòa.",
+        "Cự Môn ở Điền Trạch, nhà đất dễ có tranh cãi, với hàng xóm hoặc người thân. Giấy tờ phải làm kỹ.",
+        "Cự Môn ở Quan Lộc, hợp luật, giáo dục, bán hàng, ngoại ngữ, báo chí, y dược. Công việc nhiều lời ra tiếng vào.",
+        "Cự Môn ở Nô Bộc, bạn bè dễ bất hòa, trước thân sau sơ. Không nên kể chuyện riêng cho nhiều người.",
+        "Cự Môn ở Thiên Di, ra ngoài hay bị hiểu lầm, tốn công giải thích. Có tài ăn nói thì vẫn được việc.",
+        "Cự Môn ở Tật Ách, cần để ý dạ dày, tiêu hóa, răng miệng, cổ họng. Lúc nhỏ hay ốm vặt.",
+        "Cự Môn ở Tài Bạch, kiếm tiền bằng lời nói và kiến thức, phải cạnh tranh. Dễ mất tiền vì thỏa thuận miệng.",
+        "Cự Môn ở Tử Tức, con khó nuôi lúc nhỏ, lớn lên lý luận giỏi. Cha mẹ và con hay cãi nhau.",
+        "Cự Môn ở Phu Thê, vợ chồng hay cãi vã. Nên chọn người hiểu tính mình và chênh tuổi, sống lâu thì đỡ dần.",
+        "Cự Môn ở Huynh Đệ, anh chị em hay tranh cãi, ít hòa hợp. Nên ở riêng, giữ lời ăn tiếng nói."
     ]),
     "thien-tuong": byPalace([
-        "Thiên Tướng thủ Mệnh, bạn chỉn chu, trọng chữ tín và hay đứng ra hòa giải. Bạn thấy được cái khó của cả hai phía, nên đến lượt mình phải chọn thì lại chậm.",
-        "Thiên Tướng ở Phụ Mẫu là cha mẹ tử tế, trọng thể diện và phép tắc. Bạn được dạy cách cư xử từ sớm, kể cả việc phải giữ ý khi không vui.",
-        "Thiên Tướng vào Phúc Đức khiến bạn yên lòng khi mọi người quanh mình yên ổn. Nhà có người giận nhau là bạn ăn không ngon.",
-        "Thiên Tướng ở Điền Trạch thích nhà gọn, đồ nào chỗ nấy. Của cải có được thường nhờ làm ăn đứng đắn hoặc có người đứng ra giúp.",
-        "Thiên Tướng ở Quan Lộc là cánh tay phải mà ai cũng muốn có. Bạn hợp vai trò phó, trợ lý, điều phối, pháp chế, và lên cao nhờ uy tín tích từng năm.",
-        "Thiên Tướng ở Nô Bộc có bạn bè lịch sự, biết điều. Bạn hay được mời làm người đứng giữa, nên cũng dễ mang việc của người khác về nhà mình.",
-        "Thiên Tướng ở Thiên Di ra ngoài được tin nhờ cách ăn nói đúng mực. Gặp khó thường có người bênh, vì bạn đã từng bênh họ.",
-        "Thiên Tướng ở Tật Ách ít bệnh nặng nhưng hay mệt vì cả nể. Cơ thể bạn thường phản đối trước cả khi bạn dám nói lời từ chối.",
-        "Thiên Tướng ở Tài Bạch tiền bạc rõ ràng, có vay có trả. Thu nhập thiên về lương, hoa hồng, phần chia chính đáng; những khoản mập mờ làm bạn mất ngủ.",
-        "Thiên Tướng ở Tử Tức cho con lễ phép, biết nghĩ cho người khác. Con ngoan đến mức dễ bị bỏ quên, nên thỉnh thoảng cần hỏi con thật sự muốn gì.",
-        "Thiên Tướng ở Phu Thê cần sự tôn trọng trước tình cảm. Người bạn đời đứng đắn, biết lo cho hai bên gia đình; cãi nhau cũng ít khi nói lời nặng.",
-        "Thiên Tướng ở Huynh Đệ là anh em biết nhường nhau. Nhà có việc thì bàn được, và bạn hay là người cầm trịch cho cuộc bàn ấy."
+        "Thiên Tướng thủ Mệnh, có số làm phó, làm người giúp việc đắc lực, được cấp trên tin dùng. Hợp hành chính, nhân sự, pháp lý, dịch vụ.",
+        "Thiên Tướng ở Phụ Mẫu, cha mẹ đứng đắn, có uy tín. Được nuôi dạy cẩn thận, quan hệ hòa thuận.",
+        "Thiên Tướng ở Phúc Đức, sống yên ổn, biết hưởng phúc. Trọng ăn mặc, thích mọi việc chỉnh tề.",
+        "Thiên Tướng ở Điền Trạch, có nhà cửa ổn định, thích nhà gọn đẹp. Mua bán nhà thường có người giúp.",
+        "Thiên Tướng ở Quan Lộc, công việc ổn định, hợp vai trò trợ lý, điều phối, quản lý cấp phó. Được cấp trên nâng đỡ.",
+        "Thiên Tướng ở Nô Bộc, bạn bè tốt, biết giúp đỡ nhau. Cấp dưới đáng tin.",
+        "Thiên Tướng ở Thiên Di, ra ngoài được tin tưởng, gặp quý nhân. Ăn nói đứng đắn, ít gây thù.",
+        "Thiên Tướng ở Tật Ách, ít bệnh nặng. Cần để ý da, đường tiết niệu và dạ dày.",
+        "Thiên Tướng ở Tài Bạch, tiền bạc ổn định, thu nhập chính đáng. Hợp làm công ăn lương cao hoặc góp vốn.",
+        "Thiên Tướng ở Tử Tức, con hiền, lễ phép, biết giúp đỡ cha mẹ.",
+        "Thiên Tướng ở Phu Thê, người phối ngẫu đứng đắn, có trách nhiệm. Thường quen qua bạn bè, họ hàng giới thiệu.",
+        "Thiên Tướng ở Huynh Đệ, anh chị em hòa thuận, có người giúp được mình lúc khó."
     ]),
     "thien-luong": byPalace([
-        "Thiên Lương thủ Mệnh, bạn già dặn hơn tuổi và hay được hỏi ý kiến. Lòng tốt của bạn là thật, chỉ có điều nó thường đi kèm một bài giảng.",
-        "Thiên Lương ở Phụ Mẫu là phúc có bề trên che chở. Lời cha mẹ dạy có thể nghe cũ, nhưng nhiều năm sau bạn vẫn dùng đến.",
-        "Thiên Lương vào Phúc Đức cho bạn chỗ dựa về đạo lý. Gặp chuyện xấu bạn vẫn tin rồi sẽ qua, và thường nó qua thật, có khi vào phút chót.",
-        "Thiên Lương ở Điền Trạch hợp nhà cũ, đất cũ, của ông bà. Bạn quý chỗ ở có ký ức, và ít khi bán đi thứ đã gắn với gia đình.",
-        "Thiên Lương ở Quan Lộc hợp giáo dục, y tế, luật, công tác xã hội, thanh tra, những việc cần lương tâm nghề. Bạn khó làm lâu ở nơi bắt mình nói khác điều mình nghĩ.",
-        "Thiên Lương ở Nô Bộc có bạn lớn tuổi hoặc chín chắn. Bạn bè tìm đến khi gặp chuyện, đến mức có lúc bạn thấy mình là phòng tư vấn miễn phí.",
-        "Thiên Lương ở Thiên Di ra ngoài hay gặp người đi trước nâng đỡ. Gặp nạn thường có lối thoát, nhờ từng giúp ai đó mà chính bạn đã quên.",
-        "Thiên Lương ở Tật Ách là sao giải, bệnh hay gặp thầy gặp thuốc. Bạn cũng hay để ý sức khỏe của cả nhà mà quên mất phần mình.",
-        "Thiên Lương ở Tài Bạch không hợp kiếm tiền kiểu chụp giật. Tiền đến từ chuyên môn và uy tín, chậm mà sạch, cho vay thì hay ngại đòi.",
-        "Thiên Lương ở Tử Tức cho con hiểu chuyện sớm. Con nhìn bạn sống thế nào nhiều hơn nghe bạn dạy, nên lời nói và việc làm lệch nhau là nó nhận ra.",
-        "Thiên Lương ở Phu Thê hợp người chín chắn, có khi hơn tuổi hoặc cách nghĩ già dặn. Hai người chăm nhau như bạn đồng hành, chỉ cần bớt vai thầy trò.",
-        "Thiên Lương ở Huynh Đệ có người anh, người chị ra dáng cha mẹ. Được lo thì nhiều, bị khuyên cũng nhiều."
+        "Thiên Lương thủ Mệnh, có số được che chở, gặp nạn thường qua. Hợp giáo dục, y dược, luật, công chức, tư vấn. Về già được kính trọng.",
+        "Thiên Lương ở Phụ Mẫu, cha mẹ nhân hậu, sống thọ, che chở con. Hay khuyên dạy, đôi khi quá bao bọc.",
+        "Thiên Lương ở Phúc Đức, phúc thọ dày, có duyên với tâm linh, nghiên cứu. Tính tình ôn hòa.",
+        "Thiên Lương ở Điền Trạch, được hưởng nhà đất của cha ông. Hợp ở nhà cũ, nơi yên tĩnh.",
+        "Thiên Lương ở Quan Lộc, hợp y tế, giáo dục, luật, kiểm tra, công tác xã hội. Có uy tín, thăng tiến nhờ thâm niên.",
+        "Thiên Lương ở Nô Bộc, có bạn lớn tuổi, từng trải giúp đỡ. Bạn bè hay đến nhờ khuyên bảo.",
+        "Thiên Lương ở Thiên Di, ra ngoài có quý nhân lớn tuổi giúp. Gặp việc xấu hay được giải.",
+        "Thiên Lương ở Tật Ách, có bệnh thường gặp thầy gặp thuốc. Cần để ý dạ dày, lá lách.",
+        "Thiên Lương ở Tài Bạch, tiền đến từ chuyên môn, không hợp đầu cơ. Hay giúp người, cho vay khó đòi.",
+        "Thiên Lương ở Tử Tức, con hiếu thảo, biết nghĩ. Có con muộn thì tốt.",
+        "Thiên Lương ở Phu Thê, người phối ngẫu chín chắn, thường lớn tuổi hơn hoặc tính già dặn. Biết chăm sóc, hay nhắc nhở.",
+        "Thiên Lương ở Huynh Đệ, có anh hoặc chị lo lắng cho như cha mẹ. Anh em biết giúp nhau."
     ]),
     "that-sat": byPalace([
-        "Thất Sát thủ Mệnh, bạn quyết nhanh, chịu đòn giỏi và không thích bị hối. Việc càng khó bạn càng tỉnh, còn những ngày bình yên quá lại làm bạn bứt rứt.",
-        "Thất Sát ở Phụ Mẫu là tình thân có khoảng cách, hoặc bạn ra ở riêng, tự lo từ sớm. Thương cha mẹ nhưng sống gần thì dễ va nhau.",
-        "Thất Sát vào Phúc Đức khiến bạn khó chịu ngồi không. Bạn quen giải tỏa bằng hành động, và ít ai biết có lúc bạn cô đơn vì tỏ ra quá cứng.",
-        "Thất Sát ở Điền Trạch nhà cửa có vài phen dời đổi mạnh. Bạn tự tay làm nên chỗ ở của mình, mua cũng dứt khoát mà bỏ cũng dứt khoát.",
-        "Thất Sát ở Quan Lộc hợp việc áp lực cao, nơi cần người dám quyết: khởi nghiệp, kinh doanh, kỹ thuật, quân ngũ, cứu hộ. Bạn đi lên bằng vài trận lớn hơn là từng bậc nhỏ.",
-        "Thất Sát ở Nô Bộc ít bạn mà chất. Bạn thử người bằng việc khó, ai ở lại qua lần đó thì bạn coi như người nhà.",
-        "Thất Sát ở Thiên Di ra ngoài có khí thế, người lạ thấy bạn hơi khó gần. Bạn hợp lập nghiệp xa nhà, càng ở chỗ lạ càng bật lên.",
-        "Thất Sát ở Tật Ách là khỏe theo kiểu bất cần. Hay va quệt, làm quá sức rồi đổ một trận, nên những lần phải nằm nghỉ thường đến đột ngột.",
-        "Thất Sát ở Tài Bạch tiền đến từng đợt lớn chứ ít khi rỉ rả. Bạn dám xuống tay khi thấy cửa, vì vậy có năm rất khá và cũng có năm phải làm lại.",
-        "Thất Sát ở Tử Tức cho con bướng, gan và tự lập. Càng ép con càng cứng, giao việc và để con chịu kết quả thì con lớn rất nhanh.",
-        "Thất Sát ở Phu Thê đến nhanh, mạnh và nhiều va chạm. Người bạn đời có cá tính; lập gia đình muộn một chút, khi cả hai đã bớt góc cạnh, thường êm hơn.",
-        "Thất Sát ở Huynh Đệ là anh em ai cũng mạnh. Nhà ít người hoặc mỗi người một nơi, xa thì thương, ở gần lại dễ đụng."
+        "Thất Sát thủ Mệnh, đời nhiều biến động lớn, tự tay lập nghiệp. Hợp quân đội, kinh doanh, kỹ thuật, việc mạo hiểm. Tuổi trẻ vất vả, trung niên mới thành.",
+        "Thất Sát ở Phụ Mẫu, sớm xa cha mẹ hoặc phải tự lập. Tính khắc nhau, ở riêng thì tình cảm tốt hơn.",
+        "Thất Sát ở Phúc Đức, cả đời bôn ba, ít được nghỉ. Tính thích tự làm, khó nhờ họ hàng.",
+        "Thất Sát ở Điền Trạch, nhà cửa thay đổi nhiều, khó giữ của cha ông. Tự mua được nhà sau khi lập nghiệp.",
+        "Thất Sát ở Quan Lộc, hợp quân đội, công an, kinh doanh, xây dựng, kỹ thuật. Có quyền nhưng áp lực lớn, thăng trầm rõ.",
+        "Thất Sát ở Nô Bộc, bạn bè ít, cấp dưới khó quản. Dễ bị người thân tín phản lại, cần chọn người kỹ.",
+        "Thất Sát ở Thiên Di, ra ngoài có uy, hợp lập nghiệp xa quê. Đi lại cần cẩn thận.",
+        "Thất Sát ở Tật Ách, lúc nhỏ khó nuôi, dễ bị thương. Cần để ý phổi, đường ruột và tai nạn va chạm.",
+        "Thất Sát ở Tài Bạch, tiền đến từng đợt, có lúc lớn. Dám đầu tư nên lúc được lúc mất, cần giữ lại một phần.",
+        "Thất Sát ở Tử Tức, ít con, con bướng, tự lập sớm. Không nên ép con quá.",
+        "Thất Sát ở Phu Thê, yêu nhanh, cưới sớm dễ trắc trở. Người phối ngẫu mạnh mẽ, kết hôn muộn thì bền hơn.",
+        "Thất Sát ở Huynh Đệ, anh chị em ít hoặc ở xa nhau. Tính ai cũng mạnh, khó làm chung."
     ]),
     "pha-quan": byPalace([
-        "Phá Quân thủ Mệnh, bạn không chịu được sự cũ kỹ. Thấy sai là muốn đập đi làm lại, nên đời bạn có nhiều lần bắt đầu và ít khi hối tiếc.",
-        "Phá Quân ở Phụ Mẫu là gia đình từng có biến động, hoặc bạn đi con đường khác hẳn mong đợi của cha mẹ. Khoảng cách ấy thường ngắn lại khi bạn đã tự đứng được.",
-        "Phá Quân vào Phúc Đức khiến lòng khó yên một chỗ. Bạn cần thấy đời mình đang đi tới đâu đó, dừng lâu quá sẽ tự tìm chuyện để thay đổi.",
-        "Phá Quân ở Điền Trạch hay sửa nhà, đổi nhà, bán rồi mua lại. Của cũ khó giữ nguyên, cái tự làm ra ở nửa sau cuộc đời mới bền.",
-        "Phá Quân ở Quan Lộc hợp mở đường, dọn đống đổ nát, dựng cái mới. Bạn giỏi giai đoạn đầu, còn khi việc đã vào nếp thì bạn bắt đầu nhìn ra cửa sổ.",
-        "Phá Quân ở Nô Bộc bạn bè đến và đi theo từng chặng. Có người giúp bạn rất lớn, cũng có người khiến bạn trả giá, nên chọn người hùn vốn phải chậm lại.",
-        "Phá Quân ở Thiên Di đi xa là đổi vận. Bạn không ngại chỗ lạ, chỉ là đường đi ít khi thẳng, kế hoạch thường phải viết lại giữa chừng.",
-        "Phá Quân ở Tật Ách dễ hao sức vì sống theo từng đợt cao trào. Dốc hết rồi cạn, cơ thể cần nhịp đều hơn mức bạn đang cho nó.",
-        "Phá Quân ở Tài Bạch tiền vào mạnh, ra cũng mạnh. Bạn dám bỏ vốn cho cái mới, có tiền mà để yên lại thấy phí.",
-        "Phá Quân ở Tử Tức cho con phá cách, không theo khuôn. Nuôi con kiểu này mệt hơn, nhưng đứa trẻ thường làm được điều bạn không nghĩ tới.",
-        "Phá Quân ở Phu Thê dễ có những lần hợp tan hoặc phải làm lại từ đầu, có khi với chính người cũ. Hôn nhân bền khi hai người cho phép nhau thay đổi.",
-        "Phá Quân ở Huynh Đệ là anh em khác tính, khác đường. Có thể từng xích mích lớn, sau này mỗi người yên phận rồi lại dễ nói chuyện hơn."
+        "Phá Quân thủ Mệnh, đời nhiều thay đổi, phải bỏ cái cũ mới có cái mới. Khó nhờ cha ông, tự lập nghiệp. Trước khó sau khá.",
+        "Phá Quân ở Phụ Mẫu, sớm xa gia đình hoặc nhà có biến động. Ý kiến thường trái với cha mẹ.",
+        "Phá Quân ở Phúc Đức, vất vả, tâm không yên, hay tự làm khổ mình. Về già mới đỡ.",
+        "Phá Quân ở Điền Trạch, của tổ tiên khó giữ, nhà hay bán đi mua lại hoặc sửa chữa lớn. Trung niên tự tạo được.",
+        "Phá Quân ở Quan Lộc, hợp nghề khai phá, xây dựng, vận tải, kinh doanh mới, quân đội. Sự nghiệp thay đổi nhiều lần.",
+        "Phá Quân ở Nô Bộc, bạn bè, cấp dưới không bền. Dễ hao tiền vì người khác, hùn vốn phải cẩn thận.",
+        "Phá Quân ở Thiên Di, đi xa vất vả nhưng có cơ hội. Có tay nghề thì ra ngoài kiếm sống tốt.",
+        "Phá Quân ở Tật Ách, dễ bị thương hoặc sức khỏe lên xuống. Cần để ý thận và đường sinh dục.",
+        "Phá Quân ở Tài Bạch, tiền vào ra đều lớn. Hợp đầu tư cái mới, khó giữ tiền mặt.",
+        "Phá Quân ở Tử Tức, con đầu khó nuôi hoặc có con muộn. Con phá cách, khó bảo, tự lập sớm.",
+        "Phá Quân ở Phu Thê, hôn nhân dễ có đổ vỡ hoặc xa cách một thời gian. Kết hôn muộn thì giảm được.",
+        "Phá Quân ở Huynh Đệ, anh chị em không hợp, mỗi người một nơi. Khó nhờ cậy lâu dài."
     ])
 };
 
 exports.EMPTY_PALACE = byPalace([
-    "Mệnh không có chính tinh, nghĩa là bạn không bị đóng khung vào một mẫu tính cách. Bạn chịu ảnh hưởng của môi trường nhiều hơn người khác, ở với ai lâu thì giống người ấy một phần.",
-    "Cung Phụ Mẫu để trống chính tinh: quan hệ với cha mẹ không theo một khuôn cố định, gần hay xa tùy từng giai đoạn. Bạn phải tự tìm nhiều thứ mà nhà khác có sẵn.",
-    "Phúc Đức không có chính tinh nên tâm trạng bạn dễ đổi theo hoàn cảnh. Ở chỗ yên thì yên, vào chỗ rối là rối theo, vì thế chọn nơi sống và người ở cạnh rất quan trọng.",
-    "Điền Trạch trống chính tinh: nhà cửa đến muộn hoặc qua vài lần thay đổi mới định. Của ông bà để lại không phải chỗ dựa chính.",
-    "Quan Lộc không có chính tinh, đường nghề nghiệp vì vậy ít khi rõ từ đầu. Bạn thường đi qua vài công việc rồi mới biết mình hợp gì, và điều đó không phải là chậm.",
-    "Nô Bộc trống chính tinh: bạn bè thay đổi theo từng chặng đời. Bạn thích nghi được với nhiều kiểu người, bù lại khó gọi tên ai là tri kỷ.",
-    "Thiên Di không có chính tinh, ra ngoài bạn khá linh hoạt, người ta nhìn bạn mỗi nơi một kiểu. Gặp môi trường tốt thì lên rất nhanh, gặp chỗ không hợp cũng nhạt đi nhanh.",
-    "Tật Ách trống chính tinh lại là điều nhẹ nhõm, vì không có khuynh hướng nào quá nặng. Sức khỏe tốt hay kém chủ yếu theo nếp sống bạn đang có.",
-    "Tài Bạch không có chính tinh: tiền không đến từ một nguồn duy nhất. Có giai đoạn dư, có giai đoạn chỉ vừa đủ, và cách bạn quản lý quyết định nhiều hơn cách bạn kiếm.",
-    "Tử Tức trống chính tinh: chuyện con cái ít theo dự tính, có thể muộn hoặc đến lúc bạn chưa sẵn sàng. Con chịu ảnh hưởng của nếp nhà rất mạnh.",
-    "Phu Thê không có chính tinh nên bạn khó nói trước mình hợp kiểu người nào. Tình cảm định hình dần qua va chạm, và người đến sau thường khác hẳn người đến trước.",
-    "Huynh Đệ trống chính tinh: anh em không quá gắn, cũng không hẳn xa. Có việc thì tìm đến nhau, bình thường mỗi người sống đời mình."
+    "Mệnh vô chính diệu, tính cách chịu ảnh hưởng nhiều từ môi trường và người xung quanh. Tuổi trẻ chưa ổn định, nên đi xa hoặc có người dẫn dắt thì tốt.",
+    "Phụ Mẫu vô chính diệu, ít nhờ được cha mẹ hoặc sớm sống xa nhà. Quan hệ lúc gần lúc xa.",
+    "Phúc Đức vô chính diệu, tinh thần dễ thay đổi theo hoàn cảnh. Phúc phần phải tự vun đắp.",
+    "Điền Trạch vô chính diệu, nhà cửa có muộn, phải tự mua. Tuổi trẻ hay chuyển chỗ ở.",
+    "Quan Lộc vô chính diệu, nghề nghiệp lúc đầu không rõ hướng, đổi việc vài lần. Từ trung niên mới vững.",
+    "Nô Bộc vô chính diệu, bạn bè thay đổi theo từng giai đoạn. Ít người gắn bó lâu.",
+    "Thiên Di vô chính diệu, ra ngoài tùy hoàn cảnh mà tốt xấu. Dễ thích nghi, cần chọn nơi làm việc phù hợp.",
+    "Tật Ách vô chính diệu, không có bệnh gì nổi bật. Sức khỏe phụ thuộc vào cách sinh hoạt.",
+    "Tài Bạch vô chính diệu, thu nhập không cố định một nguồn. Tiền có lúc dư lúc thiếu, cần để dành đều.",
+    "Tử Tức vô chính diệu, có con muộn hoặc ít con. Con chịu ảnh hưởng nhiều từ nếp nhà.",
+    "Phu Thê vô chính diệu, duyên đến muộn hoặc qua vài mối mới thành. Kết hôn sau ba mươi tuổi thì ổn định hơn.",
+    "Huynh Đệ vô chính diệu, anh chị em ít hoặc ít gần gũi. Có việc mới tìm đến nhau."
 ]);
 
 exports.STAR_BORROW = {
-    "tu-vi": "Tử Vi từ {opp} chiếu sang, nên tuy cung trống mà vẫn có nét tự trọng, không chịu lép vế.",
-    "liem-trinh": "Liêm Trinh từ {opp} chiếu sang thêm vào sự rạch ròi, có lúc hơi gắt.",
-    "thien-dong": "Thiên Đồng từ {opp} chiếu sang làm mọi chuyện mềm đi, dễ thương lượng và cũng dễ đổi ý.",
-    "vu-khuc": "Vũ Khúc từ {opp} chiếu sang đem theo tính thực tế, đã làm là muốn thấy kết quả.",
-    "thai-duong": "Thái Dương từ {opp} chiếu sang cho thêm hơi ấm và sự hào phóng, kèm một chút thích được công nhận.",
-    "thien-co": "Thiên Cơ từ {opp} chiếu sang khiến bạn tính toán nhiều phương án trước khi chọn.",
-    "thien-phu": "Thiên Phủ từ {opp} chiếu sang giữ cho mọi thứ không đi quá xa, có gì cũng chừa lại một phần.",
-    "thai-am": "Thái Âm từ {opp} chiếu sang đưa vào sự tinh tế, nhiều điều cảm thấy mà không nói.",
-    "tham-lang": "Tham Lang từ {opp} chiếu sang làm chỗ này thêm màu sắc, nhiều cơ hội và cũng nhiều cám dỗ.",
-    "cu-mon": "Cự Môn từ {opp} chiếu sang nên lời ăn tiếng nói ở đây có sức nặng, nói khéo thì được việc, nói hớ thì mất công gỡ.",
-    "thien-tuong": "Thiên Tướng từ {opp} chiếu sang cho sự đứng đắn, việc gì cũng muốn vẹn cả đôi bên.",
-    "thien-luong": "Thiên Lương từ {opp} chiếu sang như có người lớn đứng sau lưng, khó thì khó nhưng hay có lối ra.",
-    "that-sat": "Thất Sát từ {opp} chiếu sang thêm sự quyết liệt, đã đến lúc là làm chứ không chờ.",
-    "pha-quan": "Phá Quân từ {opp} chiếu sang khiến chỗ này hay thay đổi, cái mới đến khi cái cũ còn chưa dọn xong."
+    "tu-vi": "{opp} có Tử Vi chiếu về, thêm uy tín và quý nhân.",
+    "liem-trinh": "{opp} có Liêm Trinh chiếu về, thêm phần cứng rắn, dễ có tranh chấp.",
+    "thien-dong": "{opp} có Thiên Đồng chiếu về, thêm phúc, mọi việc bớt căng.",
+    "vu-khuc": "{opp} có Vũ Khúc chiếu về, thêm tính quyết đoán và cơ hội tiền bạc.",
+    "thai-duong": "{opp} có Thái Dương chiếu về, thêm danh tiếng và sự rộng rãi.",
+    "thien-co": "{opp} có Thiên Cơ chiếu về, thêm mưu trí nhưng cũng thêm thay đổi.",
+    "thien-phu": "{opp} có Thiên Phủ chiếu về, thêm sự ổn định và của cải.",
+    "thai-am": "{opp} có Thái Âm chiếu về, thêm sự khéo léo và tích lũy.",
+    "tham-lang": "{opp} có Tham Lang chiếu về, thêm giao thiệp và ham muốn.",
+    "cu-mon": "{opp} có Cự Môn chiếu về, dễ có thị phi, cần giữ lời.",
+    "thien-tuong": "{opp} có Thiên Tướng chiếu về, thêm người giúp đỡ.",
+    "thien-luong": "{opp} có Thiên Lương chiếu về, thêm sự che chở của người lớn tuổi.",
+    "that-sat": "{opp} có Thất Sát chiếu về, thêm biến động và áp lực.",
+    "pha-quan": "{opp} có Phá Quân chiếu về, hay thay đổi, khó giữ nguyên lâu."
 };
 
 exports.STAR_BRIGHT = {
-    "tu-vi": "Tử Vi sáng nên cái uy của bạn là uy thật, người ta nghe vì phục.",
-    "liem-trinh": "Liêm Trinh sáng thì sự cứng rắn trở thành bản lĩnh, ít khi quá lời.",
-    "thien-dong": "Thiên Đồng sáng cho thấy sự mềm mỏng này là phúc, đi đến đâu cũng có người thương.",
-    "vu-khuc": "Vũ Khúc sáng nên công sức bỏ ra thường thu lại được thành của cải thấy rõ.",
-    "thai-duong": "Thái Dương sáng nên lòng nhiệt tình được đáp lại, danh tiếng lên cùng công việc.",
-    "thien-co": "Thiên Cơ sáng thì cái tính toán ấy sắc bén, nhiều việc bạn đoán được trước khi nó tới.",
-    "thien-phu": "Thiên Phủ sáng là kho đầy, tính cẩn thận của bạn có thành quả đi kèm.",
-    "thai-am": "Thái Âm sáng nên sự nhạy cảm thành trực giác tốt, ít khi nhìn lầm người.",
-    "tham-lang": "Tham Lang sáng giúp cái ham muốn có đích đến, tài lẻ cũng dùng được vào việc lớn.",
-    "cu-mon": "Cự Môn sáng thì lời nói có trọng lượng, tranh luận mà người nghe vẫn nể.",
-    "thien-tuong": "Thiên Tướng sáng nên sự tử tế này có lực, bạn bênh ai là bênh được.",
-    "thien-luong": "Thiên Lương sáng là phúc ấm dày, trong rủi thường có may.",
-    "that-sat": "Thất Sát sáng nên sự liều lĩnh có tính toán, đánh đâu ra đấy.",
-    "pha-quan": "Phá Quân sáng thì phá rồi dựng được, sau mỗi lần thay đổi bạn đều khá hơn trước."
+    "tu-vi": "Tử Vi sáng, uy quyền và quý nhân đều có thực lực.",
+    "liem-trinh": "Liêm Trinh sáng, giữ được sự liêm chính, cứng rắn đúng chỗ.",
+    "thien-dong": "Thiên Đồng sáng, phúc lộc tốt, ít sóng gió.",
+    "vu-khuc": "Vũ Khúc sáng, làm ăn có kết quả, giữ được của.",
+    "thai-duong": "Thái Dương sáng, danh tiếng tốt, công sức được ghi nhận.",
+    "thien-co": "Thiên Cơ sáng, tính toán chính xác, thay đổi theo hướng tốt.",
+    "thien-phu": "Thiên Phủ sáng, tài lộc vững, giữ của tốt.",
+    "thai-am": "Thái Âm sáng, tiền tài và nhà đất đều thuận.",
+    "tham-lang": "Tham Lang sáng, tài năng dùng đúng chỗ, dễ gặp thời.",
+    "cu-mon": "Cự Môn sáng, lời nói có trọng lượng, thị phi giảm.",
+    "thien-tuong": "Thiên Tướng sáng, được tin dùng, có người nâng đỡ.",
+    "thien-luong": "Thiên Lương sáng, phúc thọ tốt, gặp khó có người giải.",
+    "that-sat": "Thất Sát sáng, có uy, quyết đoán đúng lúc, dễ lập công.",
+    "pha-quan": "Phá Quân sáng, thay đổi đem lại kết quả tốt hơn trước."
 };
 
 exports.STAR_DIM = {
-    "tu-vi": "Tử Vi ở đây không được sáng, nên có lúc bạn muốn quyền mà thiếu người theo, phải tự làm nhiều hơn chỉ đạo.",
-    "liem-trinh": "Liêm Trinh hãm khiến sự thẳng thắn dễ thành gay gắt, chuyện nhỏ cũng có thể đi tới chỗ phân thắng thua.",
-    "thien-dong": "Thiên Đồng yếu thế nên sự dễ tính đôi khi thành buông xuôi, việc cần quyết lại cứ để đó.",
-    "vu-khuc": "Vũ Khúc hãm nghĩa là làm nhiều mà giữ khó, có những năm công một đằng tiền một nẻo.",
-    "thai-duong": "Thái Dương không sáng nên bạn làm ơn mà ít được nhắc tới, mệt vì cho đi nhiều hơn nhận.",
-    "thien-co": "Thiên Cơ hãm thì tính nhiều mà quyết không kịp, cơ hội đi qua trong lúc còn đang cân nhắc.",
-    "thien-phu": "Thiên Phủ yếu nên sự cẩn thận dễ thành lo thiếu, có rồi vẫn thấy chưa đủ.",
-    "thai-am": "Thái Âm hãm khiến nỗi buồn ở lại lâu hơn bình thường, và bạn hay tự đoán ý người khác theo hướng xấu.",
-    "tham-lang": "Tham Lang hãm nên dễ bị cái vui trước mắt kéo đi, việc chính phải làm bù vào ban đêm.",
-    "cu-mon": "Cự Môn hãm thì thị phi nhiều hơn, có khi mình nói đúng mà vẫn mang tiếng.",
-    "thien-tuong": "Thiên Tướng hãm khiến sự cả nể thành gánh nặng, bênh người mà chính mình chịu thiệt.",
-    "thien-luong": "Thiên Lương yếu thế nên lời khuyên của bạn ít người nghe, còn việc người khác thì bạn vẫn cứ lo.",
-    "that-sat": "Thất Sát hãm thì nóng vội thắng tính toán, vài lần vấp đau mới học được cách chờ.",
-    "pha-quan": "Phá Quân hãm khiến việc đập bỏ dễ hơn việc dựng lại, có lúc bạn trắng tay rồi mới thấy mình hơi vội."
+    "tu-vi": "Tử Vi không sáng, có chí nhưng thiếu người phò tá, phải tự lo nhiều.",
+    "liem-trinh": "Liêm Trinh hãm, dễ nóng giận, tranh chấp và vướng giấy tờ pháp lý.",
+    "thien-dong": "Thiên Đồng hãm, hay thay đổi, thiếu quyết tâm, phúc giảm.",
+    "vu-khuc": "Vũ Khúc hãm, làm nhiều nhưng khó giữ tiền, tính cứng nhắc.",
+    "thai-duong": "Thái Dương hãm, vất vả, công nhiều mà ít được ghi nhận.",
+    "thien-co": "Thiên Cơ hãm, tính nhiều mà quyết chậm, hay lỡ cơ hội.",
+    "thien-phu": "Thiên Phủ yếu, giữ của kém hơn, hay lo thiếu.",
+    "thai-am": "Thái Âm hãm, tiền khó tụ, hay buồn lo.",
+    "tham-lang": "Tham Lang hãm, dễ ham vui, bỏ dở việc chính.",
+    "cu-mon": "Cự Môn hãm, nhiều thị phi, nói đúng vẫn dễ mất lòng.",
+    "thien-tuong": "Thiên Tướng hãm, cả nể, dễ chịu thiệt vì người khác.",
+    "thien-luong": "Thiên Lương hãm, lo việc người nhiều, uy tín giảm.",
+    "that-sat": "Thất Sát hãm, nóng vội, dễ thất bại hoặc bị thương vì liều.",
+    "pha-quan": "Phá Quân hãm, hao tán nhiều, thay đổi hay gặp thất bại lúc đầu."
 };
 
 exports.TRANSFORM_PALACE = {
-    "Hóa Lộc": byPalace([
-        "Hóa Lộc ngay tại Mệnh là lộc đi theo người: bạn dễ được yêu mến, đói kém mấy cũng có người đưa tay ra.",
-        "Hóa Lộc ở đây cho bạn hưởng được từ cha mẹ, không hẳn là tiền, có khi là một mối quan hệ hay một nghề.",
-        "Hóa Lộc vào Phúc Đức là người biết hưởng. Của ngon vật lạ, chuyến đi vui, bạn đều có duyên gặp.",
-        "Hóa Lộc ở Điền Trạch là lộc về nhà, mua bán đất đai có lời hoặc nhà càng ở càng khá.",
-        "Hóa Lộc làm công việc sinh tiền thật sự, nghề chọn đúng thì thu nhập lên nhanh.",
-        "Hóa Lộc ở cung bạn bè nghĩa là bạn khá lên nhờ người khác, và cũng hay chi tiền cho họ.",
-        "Hóa Lộc ở ngoài đường: càng đi, càng gặp gỡ, càng có tiền. Ngồi nhà chờ thì lộc này không tới.",
-        "Hóa Lộc ở Tật Ách đỡ cho sức khỏe, có bệnh cũng gặp may, chỉ hơi dễ lên cân vì ăn ngon.",
-        "Hóa Lộc đóng ngay cung tiền là điều nhiều người mong, tiền đến khá tự nhiên và thường từ hơn một nguồn.",
-        "Hóa Lộc ở Tử Tức cho con có lộc, nhà thường khá lên từ khi có con.",
-        "Hóa Lộc ở Phu Thê là được nhờ bạn đời, cưới xong làm ăn dễ thở hơn.",
-        "Hóa Lộc ở Huynh Đệ cho anh em làm ăn được và không tính toán với bạn."
-    ]),
-    "Hóa Quyền": byPalace([
-        "Hóa Quyền tại Mệnh làm bạn cứng cỏi hơn vẻ ngoài. Đã nhận là làm tới, và rất khó chịu nếu phải xin phép từng việc.",
-        "Hóa Quyền cho cha mẹ tiếng nói lớn trong đời bạn, kể cả khi bạn đã trưởng thành.",
-        "Hóa Quyền vào Phúc Đức khiến bạn khắt khe với chính mình, chưa làm xong thì chưa cho phép vui.",
-        "Hóa Quyền ở Điền Trạch là bạn nắm quyền quyết trong chuyện nhà cửa, và thường quyết đúng.",
-        "Hóa Quyền nằm đúng cung công việc, chức vụ và trách nhiệm của bạn tăng cùng nhau, khó có cái này mà thiếu cái kia.",
-        "Hóa Quyền ở Nô Bộc đưa bạn đến cạnh những người có thế lực; nhờ được, nhưng họ cũng muốn bạn theo ý họ.",
-        "Hóa Quyền ở Thiên Di khiến bạn ra ngoài mạnh dạn hẳn, dám nhận việc lớn trước mặt người lạ.",
-        "Hóa Quyền ở Tật Ách là kiểu cố thêm chút nữa. Sức có thật, nhưng bị dùng quá tay.",
-        "Hóa Quyền cho bạn quyền quyết về tiền, hợp tự cầm vốn hơn là chờ người khác chia phần.",
-        "Hóa Quyền ở Tử Tức thì con mạnh mẽ, có lúc nắm quyền cả nhà.",
-        "Hóa Quyền ở Phu Thê cho người bạn đời giỏi giang và có tiếng nói, hai người cần thống nhất ai quyết việc gì.",
-        "Hóa Quyền ở Huynh Đệ là có người anh em rất có bản lĩnh, giúp bạn nhưng muốn bạn nghe."
-    ]),
-    "Hóa Khoa": byPalace([
-        "Hóa Khoa tại Mệnh cho bạn cái danh sáng sủa, học hành thi cử có duyên, gặp nạn cũng có người gỡ giúp.",
-        "Hóa Khoa cho thấy cha mẹ coi trọng việc học, và tên tuổi gia đình có lúc giúp bạn mở cửa.",
-        "Hóa Khoa vào Phúc Đức làm bạn thanh thản hơn nhờ hiểu biết, đọc một cuốn sách hay cũng đủ nguôi.",
-        "Hóa Khoa giúp giấy tờ nhà đất sáng rõ, nhà gần trường học hoặc nơi dân trí cao thì hợp.",
-        "Hóa Khoa đưa tên bạn đi trước công việc, bằng cấp và chuyên môn là thứ mở cửa thăng tiến.",
-        "Hóa Khoa ở Nô Bộc cho bạn quen người có học, một lời giới thiệu của họ đáng giá hơn tiền.",
-        "Hóa Khoa ở Thiên Di để lại tiếng tốt ở nơi bạn đi qua, người ta nhớ bạn như một người đàng hoàng.",
-        "Hóa Khoa ở Tật Ách là sao giải, có chuyện thì gặp đúng người đúng lúc.",
-        "Hóa Khoa ở Tài Bạch cho tiền từ chuyên môn, không ào ạt nhưng sạch sẽ và ổn định.",
-        "Hóa Khoa ở Tử Tức thì con sáng dạ, có thành tích để cha mẹ nở mày nở mặt.",
-        "Hóa Khoa ở Phu Thê đem lại người bạn đời hiểu biết, giận nhau vẫn giữ được phép lịch sự.",
-        "Hóa Khoa ở Huynh Đệ là anh em có người học giỏi, làm gương hoặc chỉ đường cho bạn."
-    ]),
-    "Hóa Kỵ": byPalace([
-        "Hóa Kỵ tại Mệnh khiến bạn hay tự làm khó mình. Người khác quên rồi bạn vẫn còn nghĩ, và ít khi thấy mình làm đủ tốt.",
-        "Hóa Kỵ ở Phụ Mẫu để lại một nút thắt với cha mẹ, thường là chuyện kỳ vọng mà không bên nào nói hẳn ra.",
-        "Hóa Kỵ vào Phúc Đức làm lòng khó thảnh thơi, đang vui vẫn thấp thỏm sợ có chuyện.",
-        "Hóa Kỵ ở Điền Trạch hay vướng thủ tục hoặc bất đồng về nhà cửa, việc này đáng làm chậm và kỹ.",
-        "Hóa Kỵ ở Quan Lộc là chỗ gai nhất của đường công việc: có năng lực nhưng hay gặp thay đổi nhân sự, hiểu lầm, việc làm rồi phải làm lại.",
-        "Hóa Kỵ ở Nô Bộc nhắc bạn từng hoặc sẽ có lúc buồn vì bạn bè, phần nhiều do tiền hoặc do nói hộ nhau.",
-        "Hóa Kỵ ở Thiên Di khiến việc bên ngoài hay trục trặc phút chót, đi lại và thỏa thuận nên chừa phần dự phòng.",
-        "Hóa Kỵ ở Tật Ách là những mệt mỏi dai dẳng, không nặng nhưng cứ trở lại khi bạn lo nghĩ.",
-        "Hóa Kỵ ở Tài Bạch làm tiền hay kẹt đúng lúc cần, hoặc kiếm được mà lo âu nhiều hơn vui.",
-        "Hóa Kỵ ở Tử Tức là nỗi lo về con, thường nhiều hơn mức thực tế cần lo.",
-        "Hóa Kỵ ở Phu Thê báo có những điều nghẹn lại giữa hai người, để lâu thì nặng, nói ra sớm thì nhẹ.",
-        "Hóa Kỵ ở Huynh Đệ có chuyện khó nói trong nhà, hay dính tới tiền bạc hoặc cảm giác bên trọng bên khinh."
-    ])
+    "Hóa Lộc": byPalace(["Có Hóa Lộc, được nhiều người quý, tài lộc theo mình suốt đời.", "Có Hóa Lộc, được cha mẹ hoặc cấp trên giúp vốn, giúp việc.", "Có Hóa Lộc, đời sống sung túc, được hưởng thụ.", "Có Hóa Lộc, mua bán nhà đất có lời.", "Có Hóa Lộc, công việc đem lại thu nhập tốt, làm nghề nào cũng ra tiền.", "Có Hóa Lộc, nhờ bạn bè, đối tác mà có tiền.", "Có Hóa Lộc, đi xa có lộc, kiếm tiền bên ngoài dễ hơn ở nhà.", "Có Hóa Lộc, sức khỏe tốt, có bệnh cũng nhẹ. Dễ tăng cân.", "Có Hóa Lộc, tiền bạc dồi dào, có hơn một nguồn thu.", "Có Hóa Lộc, con cái đem lại may mắn, có con rồi làm ăn khá lên.", "Có Hóa Lộc, được nhờ vợ hoặc chồng, cưới xong khá hơn.", "Có Hóa Lộc, anh chị em khá giả, giúp được mình."]),
+    "Hóa Quyền": byPalace(["Có Hóa Quyền, tính cứng, có tài chỉ huy, dễ nắm quyền.", "Có Hóa Quyền, cha mẹ quyết đoán, can thiệp nhiều vào việc của con.", "Có Hóa Quyền, tự đòi hỏi cao, khó nghỉ ngơi.", "Có Hóa Quyền, có quyền quyết định nhà đất trong gia đình.", "Có Hóa Quyền, dễ lên chức, nắm quyền thực tế trong công việc.", "Có Hóa Quyền, quen người có thế lực, cũng dễ bị họ lấn át.", "Có Hóa Quyền, ra ngoài có tiếng nói, được giao việc lớn.", "Có Hóa Quyền, sức mạnh nhưng dễ làm quá sức.", "Có Hóa Quyền, nắm được tiền, hợp tự kinh doanh.", "Có Hóa Quyền, con mạnh mẽ, có tài, khó bảo.", "Có Hóa Quyền, người phối ngẫu giỏi và nắm quyền trong nhà.", "Có Hóa Quyền, anh chị em có người nắm quyền, muốn mình theo ý."]),
+    "Hóa Khoa": byPalace(["Có Hóa Khoa, học hành thi cử tốt, có danh tiếng, gặp nạn được giải.", "Có Hóa Khoa, cha mẹ có học, coi trọng việc học của con.", "Có Hóa Khoa, tinh thần thanh thản, có người trong họ đỗ đạt.", "Có Hóa Khoa, giấy tờ nhà đất rõ ràng, nơi ở văn minh.", "Có Hóa Khoa, có bằng cấp, uy tín nghề nghiệp tốt.", "Có Hóa Khoa, bạn bè có học thức, giúp bằng lời khuyên đúng.", "Có Hóa Khoa, ra ngoài có tiếng tốt, được giới thiệu.", "Có Hóa Khoa, là sao giải, có bệnh gặp thầy giỏi.", "Có Hóa Khoa, tiền đến từ chuyên môn, ổn định.", "Có Hóa Khoa, con học giỏi, có thành tích.", "Có Hóa Khoa, người phối ngẫu có học, cư xử đúng mực.", "Có Hóa Khoa, anh chị em có người học giỏi, thành danh."]),
+    "Hóa Kỵ": byPalace(["Có Hóa Kỵ, hay lo nghĩ, dễ bị hiểu lầm, việc hay trắc trở lúc đầu.", "Có Hóa Kỵ, với cha mẹ có khúc mắc lâu ngày, khó nói với nhau.", "Có Hóa Kỵ, tinh thần khó yên, hay tự trách mình.", "Có Hóa Kỵ, nhà đất hay vướng thủ tục, tranh chấp.", "Có Hóa Kỵ, công việc hay thay đổi, bị ganh ghét, làm nhiều lần mới xong.", "Có Hóa Kỵ, hay phiền vì bạn bè, dễ mất tiền khi hợp tác.", "Có Hóa Kỵ, đi xa hay gặp trục trặc, nên chuẩn bị kỹ.", "Có Hóa Kỵ, dễ có bệnh kéo dài, tái phát khi lo nghĩ nhiều.", "Có Hóa Kỵ, tiền hay kẹt, bị nợ khó đòi.", "Có Hóa Kỵ, lo lắng nhiều về con, có con muộn.", "Có Hóa Kỵ, vợ chồng hay hiểu lầm, nên nói rõ mọi chuyện.", "Có Hóa Kỵ, anh chị em có bất hòa, thường vì tiền."])
 };
 
 exports.PAIR_PALACE = [
-    { names: ["Địa Không", "Địa Kiếp"], tone: "challenge", lines: byPalace([
-        "{s} khiến đời bạn có những khúc rẽ không báo trước. Được mất đều nhanh, nên bạn sớm hiểu chẳng có gì là giữ được mãi.",
-        "{s} làm sự giúp đỡ từ cha mẹ lúc có lúc không, có những việc bạn phải tự xoay một mình.",
-        "{s} đem lại những lúc trống rỗng khó gọi tên. Cũng nhờ vậy bạn nghĩ sâu và hợp với những thứ thuộc về tinh thần.",
-        "{s} cảnh báo chuyện nhà đất dễ hụt, thứ tưởng nắm chắc có thể tuột vào phút cuối.",
-        "{s} làm đường công danh có lần đứt gánh, đang yên lại phải bắt đầu ở chỗ khác. Việc sáng tạo, công nghệ thì đỡ bị ảnh hưởng hơn.",
-        "{s} nhắc chuyện tin nhầm người. Cho mượn tiền và hùn vốn là hai cửa hao nhất.",
-        "{s} làm chuyến đi, chuyến chuyển chỗ hay có biến, kế hoạch A thường phải nhường cho kế hoạch B.",
-        "{s} khiến sức khỏe lên xuống thất thường, những lúc mệt hay đến khi bạn chủ quan nhất.",
-        "{s} là túi thủng: tiền vào rồi ra lúc nào không hay. Những khoản đầu tư hứa lời nhanh là chỗ mất nặng nhất.",
-        "{s} làm chuyện con cái có lúc hụt hẫng, hoặc kế hoạch bạn đặt cho con không đi như ý.",
-        "{s} để lại khoảng trống trong tình cảm, có người đi rồi mà mãi sau bạn mới hiểu vì sao.",
-        "{s} khiến anh em khó nhờ nhau lâu dài, có giúp cũng từng lúc."
-    ]) },
-    { names: ["Kình Dương", "Đà La"], tone: "challenge", lines: byPalace([
-        "{s} làm tính bạn có góc cạnh. Bị ép là phản ứng, còn đã giận thì giận lâu hơn mình muốn.",
-        "{s} tạo va chạm với cha mẹ, nhất là những năm bạn muốn tự quyết.",
-        "{s} khiến bạn khó tha cho mình, chuyện cũ như cái dằm, thỉnh thoảng lại nhói.",
-        "{s} làm việc nhà đất chậm và lắm tranh cãi, ít khi suôn sẻ ngay lần đầu.",
-        "{s} đưa cạnh tranh vào công việc. Bạn có đối thủ thật, có việc bị trì hoãn thật, và cũng nhờ vậy mà lì hơn người.",
-        "{s} cho thấy trong đám bạn có người ganh ngầm hoặc hứa rồi để đó.",
-        "{s} khiến ra ngoài dễ đụng chạm, đi đường và lời ăn tiếng nói đều cần chậm một nhịp.",
-        "{s} hay để lại dấu vết nhỏ: va quệt, đau mỏi, chỗ đau cũ gặp trời trở là nhắc.",
-        "{s} làm đồng tiền phải giành mới có, và hay bị chậm trả.",
-        "{s} khiến cha mẹ con cái dễ gắt nhau, thương mà nói câu nào cũng thành trách.",
-        "{s} là những trận cãi nhau không ai chịu nhường, hoặc im lặng kéo cả tuần.",
-        "{s} làm anh em khắc khẩu, bàn chuyện chung là dễ to tiếng."
-    ]) },
-    { names: ["Hỏa Tinh", "Linh Tinh"], tone: "challenge", lines: byPalace([
-        "{s} cho bạn cái nóng bên trong. Có người thấy ngay, có người chỉ biết khi nó đã bùng.",
-        "{s} làm không khí với cha mẹ lúc ấm lúc gắt, chuyện nhỏ cũng bốc lên nhanh.",
-        "{s} khiến tâm trạng chuyển rất nhanh, sáng hăng hái mà tối đã muốn bỏ hết.",
-        "{s} ở Điền Trạch nhắc chuyện điện, lửa, đồ đạc hư hỏng bất ngờ, và những lần chuyển nhà gấp.",
-        "{s} đẩy công việc thành từng đợt cháy hạn, bạn làm được nhưng cái giá là kiệt sức sau đó.",
-        "{s} làm quan hệ bạn bè nóng lạnh thất thường, thân nhanh mà cạch mặt cũng nhanh.",
-        "{s} khiến ra ngoài dễ nóng nảy, một câu khó nghe là đủ hỏng cả buổi.",
-        "{s} hay gây những cơn mệt, sốt, viêm đến nhanh đi nhanh, nhất là khi thiếu ngủ.",
-        "{s} làm bạn tiêu tiền theo cơn, mua lúc bực hoặc lúc vui đều khó dừng.",
-        "{s} cho con hiếu động, nóng tính, dỗ thì được chứ dọa thì càng hăng.",
-        "{s} làm tình yêu bùng lên rất nhanh và cũng hay cháy sém vì một phút nóng giận.",
-        "{s} khiến anh em dễ cáu với nhau rồi lại thôi, chỉ sợ câu nói lúc nóng."
-    ]) },
-    { names: ["Tả Phù", "Hữu Bật"], tone: "support", lines: byPalace([
-        "{s} bên cạnh nên bạn hiếm khi phải làm một mình, có việc là tự nhiên có người ghé vai.",
-        "{s} cho cha mẹ hoặc họ hàng đứng sau đỡ bạn, có khi họ giúp mà không kể.",
-        "{s} giúp bạn lúc xuống tinh thần vẫn có người để gọi.",
-        "{s} làm chuyện nhà cửa có người góp tay, từ góp vốn đến trông nom.",
-        "{s} cho bạn cộng sự tốt, làm nhóm hơn hẳn làm lẻ.",
-        "{s} đóng ở Nô Bộc là đúng chỗ nhất: bạn bè giúp thật, giúp cả khi không có lợi gì.",
-        "{s} khiến đi đâu cũng có người dẫn đường, chỗ lạ thành quen rất nhanh.",
-        "{s} đỡ cho lúc đau ốm, luôn có người chăm và đưa đi khám.",
-        "{s} giúp tiền bạc có người mách nước, lúc kẹt xoay được.",
-        "{s} khiến việc nuôi con có nhiều tay đỡ, con cũng dễ được người ngoài quý.",
-        "{s} làm hai người biết đỡ việc cho nhau; mặt khác, người ngoài góp ý vào chuyện của hai bạn hơi nhiều.",
-        "{s} cho anh em biết đùm bọc, một người có chuyện là cả nhà xúm vào."
-    ]) },
-    { names: ["Thiên Khôi", "Thiên Việt"], tone: "support", lines: byPalace([
-        "{s} là quý nhân đi cùng Mệnh. Ở những khúc khó nhất thường có một người lớn hơn, giỏi hơn chìa tay ra.",
-        "{s} cho cha mẹ hoặc thầy cô là người mở đường đầu tiên của bạn.",
-        "{s} khiến bạn hay gặp đúng cuốn sách, đúng người thầy vào lúc cần.",
-        "{s} giúp mua nhà gặp mối tốt, có người đáng tin chỉ chỗ.",
-        "{s} cho bạn được cấp trên để mắt, đề bạt đến từ việc có người nhắc tên bạn.",
-        "{s} đưa vào danh bạ của bạn vài người có tầm, giữ quan hệ tử tế là đủ.",
-        "{s} làm ra ngoài hay gặp quý nhân, đôi khi chỉ là người ngồi cạnh trên một chuyến đi.",
-        "{s} giúp có bệnh thì gặp thầy giỏi.",
-        "{s} đem đến cơ hội kiếm tiền qua người giới thiệu, ít phải tự đi gõ cửa.",
-        "{s} cho con được thầy cô quý, học hành có người dìu.",
-        "{s} khiến duyên thường đến qua mai mối, bạn bè hoặc người lớn giới thiệu.",
-        "{s} là trong anh em có người làm nên, kéo được bạn lên cùng."
-    ]) },
-    { names: ["Văn Xương", "Văn Khúc"], tone: "support", lines: byPalace([
-        "{s} cho bạn khiếu chữ nghĩa, nói viết có duyên, học cái gì cũng vào.",
-        "{s} là nếp nhà quý sự học, bạn được khuyến khích đọc và nói lên ý mình.",
-        "{s} khiến bạn tìm thấy sự yên lòng trong âm nhạc, sách vở hoặc một môn nghệ thuật.",
-        "{s} làm nhà cửa có gu, thế nào cũng có một góc sách hoặc vài món đồ đẹp.",
-        "{s} hợp nghề dùng chữ, dùng lời, dùng giấy tờ. Một bản trình bày tốt có thể thay đổi vị trí của bạn.",
-        "{s} đưa đến những người bạn hay chữ, nói chuyện mãi không hết.",
-        "{s} giúp bạn ra ngoài ăn nói lưu loát, dễ ghi điểm khi phỏng vấn hoặc thuyết trình.",
-        "{s} cho thấy bạn nhạy cảm, đầu óc mệt trước chân tay.",
-        "{s} đưa tiền đến từ kiến thức, hợp đồng, bản quyền, dạy học.",
-        "{s} cho con sáng, có năng khiếu ngôn ngữ hoặc nghệ thuật.",
-        "{s} làm tình cảm có chữ nghĩa, thư từ, những câu nói nhớ lâu.",
-        "{s} là anh em có học, nói chuyện hợp."
-    ]) }
+    { names: ["Địa Không", "Địa Kiếp"], tone: "challenge", lines: byPalace(["Gặp {s}, đời có lúc thất bại bất ngờ, được nhanh mất cũng nhanh.", "Gặp {s}, ít nhờ được cha mẹ về vật chất.", "Gặp {s}, hay thấy trống trải, hợp nghiên cứu, tâm linh.", "Gặp {s}, nhà đất dễ mất mát, không nên mua bán vội.", "Gặp {s}, sự nghiệp có lần gián đoạn, phải làm lại từ đầu.", "Gặp {s}, dễ bị bạn bè lừa hoặc làm hao tiền.", "Gặp {s}, ra ngoài hay gặp chuyện bất ngờ, mất đồ, hỏng việc.", "Gặp {s}, sức khỏe thất thường, lúc khỏe lúc yếu.", "Gặp {s}, tiền khó giữ, dễ mất vì đầu tư mạo hiểm.", "Gặp {s}, khó có con hoặc phải lo nhiều về con.", "Gặp {s}, tình duyên dễ dở dang, xa cách.", "Gặp {s}, anh chị em khó giúp nhau lâu dài."]) },
+    { names: ["Kình Dương", "Đà La"], tone: "challenge", lines: byPalace(["Gặp {s}, tính cố chấp, dễ va chạm, có thể có sẹo hoặc thương tích.", "Gặp {s}, hay bất đồng với cha mẹ.", "Gặp {s}, trong lòng hay bực dọc, khó buông chuyện cũ.", "Gặp {s}, nhà đất hay tranh chấp, thủ tục chậm.", "Gặp {s}, công việc nhiều đối thủ, hay bị cản trở.", "Gặp {s}, có người ganh ghét hoặc nói xấu sau lưng.", "Gặp {s}, đi đường cần cẩn thận, dễ cãi vã với người lạ.", "Gặp {s}, dễ bị thương, đau xương khớp, bệnh lâu khỏi.", "Gặp {s}, kiếm tiền phải tranh giành, tiền về chậm.", "Gặp {s}, con khó dạy, cha mẹ và con hay to tiếng.", "Gặp {s}, vợ chồng hay xung khắc, không ai chịu nhường.", "Gặp {s}, anh chị em khắc khẩu."]) },
+    { names: ["Hỏa Tinh", "Linh Tinh"], tone: "challenge", lines: byPalace(["Gặp {s}, tính nóng, làm việc vội.", "Gặp {s}, cha mẹ nóng tính, trong nhà hay to tiếng.", "Gặp {s}, tinh thần căng thẳng, khó ngủ.", "Gặp {s}, cần đề phòng cháy nổ, điện, đồ đạc hỏng.", "Gặp {s}, công việc gấp gáp, áp lực, thay đổi bất ngờ.", "Gặp {s}, bạn bè nóng nảy, quan hệ không bền.", "Gặp {s}, ra ngoài dễ gây gổ, cần kiềm chế.", "Gặp {s}, dễ sốt, viêm, bỏng, bệnh đến nhanh.", "Gặp {s}, tiêu tiền bốc đồng.", "Gặp {s}, con hiếu động, nóng tính.", "Gặp {s}, vợ chồng dễ cãi nhau vì nóng giận.", "Gặp {s}, anh chị em dễ cáu gắt với nhau."]) },
+    { names: ["Tả Phù", "Hữu Bật"], tone: "support", lines: byPalace(["Có {s}, làm gì cũng có người giúp.", "Có {s}, cha mẹ và họ hàng giúp đỡ nhiều.", "Có {s}, lúc khó khăn có người an ủi, giúp đỡ.", "Có {s}, mua nhà có người hỗ trợ.", "Có {s}, có cộng sự tốt, hợp làm việc nhóm.", "Có {s}, bạn bè trung thành, giúp thật lòng.", "Có {s}, ra ngoài có người dẫn dắt.", "Có {s}, ốm đau có người chăm sóc.", "Có {s}, có người giúp vốn, giúp mối làm ăn.", "Có {s}, con được nhiều người quý, dễ nuôi.", "Có {s}, vợ chồng giúp nhau, nhưng người ngoài hay xen vào.", "Có {s}, anh chị em đoàn kết."]) },
+    { names: ["Thiên Khôi", "Thiên Việt"], tone: "support", lines: byPalace(["Có {s}, hay gặp quý nhân, được người trên nâng đỡ.", "Có {s}, cha mẹ là người mở đường cho mình.", "Có {s}, có duyên gặp thầy tốt, bạn tốt.", "Có {s}, mua nhà gặp người tốt chỉ dẫn.", "Có {s}, được cấp trên để ý, cất nhắc.", "Có {s}, quen được người có vị trí.", "Có {s}, ra ngoài gặp quý nhân.", "Có {s}, có bệnh gặp được thầy giỏi.", "Có {s}, có người giới thiệu mối làm ăn.", "Có {s}, con được thầy cô quý mến, học khá.", "Có {s}, thường nên duyên nhờ người giới thiệu.", "Có {s}, anh chị em có người thành đạt giúp mình."]) },
+    { names: ["Văn Xương", "Văn Khúc"], tone: "support", lines: byPalace(["Có {s}, thông minh, học giỏi, có khiếu văn chương nghệ thuật.", "Có {s}, cha mẹ có học, coi trọng giáo dục.", "Có {s}, thích đọc sách, âm nhạc, nghệ thuật.", "Có {s}, nhà cửa trang nhã, có nhiều sách vở.", "Có {s}, hợp nghề viết, dạy, văn phòng, nghệ thuật.", "Có {s}, bạn bè có học thức.", "Có {s}, ra ngoài ăn nói lưu loát, dễ được cảm tình.", "Có {s}, dễ mệt đầu óc, cần nghỉ ngơi.", "Có {s}, kiếm tiền bằng kiến thức, giấy tờ, hợp đồng.", "Có {s}, con thông minh, có năng khiếu.", "Có {s}, người phối ngẫu có học, khéo nói.", "Có {s}, anh chị em học hành tốt."]) }
 ];
 
 exports.STAR_CLAUSE = {
-    "Lộc Tồn": "giữ phần lộc chắc, đến chậm nhưng ở lại",
-    "Tả Phù": "đưa người tới giúp",
-    "Hữu Bật": "cho thêm một người đỡ việc",
-    "Văn Xương": "giúp giấy tờ, học hành sáng sủa",
-    "Văn Khúc": "cho lời nói có duyên",
-    "Thiên Khôi": "mang tới quý nhân lớn tuổi",
-    "Thiên Việt": "cho gặp quý nhân đúng lúc",
-    "Thiên Mã": "thúc phải đi, phải đổi chỗ",
-    "Quốc Ấn": "đem lại sự tin cậy và danh phận chính thức",
-    "Đào Hoa": "tăng duyên và sức hút",
-    "Hồng Loan": "đánh thức chuyện tình cảm, cưới hỏi",
-    "Thiên Hỷ": "báo tin vui",
-    "Thiên Giải": "gỡ bớt việc rắc rối",
-    "Địa Giải": "làm nhẹ những chuyện nặng nề",
-    "Giải Thần": "mở đường hòa giải",
-    "Ân Quang": "cho ơn nghĩa được đáp lại",
-    "Thiên Quý": "đem tới người quý mến mà giúp",
-    "Thiên Thọ": "cho sức bền và sự điềm đạm",
-    "Thiên Phúc": "để lại phúc đỡ lúc khó",
-    "Thiên Quan": "cho người có chức trách đỡ lời",
-    "Thiên Đức": "giữ mọi chuyện trong lẽ phải",
-    "Nguyệt Đức": "làm dịu những lúc căng",
-    "Bát Tọa": "giữ được chỗ ngồi vững",
-    "Tam Thai": "giúp lên dần từng bậc",
-    "Thai Phụ": "giúp giấy tờ, bằng cấp trọn vẹn",
-    "Phong Cáo": "đem lại lời khen và sự công nhận",
-    "Long Trì": "thêm vẻ sang và sự nể trọng",
-    "Phượng Các": "thêm nét đẹp và khiếu thẩm mỹ",
-    "Hoa Cái": "cho gu riêng và chút kiêu hãnh",
-    "Đường Phù": "làm mọi thứ đường hoàng, có nền nếp",
-    "Thiên Tài": "cho tài ứng biến",
-    "Thiên Trù": "thêm lộc ăn uống",
-    "Thiên Y": "giúp chăm sóc và hồi phục",
-    "Lưu Niên Văn Tinh": "khơi chuyện học và viết lách",
-    "Đẩu Quân": "khiến việc gì cũng phải kỹ càng, chắc chắn",
-    "Kình Dương": "gây va chạm trực diện",
-    "Đà La": "kéo mọi việc chậm lại",
-    "Địa Không": "làm hụt điều đang tính",
-    "Địa Kiếp": "gây hao tổn bất ngờ",
-    "Hỏa Tinh": "châm vào chỗ nóng nảy",
-    "Linh Tinh": "để cơn bực âm ỉ bên trong",
-    "Thiên Hình": "đòi kỷ luật và đúng luật lệ",
-    "Thiên Khốc": "gợi chuyện buồn cũ",
-    "Thiên Hư": "gây cảm giác lo hão, được rồi vẫn thấy thiếu",
-    "Cô Thần": "khiến bạn hay thu mình",
-    "Quả Tú": "khiến bạn giữa đông người vẫn thấy lẻ",
-    "Kiếp Sát": "đưa tới việc gấp không kịp trở tay",
-    "Phá Toái": "gây hao vặt, đổ vỡ nhỏ",
-    "Thiên Không": "khiến việc sắp xong lại đổi",
-    "Lưu Hà": "cuốn vào những chuyện trôi nổi khó giữ",
-    "Thiên La": "tạo cảm giác bị vây, muốn bung ra mà chưa được",
-    "Địa Võng": "níu lại bởi trách nhiệm cũ",
-    "Thiên Riêu": "làm lòng dễ xao động, đa nghi",
-    "Thiên Sứ": "để lại việc tồn phải dọn",
-    "Thiên Thương": "gây mệt vì chuyện của người khác",
-    "Hóa Lộc": "mở đường cho tiền bạc và cơ hội",
-    "Hóa Quyền": "trao thêm quyền và thêm việc",
-    "Hóa Khoa": "cho tiếng tốt và người gỡ rối",
-    "Hóa Kỵ": "gây vướng mắc, nói một đằng người ta hiểu một nẻo",
-    "Thái Tuế": "khiến lời nói và giấy tờ phải cẩn thận hơn",
-    "Tang Môn": "dễ đem lại chuyện buồn lo trong nhà",
-    "Bạch Hổ": "gây căng thẳng, tranh chấp",
-    "Nguyệt": "đánh dấu nơi việc của tháng tụ về",
-    "Nhật": "đánh dấu nơi việc của ngày tụ về",
-    "Thời": "đánh dấu nơi việc của giờ này tụ về"
+    "Lộc Tồn": "giữ được tiền, có lộc lâu dài", "Tả Phù": "có người giúp sức", "Hữu Bật": "có người hỗ trợ", "Văn Xương": "lợi về học hành, giấy tờ", "Văn Khúc": "lợi về ăn nói, nghệ thuật", "Thiên Khôi": "có quý nhân bề trên", "Thiên Việt": "có quý nhân giúp đúng lúc", "Thiên Mã": "hay đi lại, thay đổi", "Quốc Ấn": "có chức danh, được tin cậy", "Đào Hoa": "có duyên với người khác phái", "Hồng Loan": "dễ có tin vui về tình cảm, cưới hỏi", "Thiên Hỷ": "có tin vui", "Thiên Giải": "gặp khó được giải", "Địa Giải": "giảm bớt tai họa", "Giải Thần": "hóa giải được bất hòa", "Ân Quang": "được giúp đỡ nhờ ơn nghĩa cũ", "Thiên Quý": "được người khác quý mến", "Thiên Thọ": "bền sức, điềm đạm", "Thiên Phúc": "có phúc che chở", "Thiên Quan": "được người có chức trách giúp", "Thiên Đức": "sống có đức, tránh được điều xấu", "Nguyệt Đức": "tính ôn hòa, bớt xung đột", "Bát Tọa": "vị trí vững", "Tam Thai": "tiến từng bước", "Thai Phụ": "lợi bằng cấp, giấy tờ", "Phong Cáo": "được khen thưởng, công nhận", "Long Trì": "được nể trọng", "Phượng Các": "có khiếu thẩm mỹ", "Hoa Cái": "thích cái đẹp, hơi kiêu", "Đường Phù": "nền nếp, đàng hoàng", "Thiên Tài": "nhanh trí", "Thiên Trù": "có lộc ăn uống", "Thiên Y": "gặp thầy gặp thuốc", "Lưu Niên Văn Tinh": "lợi việc học và viết", "Đẩu Quân": "tính kỹ, nghiêm", "Kình Dương": "dễ xung đột, tranh giành", "Đà La": "việc chậm trễ, dây dưa", "Địa Không": "dễ hụt việc đang tính", "Địa Kiếp": "dễ hao tốn, mất mát bất ngờ", "Hỏa Tinh": "nóng nảy, việc gấp", "Linh Tinh": "bực bội ngấm ngầm", "Thiên Hình": "nghiêm khắc, tránh phạm luật", "Thiên Khốc": "hay buồn phiền", "Thiên Hư": "lo lắng, dễ thất vọng", "Cô Thần": "hay một mình, khó chia sẻ", "Quả Tú": "dễ cô đơn", "Kiếp Sát": "có việc bất ngờ, gấp gáp", "Phá Toái": "hao tốn lặt vặt", "Thiên Không": "việc gần xong dễ hỏng", "Lưu Hà": "dễ gặp rủi ro khi đi lại, sông nước", "Thiên La": "bị ràng buộc, khó bứt ra", "Địa Võng": "vướng trách nhiệm cũ", "Thiên Riêu": "đa nghi, dễ vướng tình cảm phức tạp", "Thiên Sứ": "phải giải quyết việc tồn đọng", "Thiên Thương": "hao sức vì người khác", "Hóa Lộc": "có lộc, có cơ hội kiếm tiền", "Hóa Quyền": "có quyền, nhiều trách nhiệm", "Hóa Khoa": "có danh tiếng, được giải nạn", "Hóa Kỵ": "dễ trắc trở, hiểu lầm", "Thái Tuế": "chú ý lời nói, giấy tờ", "Tang Môn": "dễ có chuyện buồn trong nhà", "Bạch Hổ": "dễ có tranh chấp, thương tích", "Nguyệt": "là nơi tập trung việc của tháng", "Nhật": "là nơi tập trung việc của ngày", "Thời": "là nơi tập trung việc của giờ"
 };
 
 exports.PORTRAIT = {
-    "tu-vi": "Bạn là người có trục riêng. Trong một nhóm, dù không ai bầu, người ta vẫn quay sang nhìn bạn khi cần quyết. Bạn thích điều đó hơn bạn thừa nhận, và cũng mệt vì điều đó hơn bạn thừa nhận.",
-    "liem-trinh": "Bạn sống có nguyên tắc và không giấu chuyện đó. Người hợp thì quý sự thẳng thắn, người không hợp thì thấy bạn khó. Sau vẻ cứng ấy là một người rất để tâm chuyện mình có bị đối xử công bằng không.",
-    "thien-dong": "Bạn là người dễ thương theo đúng nghĩa: ở gần thấy nhẹ. Bạn biết lùi, biết làm hòa, biết tìm niềm vui trong ngày thường. Cái khó là khi bạn bực thật thì ít ai nhận ra, vì bạn vẫn cười.",
-    "vu-khuc": "Bạn tin vào việc làm hơn lời nói. Hứa ít, giữ lời nhiều, và đánh giá người khác cũng theo cách ấy. Người ở cạnh lâu mới biết bạn sống tình cảm, vì bạn thể hiện bằng cách lo cho họ chứ ít khi nói.",
-    "thai-duong": "Bạn sống hướng ra ngoài và cho đi khá tự nhiên. Ai nhờ cũng khó từ chối, thấy chuyện bất bình thì lên tiếng. Bạn cần được ghi nhận, và chẳng có gì phải ngại khi thừa nhận điều đó.",
-    "thien-co": "Bạn là người nghĩ nhiều, nghĩ nhanh và nghĩ trước. Trong khi người khác còn hỏi chuyện gì xảy ra, bạn đã có ba phương án. Phương án nào cũng có lý, nên cái khó nhất của bạn là chọn.",
-    "thien-phu": "Bạn cho người ta cảm giác yên tâm. Việc giao cho bạn thì không phải nhắc, tiền gửi bạn thì không phải đếm. Bạn không thích mạo hiểm, và thường đúng, trừ vài lần đáng ra nên bước sớm hơn.",
-    "thai-am": "Bạn để ý những điều người khác bỏ qua: một thoáng đổi giọng, một ánh mắt. Bạn ít nói ra mình thấy gì, chỉ lặng lẽ điều chỉnh. Vì vậy ai cũng thấy bạn dịu, còn bạn thì nhiều hôm mệt mà không kể.",
-    "tham-lang": "Bạn có sức sống và có duyên. Chỗ có bạn thường vui hơn chỗ không có bạn. Bạn tò mò với gần như mọi thứ, và lần nào bắt đầu cũng hào hứng thật, dù không phải lần nào cũng đi tới cùng.",
-    "cu-mon": "Bạn có con mắt nhìn ra chỗ chưa ổn. Nghe ai nói xong, trong đầu bạn tự động có câu hỏi thứ hai. Đó là tài, và cũng là lý do người mới quen hay nghĩ bạn khó tính.",
-    "thien-tuong": "Bạn là người tử tế có chừng mực. Ăn mặc, lời nói, cách làm việc đều muốn cho tươm tất. Người ta tìm đến bạn khi cần một người công bằng, và bạn ít khi kể rằng đứng giữa thật ra rất mệt.",
-    "thien-luong": "Bạn có vẻ chín chắn của người từng trải, kể cả khi còn trẻ. Bạn lo cho người khác theo bản năng và khó làm ngơ trước chuyện sai. Có điều bạn cũng hay mang chuyện của họ về nghĩ tiếp.",
-    "that-sat": "Bạn là người của những lúc khó. Khi mọi người hoảng thì bạn bình tĩnh, việc cần quyết thì bạn quyết. Đổi lại, bạn không giỏi chờ, không giỏi vòng vo, và ít khi nói rằng mình cũng cần được đỡ.",
-    "pha-quan": "Bạn không sợ bắt đầu lại, thậm chí thích thế. Cái gì đã hết hợp thì bạn bỏ, kể cả khi người khác tiếc hộ. Đời bạn vì vậy nhiều chương, mỗi chương gần như một người khác."
+    "tu-vi": "Người này có tư cách, tự trọng cao, thích nắm quyền quyết định. Rộng rãi với người dưới, biết lo việc lớn. Nhược điểm là chủ quan, thích được khen, ít chịu nghe góp ý.",
+    "liem-trinh": "Người này thẳng tính, có nguyên tắc, trọng danh dự. Làm việc nghiêm túc, chịu được cạnh tranh. Nhược điểm là nóng, cố chấp, giận lâu và dễ làm mất lòng người khác.",
+    "thien-dong": "Người này tính hiền, dễ gần, được nhiều người quý. Thích thoải mái, không thích tranh giành. Nhược điểm là hay thay đổi, thiếu kiên trì, việc khó dễ bỏ giữa chừng.",
+    "vu-khuc": "Người này thực tế, chăm làm, quyết đoán, giữ lời. Giỏi tính toán và quản lý tiền bạc. Nhược điểm là cứng nhắc, ít tình cảm, nói năng khô khan.",
+    "thai-duong": "Người này nhiệt tình, hào phóng, ngay thẳng, thích giúp người. Có chí tiến thủ và muốn có danh tiếng. Nhược điểm là nóng vội, ôm việc, thích thể hiện.",
+    "thien-co": "Người này thông minh, nhanh trí, khéo tay, giỏi tính toán. Thích học cái mới, biết lo xa. Nhược điểm là nghĩ quá nhiều, hay do dự, dễ thay đổi ý định.",
+    "thien-phu": "Người này điềm đạm, cẩn thận, bao dung, biết giữ của. Được tin cậy, hợp giao việc lâu dài. Nhược điểm là bảo thủ, ngại mạo hiểm, đôi khi tính toán quá kỹ.",
+    "thai-am": "Người này dịu dàng, tinh tế, kín đáo, sống tình cảm. Có khiếu thẩm mỹ, biết chăm lo cho gia đình. Nhược điểm là hay buồn, đa cảm, giận thì để trong lòng.",
+    "tham-lang": "Người này hoạt bát, khéo giao tiếp, nhiều tài lẻ, ham học hỏi. Dễ thích nghi với mọi hoàn cảnh. Nhược điểm là ham vui, tham nhiều việc, thiếu tập trung.",
+    "cu-mon": "Người này có tài ăn nói, giỏi phân tích, nghiên cứu kỹ. Không dễ tin người. Nhược điểm là đa nghi, hay tranh cãi, nói thẳng nên dễ gây mất lòng.",
+    "thien-tuong": "Người này đứng đắn, lịch sự, trung thành, hay giúp đỡ người khác. Làm việc cẩn thận, giữ chữ tín. Nhược điểm là cả nể, thiếu quyết đoán, dễ bị người khác chi phối.",
+    "thien-luong": "Người này nhân hậu, chính trực, chín chắn, thích giúp đỡ và khuyên bảo. Được người khác tôn trọng. Nhược điểm là bảo thủ, hay lo việc người, thích dạy bảo.",
+    "that-sat": "Người này mạnh mẽ, gan dạ, quyết đoán, chịu được áp lực. Thích tự lập, không muốn bị quản. Nhược điểm là nóng nảy, liều lĩnh, ít chia sẻ với người thân.",
+    "pha-quan": "Người này dám nghĩ dám làm, thích đổi mới, không ngại khó. Có sức sáng tạo và khả năng làm lại từ đầu. Nhược điểm là bướng, thiếu kiên nhẫn, làm việc theo cảm hứng."
 };
-
-exports.EMPTY_PORTRAIT = "Bạn khó gói trong một câu. Với người này bạn sôi nổi, với người kia bạn trầm, và cả hai đều thật. Bạn học nhanh từ những người ở quanh mình, nên chọn ở cạnh ai chính là chọn mình sẽ thành người thế nào.";
+exports.EMPTY_PORTRAIT = "Mệnh vô chính diệu, người này linh hoạt, dễ thích nghi, học hỏi nhanh. Tính cách thay đổi theo môi trường và người ở gần. Nhược điểm là thiếu chủ kiến, dễ bị người khác tác động.";
 
 exports.STRESS = {
-    "tu-vi": "Lúc bị dồn, bạn thu quyền về tay mình và tự làm hết. Việc vẫn xong, nhưng người xung quanh thấy mình thừa.",
-    "liem-trinh": "Lúc bị dồn, bạn trở nên lạnh và rất chính xác. Bạn nói đúng chỗ đau của người khác, rồi về nhà lại nghĩ mãi về câu đó.",
-    "thien-dong": "Lúc bị dồn, phản xạ đầu tiên của bạn là tránh đi cho qua chuyện. Chỉ khi không tránh được nữa bạn mới ngồi xuống giải quyết, và thường giải quyết khá ổn.",
-    "vu-khuc": "Lúc bị dồn, bạn vùi vào việc. Bận rộn giúp bạn khỏi phải nói mình đang buồn, còn người thân thì chỉ thấy bạn đi sớm về muộn.",
-    "thai-duong": "Lúc bị dồn, bạn càng tỏ ra ổn và càng lo cho người khác. Đến khi kiệt thì nổi nóng một lần, làm ai cũng bất ngờ.",
-    "thien-co": "Lúc bị dồn, bạn nghĩ vòng quanh. Mỗi phương án lại mở ra một nỗi lo mới, và thứ kéo bạn ra thường là một hạn chót.",
-    "thien-phu": "Lúc bị dồn, bạn co lại, giữ chắc những gì đang có và không quyết gì thêm. Cách đó an toàn, nhưng có việc càng để càng đắt.",
-    "thai-am": "Lúc bị dồn, bạn im. Trong đầu thì đã nói cả một cuộc đối thoại dài, chỉ có người kia là không được nghe.",
-    "tham-lang": "Lúc bị dồn, bạn tìm chỗ vui để quên. Vài hôm thì tốt, lâu hơn thì chuyện cũ vẫn nằm nguyên đó chờ.",
-    "cu-mon": "Lúc bị dồn, lời của bạn sắc hẳn lên. Bạn thắng lý, nhưng cái bạn thật sự muốn là được hiểu thì lại xa thêm.",
-    "thien-tuong": "Lúc bị dồn, bạn cố làm vừa lòng tất cả. Đến khi không thể, bạn chọn cách tự nhận phần thiệt rồi buồn một mình.",
-    "thien-luong": "Lúc bị dồn, bạn quay sang phân tích đúng sai. Lý lẽ giúp bạn đứng vững, có điều người bên cạnh lúc ấy có khi chỉ cần một cái ôm.",
-    "that-sat": "Lúc bị dồn, bạn đánh thẳng. Nhiều lần nhờ vậy mà thoát, cũng vài lần cắt luôn cả những thứ đáng giữ.",
-    "pha-quan": "Lúc bị dồn, bạn muốn bỏ hết để làm lại. Có khi đó là quyết định đúng nhất đời, có khi chỉ cần ngủ một giấc là thấy chưa đến mức ấy."
+    "tu-vi": "Gặp khó thường tự mình gánh, không muốn nhờ ai. Nên có người thân tín để bàn bạc trước khi quyết.",
+    "liem-trinh": "Gặp khó dễ nóng giận và phản ứng gay gắt. Bình tĩnh lại vài ngày rồi giải quyết thì tốt hơn.",
+    "thien-dong": "Gặp khó hay né tránh, để việc kéo dài. Có người thúc đẩy thì làm được.",
+    "vu-khuc": "Gặp khó thì lao vào làm việc, không nói với ai. Người nhà dễ hiểu lầm là lạnh nhạt.",
+    "thai-duong": "Gặp khó vẫn lo cho người khác trước, sau mới đến mình. Dễ kiệt sức rồi nổi nóng.",
+    "thien-co": "Gặp khó thì nghĩ quá nhiều, tính nhiều cách nhưng chậm làm. Nên đặt hạn để quyết.",
+    "thien-phu": "Gặp khó thì thu mình, giữ những gì đang có. An toàn nhưng dễ lỡ dịp tốt.",
+    "thai-am": "Gặp khó thường im lặng, tự buồn một mình. Nói ra sớm thì nhẹ hơn.",
+    "tham-lang": "Gặp khó hay tìm thú vui để quên. Kéo dài thì việc càng khó giải quyết.",
+    "cu-mon": "Gặp khó hay tranh cãi, trách móc. Bớt lời thì việc dễ xong hơn.",
+    "thien-tuong": "Gặp khó hay chịu thiệt để yên chuyện. Lâu dài dễ ấm ức.",
+    "thien-luong": "Gặp khó thì giữ nguyên tắc, phân tích đúng sai. Cần mềm mỏng hơn với người nhà.",
+    "that-sat": "Gặp khó thì đối đầu ngay, quyết rất nhanh. Dễ được việc nhưng cũng dễ làm hỏng quan hệ.",
+    "pha-quan": "Gặp khó hay muốn bỏ hết để làm lại. Nên tính kỹ phần mất trước khi bỏ."
 };
-
-exports.EMPTY_STRESS = "Lúc bị dồn, bạn hay hỏi ý nhiều người và càng hỏi càng rối, vì ai nói cũng có phần đúng. Khi được ở yên một mình vài hôm, bạn thường tự biết phải làm gì.";
+exports.EMPTY_STRESS = "Gặp khó hay hỏi ý kiến nhiều người nên khó quyết. Nên chọn một, hai người đáng tin để nghe theo.";
 
 exports.BODY = {
-    "Mệnh": "Mệnh và Thân ở cùng một cung nên trong ngoài của bạn khá thống nhất. Bạn nghĩ sao sống vậy, trước sau ít đổi. Ưu điểm rõ mà nhược điểm cũng rõ, và những bài học lớn thường lặp lại cho tới khi bạn chịu sửa đúng chỗ.",
-    "Phúc Đức": "Thân đóng ở Phúc Đức: càng có tuổi, bạn càng sống theo điều làm mình yên lòng. Tiền và chức nhìn cũng thích, nhưng cái giữ bạn lại sau cùng là gia đình, gốc rễ và cảm giác sống không hổ thẹn.",
-    "Quan Lộc": "Thân đóng ở Quan Lộc: từ khoảng ngoài ba mươi, công việc trở thành nơi bạn định nghĩa mình. Bạn khó vui nếu nghề nghiệp đứng yên, và người thân sẽ phải quen với việc đầu bạn luôn để một phần ở chỗ làm.",
-    "Thiên Di": "Thân đóng ở Thiên Di: đời bạn mở ra nhờ đi. Ở nhà lâu thì bí, ra ngoài gặp người gặp việc là sáng ra. Nửa sau cuộc đời, bạn chịu ảnh hưởng của nơi mình đến nhiều hơn nơi mình sinh.",
-    "Tài Bạch": "Thân đóng ở Tài Bạch: về sau, chuyện tiền chiếm một chỗ lớn trong các quyết định của bạn. Chưa hẳn vì tham, mà vì bạn thấy có tiền thì mới có quyền chọn. Bạn yên tâm về đời mình khi yên tâm về túi tiền.",
-    "Phu Thê": "Thân đóng ở Phu Thê: người bạn đời ảnh hưởng tới bạn nhiều hơn bạn tưởng. Lấy đúng người, bạn khá lên trông thấy; ở với người không hợp, mọi mặt khác cũng ì theo. Nửa sau cuộc đời xoay quanh chuyện hai người."
+    "Mệnh": "Thân cư Mệnh, trước sau tính tình không đổi nhiều. Cuộc đời do mình tự quyết là chính, tốt hay xấu đều rõ rệt.",
+    "Phúc Đức": "Thân cư Phúc Đức, sau ba mươi tuổi chịu ảnh hưởng nhiều của gia đình, dòng họ và phúc phần. Coi trọng sự bình yên hơn danh lợi.",
+    "Quan Lộc": "Thân cư Quan Lộc, sau ba mươi tuổi dồn sức cho sự nghiệp. Công việc thuận thì mọi mặt khác cũng thuận theo.",
+    "Thiên Di": "Thân cư Thiên Di, hay đi xa, làm việc bên ngoài nhiều. Hậu vận chịu ảnh hưởng lớn của môi trường xã hội và nơi sinh sống.",
+    "Tài Bạch": "Thân cư Tài Bạch, sau ba mươi tuổi coi trọng việc kiếm tiền và quản lý tài sản. Các quyết định lớn thường gắn với tiền bạc.",
+    "Phu Thê": "Thân cư Phu Thê, cuộc đời chịu ảnh hưởng lớn của vợ hoặc chồng. Hôn nhân tốt thì hậu vận tốt, nên chọn người kỹ."
 };
-
 exports.BUREAU = {
-    "same": "Mệnh và Cục cùng hành, bạn với hoàn cảnh của mình khá hợp nhau. Bạn ít có cảm giác sinh nhầm chỗ, việc gì tới thì xử lý việc ấy.",
-    "source-generates-target": "Mệnh sinh Cục, nghĩa là bạn cho đời nhiều hơn đời cho bạn. Làm gì cũng phải bỏ công trước, thành quả tới sau, và thường tới tay người khác một phần.",
-    "target-generates-source": "Cục sinh Mệnh, hoàn cảnh đứng về phía bạn. Những lúc tưởng hết đường lại có một cửa mở, và bạn nên biết đó là may chứ không chỉ do mình giỏi.",
-    "source-controls-target": "Mệnh khắc Cục, bạn phải vật lộn với hoàn cảnh nhưng là người thắng thế. Những gì có được đều do tự tay làm, nên bạn cũng khó thông cảm với người hay than.",
-    "target-controls-source": "Cục khắc Mệnh, hoàn cảnh hay làm khó bạn. Nửa đầu cuộc đời vất vả hơn bạn bè cùng tuổi, đổi lại bạn chịu đòn tốt và ít khi bị chuyện nhỏ quật ngã.",
-    "neutral": "Mệnh và Cục không sinh cũng không khắc nhau rõ, hoàn cảnh ít đẩy mà cũng ít cản. Đi nhanh hay chậm phần lớn do bạn."
+    "same": "Mệnh và Cục cùng hành, bản thân hợp với hoàn cảnh, đời ít trắc trở lớn.",
+    "source-generates-target": "Mệnh sinh Cục, phải bỏ nhiều công sức cho hoàn cảnh và người khác, thành quả đến chậm.",
+    "target-generates-source": "Cục sinh Mệnh, được hoàn cảnh nâng đỡ, gặp khó thường có người giúp. Đây là thế tốt.",
+    "source-controls-target": "Mệnh khắc Cục, phải phấn đấu nhiều nhưng làm chủ được hoàn cảnh.",
+    "target-controls-source": "Cục khắc Mệnh, hoàn cảnh gây nhiều trở ngại, nhất là tuổi trẻ. Càng về sau càng đỡ.",
+    "neutral": "Mệnh và Cục không sinh khắc rõ, tốt xấu do các cung khác quyết định."
 };
 
-exports.BEST = byPalace([
-    "Chỗ thuận nhất của lá số nằm ngay ở chính bạn. Tính cách và khả năng tự xoay là vốn lớn nhất, đặt ở đâu cũng dùng được.",
-    "Chỗ thuận nhất là cung Phụ Mẫu. Bạn có người đi trước đỡ lưng, và lời dạy từ nhà là thứ dùng được cả đời.",
-    "Chỗ thuận nhất là cung Phúc Đức. Phúc nhà dày và nội tâm bền, nên bạn ngã được mà cũng đứng dậy được.",
-    "Chỗ thuận nhất là cung Điền Trạch. Nhà cửa, tài sản lâu dài là nơi công sức của bạn đọng lại rõ nhất.",
-    "Chỗ thuận nhất là cung Quan Lộc. Công việc là nơi bạn sáng nhất, đầu tư vào nghề gần như không phí.",
-    "Chỗ thuận nhất là cung Nô Bộc. Bạn hơn người ở chỗ có người: bạn bè, cộng sự là của để dành thật sự.",
-    "Chỗ thuận nhất là cung Thiên Di. Bạn hợp đi ra ngoài, vận may thường chờ ở nơi lạ hơn là nơi quen.",
-    "Chỗ thuận nhất là cung Tật Ách. Có sức, hồi phục tốt là cái nền mà nhiều người phải ghen.",
-    "Chỗ thuận nhất là cung Tài Bạch. Bạn có duyên với tiền, lúc túng cũng không túng lâu.",
-    "Chỗ thuận nhất là cung Tử Tức. Con cái, học trò hoặc những thứ bạn tự tay gây dựng sẽ là niềm vui bền nhất.",
-    "Chỗ thuận nhất là cung Phu Thê. Bạn có duyên gặp người biết sống cùng, và hai người đi với nhau thì khá hơn đi một mình.",
-    "Chỗ thuận nhất là cung Huynh Đệ. Anh em ruột thịt hoặc người thân như ruột thịt là chỗ dựa thật khi có chuyện."
-]);
+exports.BEST = byPalace(["Cung tốt nhất là Mệnh. Bản thân có năng lực, tự lập được, đi đâu làm gì cũng xoay xở tốt.", "Cung tốt nhất là Phụ Mẫu. Được cha mẹ và người trên nâng đỡ, đây là chỗ dựa lâu dài.", "Cung tốt nhất là Phúc Đức. Phúc nhà dày, gặp khó thường qua, hậu vận yên ổn.", "Cung tốt nhất là Điền Trạch. Có số mua được nhà đất và giữ được tài sản.", "Cung tốt nhất là Quan Lộc. Đường sự nghiệp thuận, có chức vụ hoặc uy tín trong nghề.", "Cung tốt nhất là Nô Bộc. Bạn bè, cộng sự giúp đỡ nhiều, hợp làm ăn chung.", "Cung tốt nhất là Thiên Di. Ra ngoài gặp quý nhân, đi xa làm ăn thuận lợi.", "Cung tốt nhất là Tật Ách. Sức khỏe tốt, ít bệnh nặng, gặp nạn dễ qua.", "Cung tốt nhất là Tài Bạch. Đường tiền bạc tốt, kiếm được và có dư.", "Cung tốt nhất là Tử Tức. Con cái ngoan, thành đạt, về già được nhờ.", "Cung tốt nhất là Phu Thê. Hôn nhân tốt, vợ chồng giúp nhau làm ăn.", "Cung tốt nhất là Huynh Đệ. Anh chị em hòa thuận, giúp được nhau."]);
+exports.WORST = byPalace(["Cung yếu nhất là Mệnh. Tuổi trẻ vất vả, phải sửa tính nóng vội hoặc hay lo thì mới khá.", "Cung yếu nhất là Phụ Mẫu. Ít nhờ được cha mẹ, hoặc có bất đồng lâu ngày.", "Cung yếu nhất là Phúc Đức. Hay lo nghĩ, tinh thần khó yên, phải tự vun đắp phúc.", "Cung yếu nhất là Điền Trạch. Nhà đất có trắc trở, mua bán phải cẩn thận giấy tờ.", "Cung yếu nhất là Quan Lộc. Sự nghiệp nhiều thay đổi, thành công đến muộn.", "Cung yếu nhất là Nô Bộc. Dễ bị bạn bè, cấp dưới làm phiền hoặc làm hao tiền.", "Cung yếu nhất là Thiên Di. Ra ngoài hay gặp trở ngại, đi xa cần chuẩn bị kỹ.", "Cung yếu nhất là Tật Ách. Sức khỏe cần giữ gìn, tránh làm quá sức.", "Cung yếu nhất là Tài Bạch. Tiền khó giữ, tránh đầu cơ và cho vay lớn.", "Cung yếu nhất là Tử Tức. Đường con cái chậm hoặc phải lo nhiều.", "Cung yếu nhất là Phu Thê. Tình duyên trắc trở, nên lập gia đình muộn.", "Cung yếu nhất là Huynh Đệ. Anh chị em ít giúp được nhau, dễ bất hòa."]);
 
-exports.WORST = byPalace([
-    "Chỗ phải để tâm nhất lại là chính mình. Phần lớn cái khó trong đời bạn bắt đầu từ việc bạn đòi hỏi ở mình quá nhiều hoặc phản ứng quá nhanh.",
-    "Chỗ phải để tâm nhất là cung Phụ Mẫu. Có những điều với cha mẹ mà bạn hiểu bằng lý trí rồi nhưng lòng vẫn chưa xong.",
-    "Chỗ phải để tâm nhất là cung Phúc Đức. Bạn lo nhiều hơn mức cần, và khó cho phép mình được nghỉ.",
-    "Chỗ phải để tâm nhất là cung Điền Trạch. Nhà cửa, giấy tờ là việc sẽ lấy của bạn nhiều công sức hơn dự tính.",
-    "Chỗ phải để tâm nhất là cung Quan Lộc. Đường nghề có những đoạn gãy khúc, năng lực có mà thời điểm chưa chiều.",
-    "Chỗ phải để tâm nhất là cung Nô Bộc. Bạn tốt với bạn bè, nhưng những lần thiệt lớn cũng thường từ đó mà ra.",
-    "Chỗ phải để tâm nhất là cung Thiên Di. Ra ngoài bạn hay gặp trục trặc và phải chứng minh mình nhiều lần hơn người khác.",
-    "Chỗ phải để tâm nhất là cung Tật Ách. Bạn dễ dùng sức khỏe để trả cho những việc khác, đến lúc cơ thể đòi lại thì đòi một lần khá nặng.",
-    "Chỗ phải để tâm nhất là cung Tài Bạch. Kiếm được là một chuyện, giữ được mới là bài khó của bạn.",
-    "Chỗ phải để tâm nhất là cung Tử Tức. Chuyện con cái, hoặc những dự án bạn coi như con, cần nhiều kiên nhẫn hơn bạn nghĩ.",
-    "Chỗ phải để tâm nhất là cung Phu Thê. Tình cảm là nơi bạn học nhiều nhất, và phần lớn học bằng cách vấp.",
-    "Chỗ phải để tâm nhất là cung Huynh Đệ. Chuyện anh em có chỗ khó nói, để lâu thành thói quen tránh nhau."
-]);
-
-exports.JOB = {
-    "tu-vi": "việc có quyền quyết định", "liem-trinh": "nơi kỷ luật rõ, cạnh tranh sòng phẳng", "thien-dong": "việc gần gũi con người, có đổi mới", "vu-khuc": "việc gắn với con số và kết quả", "thai-duong": "việc đứng trước đông người", "thien-co": "việc cần suy tính và kỹ thuật", "thien-phu": "vị trí quản lý, giữ của, giữ sổ", "thai-am": "việc tỉ mỉ, thẩm mỹ hoặc chăm sóc", "tham-lang": "việc giao thiệp, buôn bán, sáng tạo", "cu-mon": "nghề dùng lời nói và lý lẽ", "thien-tuong": "vai trò điều phối, trợ lực", "thien-luong": "nghề cần uy tín và lương tâm", "that-sat": "việc khó, áp lực cao, phải dám quyết", "pha-quan": "việc khai phá, làm mới"
-};
-exports.MONEY = {
-    "tu-vi": "tiền đi theo vị thế", "liem-trinh": "tiền đến từ cạnh tranh", "thien-dong": "tiền đến nhẹ nhàng, tiêu cũng nhẹ tay", "vu-khuc": "tiền làm ra bằng công sức và giữ khá chắc", "thai-duong": "kiếm được và rộng tay với người khác", "thien-co": "tiền lên xuống theo ý tưởng, theo dự án", "thien-phu": "giỏi giữ hơn giỏi kiếm", "thai-am": "tiền tích lặng lẽ mà đều", "tham-lang": "nhiều cửa kiếm, nhiều cửa tiêu", "cu-mon": "tiền từ kiến thức và lời nói", "thien-tuong": "tiền bạc rõ ràng, có vay có trả", "thien-luong": "tiền đến chậm, từ chuyên môn", "that-sat": "tiền đến từng đợt lớn", "pha-quan": "tiền vào mạnh ra mạnh"
-};
-exports.LOVE = {
-    "tu-vi": "cần được nể trọng", "liem-trinh": "yêu nồng nhưng rạch ròi", "thien-dong": "thích êm ấm, ngại cãi vã", "vu-khuc": "thương bằng trách nhiệm, ít lời", "thai-duong": "cho đi nhiều và mong được thấy", "thien-co": "cần người nói chuyện hợp", "thien-phu": "tìm sự ổn định, no đủ", "thai-am": "sâu và kín, mong được hiểu ngầm", "tham-lang": "mê sự mới mẻ và sức hút", "cu-mon": "hay lý sự với người mình thương", "thien-tuong": "trọng nghĩa, giữ thể diện cho nhau", "thien-luong": "hợp người chín chắn", "that-sat": "đến nhanh, va chạm nhiều", "pha-quan": "nhiều thay đổi, có lần phải làm lại"
-};
-exports.BODYSTYLE = {
-    "tu-vi": "hao vì gánh vác", "liem-trinh": "hao vì nén giận", "thien-dong": "khỏe hay yếu theo tâm trạng", "vu-khuc": "quen chịu đựng, ít kêu", "thai-duong": "hay làm quá giờ", "thien-co": "mệt vì nghĩ", "thien-phu": "nền tốt nhưng ít vận động", "thai-am": "nhạy với giấc ngủ và cảm xúc", "tham-lang": "vui quá đà là mệt", "cu-mon": "yếu ở chuyện ăn uống", "thien-tuong": "mệt vì cả nể", "thien-luong": "hay gặp may khi ốm đau", "that-sat": "khỏe nhưng liều", "pha-quan": "sống theo từng đợt dốc sức"
-};
+exports.JOB = { "tu-vi": "việc quản lý, lãnh đạo", "liem-trinh": "nghề kỷ luật, cạnh tranh", "thien-dong": "dịch vụ, giáo dục, y tế", "vu-khuc": "tài chính, kinh doanh, kỹ thuật", "thai-duong": "việc công, giáo dục, truyền thông", "thien-co": "kế hoạch, công nghệ, tư vấn", "thien-phu": "quản trị, kho quỹ, tài chính", "thai-am": "bất động sản, thiết kế, chăm sóc", "tham-lang": "kinh doanh, ngoại giao, nghệ thuật", "cu-mon": "luật, giảng dạy, bán hàng", "thien-tuong": "hành chính, nhân sự, trợ lý", "thien-luong": "y dược, giáo dục, luật", "that-sat": "quân đội, xây dựng, kinh doanh", "pha-quan": "nghề khai phá, vận tải, xây dựng" };
+exports.MONEY = { "tu-vi": "tiền đến theo chức vụ", "liem-trinh": "tiền đến từ cạnh tranh", "thien-dong": "tiền tăng dần, tiêu dễ dãi", "vu-khuc": "giỏi làm ra tiền và giữ tiền", "thai-duong": "kiếm được nhưng tiêu nhiều", "thien-co": "thu nhập không đều", "thien-phu": "giữ tiền tốt, tích lũy chắc", "thai-am": "tiền vào đều, có của để dành", "tham-lang": "nhiều nguồn thu, chi tiêu cũng lớn", "cu-mon": "kiếm tiền bằng chuyên môn, lời nói", "thien-tuong": "thu nhập ổn định", "thien-luong": "tiền đến chậm nhưng bền", "that-sat": "tiền đến từng đợt", "pha-quan": "tiền vào ra đều lớn" };
+exports.LOVE = { "tu-vi": "tự trọng cao, chọn người có năng lực", "liem-trinh": "yêu mạnh, hay ghen", "thien-dong": "tình cảm, dễ chiều", "vu-khuc": "ít lời, có trách nhiệm", "thai-duong": "rộng rãi, chủ động", "thien-co": "hay lo, hay đoán ý", "thien-phu": "thực tế, coi trọng ổn định", "thai-am": "dịu dàng, kín đáo", "tham-lang": "đào hoa, có duyên", "cu-mon": "hay tranh cãi", "thien-tuong": "đứng đắn, giữ nghĩa", "thien-luong": "chín chắn, hay lo cho nhau", "that-sat": "dứt khoát, nóng tính", "pha-quan": "thất thường, thích đổi mới" };
+exports.BODYSTYLE = { "tu-vi": "sức khá, dễ làm quá sức", "liem-trinh": "nóng trong, khó ngủ", "thien-dong": "bệnh nhẹ, mau khỏi", "vu-khuc": "khỏe, chịu đựng tốt", "thai-duong": "hay mỏi mắt, đau đầu", "thien-co": "thần kinh căng, dễ mất ngủ", "thien-phu": "sức khỏe tốt, dễ tăng cân", "thai-am": "nhạy với thời tiết, giấc ngủ kém", "tham-lang": "dễ yếu vì sinh hoạt thất thường", "cu-mon": "yếu đường tiêu hóa", "thien-tuong": "ít bệnh nặng", "thien-luong": "gặp thầy gặp thuốc", "that-sat": "dễ bị thương, va chạm", "pha-quan": "sức khỏe lên xuống" };
 
 exports.TOPIC = {
     career: {
-        "tu-vi": "Trong công việc, bạn cần một mảnh đất của riêng mình, dù nhỏ. Tử Vi không hợp ngồi chờ phân công; được giao một mảng trọn vẹn thì bạn làm như làm cho nhà mình.",
-        "liem-trinh": "Trong công việc, bạn giỏi giữ chuẩn. Liêm Trinh cho bạn sự gan lì để đi qua những vị trí khó, miễn là nơi đó thưởng phạt đúng người.",
-        "thien-dong": "Trong công việc, bạn cần thấy vui thì mới giỏi. Thiên Đồng hợp dịch vụ, giáo dục, sáng tạo nội dung, những việc mà sự dễ gần của bạn tạo ra giá trị thật.",
-        "vu-khuc": "Trong công việc, bạn là người chốt được việc. Vũ Khúc hợp tài chính, kỹ thuật, sản xuất, kinh doanh; nói chuyện bằng số liệu bạn thoải mái hơn nói chuyện bằng cảm xúc.",
-        "thai-duong": "Trong công việc, bạn hợp vị trí có người nhìn vào. Thái Dương hợp nghề truyền cảm hứng, dẫn dắt, phục vụ cộng đồng; làm trong bóng tối lâu quá bạn sẽ héo.",
-        "thien-co": "Trong công việc, bạn là người nghĩ ra cách. Thiên Cơ hợp vai trò lên kế hoạch, cải tiến quy trình, tham mưu; phần đứng ra ép người khác làm thì nên có người khác lo.",
-        "thien-phu": "Trong công việc, người ta giữ bạn lại vì sự chắc chắn. Thiên Phủ hợp quản trị, vận hành, tài chính; tổ chức càng lớn, sự kỹ tính của bạn càng có giá.",
-        "thai-am": "Trong công việc, bạn mạnh ở chất lượng và sự tinh tế. Thái Âm hợp thiết kế, chăm sóc, kế toán, nghiên cứu, bất động sản; chỗ yếu là ngại nói về thành quả của mình.",
-        "tham-lang": "Trong công việc, bạn bán được cả ý tưởng lẫn chính mình. Tham Lang hợp kinh doanh, sự kiện, truyền thông, nghệ thuật; một nghề có nhiều gương mặt mới giữ chân bạn lâu nhất.",
-        "cu-mon": "Trong công việc, lời nói là công cụ kiếm sống của bạn. Cự Môn hợp đứng lớp, tư vấn, luật, ngoại ngữ, phân tích; bạn càng chuyên sâu thì lời càng được nghe.",
-        "thien-tuong": "Trong công việc, bạn là người giữ cho guồng máy chạy êm. Thiên Tướng hợp nhân sự, hành chính, pháp lý, đối ngoại; sếp nào có bạn cũng nhẹ đầu, chỉ cần họ nhớ nói ra.",
-        "thien-luong": "Trong công việc, bạn cần thấy việc mình làm là đúng. Thiên Lương hợp dạy học, y dược, tư vấn, công quyền; lương cao mà trái lương tâm thì bạn cũng khó ở lâu.",
-        "that-sat": "Trong công việc, bạn sinh ra cho những dự án khó. Thất Sát hợp nơi trao quyền nhanh và đánh giá bằng kết quả; họp nhiều, trình ký nhiều sẽ mài mòn bạn.",
-        "pha-quan": "Trong công việc, bạn là người đi mở. Phá Quân hợp dựng chi nhánh mới, cải tổ, khởi nghiệp, thi công; đường nghề vì vậy ngoằn ngoèo nhưng kể lại rất hay."
+        "tu-vi": "Có năng lực tổ chức, làm việc có tầm nhìn. Nên phấn đấu lên vị trí quản lý, làm nhân viên lâu thì khó phát huy.",
+        "liem-trinh": "Làm việc có trách nhiệm, chịu được áp lực cạnh tranh. Phải giữ đúng quy định, sai một lần thì mất nhiều công gây dựng.",
+        "thien-dong": "Hợp môi trường thoải mái, có tiếp xúc với nhiều người. Lúc trẻ hay nhảy việc, chọn được nghề yêu thích thì mới bền.",
+        "vu-khuc": "Làm việc thực tế, coi trọng kết quả. Có thể tự kinh doanh hoặc phụ trách tài chính, càng về sau càng vững.",
+        "thai-duong": "Có uy tín, dễ được giao việc trước đám đông. Danh đến trước, chức vụ và thu nhập theo sau.",
+        "thien-co": "Mạnh ở việc suy tính, sáng kiến. Nên làm tham mưu hoặc chuyên gia, học sâu một nghề để tránh thay đổi mãi.",
+        "thien-phu": "Làm việc chắc chắn, được giao giữ tiền, giữ người. Hợp cơ quan lớn, ổn định, không hợp nơi biến động nhiều.",
+        "thai-am": "Làm việc tỉ mỉ, có trách nhiệm, thiên về hậu cần. Nên mạnh dạn nói về thành tích của mình để được ghi nhận.",
+        "tham-lang": "Có duyên buôn bán, mở rộng quan hệ nhanh. Cần tập trung một hướng, làm nhiều việc cùng lúc thì khó thành.",
+        "cu-mon": "Thành công nhờ kiến thức chuyên môn và tài nói. Lúc đầu nhiều người phản đối, làm lâu mới được công nhận.",
+        "thien-tuong": "Được cấp trên tin dùng, làm cầu nối giữa các bên. Hợp vị trí cấp phó hơn là người đứng đầu.",
+        "thien-luong": "Có uy tín về đạo đức và chuyên môn. Thăng tiến theo thâm niên, càng lớn tuổi càng có vị thế.",
+        "that-sat": "Dám nhận việc khó, lập công nhanh. Sự nghiệp có lúc lên cao, có lúc xuống mạnh, cần tính đường lui.",
+        "pha-quan": "Giỏi mở đầu, làm cái mới. Đổi nghề hoặc đổi hướng vài lần, thành công thường đến sau một lần làm lại."
     },
     money: {
-        "tu-vi": "Tiền của bạn lớn theo vai trò. Khi còn nhỏ chức nhỏ quyền thì chỉ đủ dùng, đến lúc có vị trí rồi thu nhập nhảy một bậc rõ rệt.",
-        "liem-trinh": "Bạn kiếm tiền trong môi trường nhiều cạnh tranh, có lúc thắng đậm. Liêm Trinh kỵ nhất tiền không minh bạch, dính vào là phiền dài.",
-        "thien-dong": "Bạn không bị tiền ám, đó là phúc và cũng là lỗ hổng. Thiên Đồng cho tiền tự đến tự đi, về trung niên mới thật sự để dành được.",
-        "vu-khuc": "Bạn có tay làm ra tiền và có gan giữ tiền. Vũ Khúc đi đường dài: tích từng khoản, đầu tư vào thứ mình hiểu, ít bị đám đông kéo.",
-        "thai-duong": "Bạn kiếm tiền công khai và tiêu cũng công khai. Thái Dương hay trả tiền cho cả bàn, nên thu nhập khá mà cuối năm nhìn lại chưa thấy dày.",
-        "thien-co": "Bạn kiếm tiền bằng đầu óc, và tiền cũng thay đổi nhanh như đầu óc bạn. Thiên Cơ hợp nhiều nguồn nhỏ hơn một nguồn lớn; đổi hướng đầu tư liên tục là chỗ mất phí nhiều nhất.",
-        "thien-phu": "Bạn là người mà gia đình yên tâm giao tay hòm chìa khóa. Thiên Phủ cho của tích lũy dày dần, năm nào cũng nhích lên một chút.",
-        "thai-am": "Bạn giàu ngầm. Thái Âm hợp tích sản, nhà đất, tiền gửi, thứ gì lớn chậm mà không cần canh hằng ngày.",
-        "tham-lang": "Bạn nhìn đâu cũng thấy cơ hội, và vài cơ hội trong đó là thật. Tham Lang phát mạnh khi biết chọn một cửa để đi sâu, thay vì mỗi nơi thử một ít.",
-        "cu-mon": "Bạn bán hiểu biết của mình lấy tiền. Cự Môn cho thu nhập tăng theo độ sâu nghề nghiệp, và những rắc rối tiền bạc thường bắt đầu từ một câu hứa miệng.",
-        "thien-tuong": "Bạn hợp đồng tiền có danh nghĩa rõ ràng: lương, thưởng, phần góp. Thiên Tướng ít khi giàu xổi, bù lại ngủ ngon.",
-        "thien-luong": "Bạn không coi tiền là đích, nên tiền tới chậm hơn người khác. Thiên Lương bền về lâu dài, chỉ là hay giúp người rồi ngại nhắc nợ.",
-        "that-sat": "Bạn kiếm tiền theo kiểu đánh trận. Thất Sát có năm bằng ba năm người khác, cũng có năm chỉ lo gỡ lại.",
-        "pha-quan": "Bạn xem tiền là vật để tạo ra cái mới. Phá Quân dám đầu tư lớn, nên trong đời thế nào cũng có một lần đi xuống rồi làm lại, và lần sau thường khôn hơn."
+        "tu-vi": "Có chức vụ thì có tiền. Trung niên thu nhập tăng rõ, cần bớt chi cho hình thức.",
+        "liem-trinh": "Lúc đầu kiếm tiền khó, sau có thể khá nhanh. Không nên nhận tiền thiếu minh bạch.",
+        "thien-dong": "Tuổi trẻ ít tích lũy, sau bốn mươi tuổi mới có dư. Nên để dành đều hằng tháng.",
+        "vu-khuc": "Có số làm giàu bằng công sức. Hợp kinh doanh, đầu tư lâu dài, không cần chạy theo người khác.",
+        "thai-duong": "Tiền kiếm được không ít nhưng hay chi cho người khác. Nên có khoản riêng không động tới.",
+        "thien-co": "Tiền đến từ ý tưởng, nghề tay trái. Thay đổi hướng đầu tư liên tục thì dễ lỗ.",
+        "thien-phu": "Tài chính vững, ít khi túng thiếu. Hợp gửi tiết kiệm, mua nhà đất, giữ tài sản chắc chắn.",
+        "thai-am": "Tích lũy âm thầm, về sau có của. Hợp nhà đất và khoản đầu tư ít biến động.",
+        "tham-lang": "Có vận phát tài bất ngờ. Tiền đến nhanh thì đi cũng nhanh, cần giữ lại ngay một phần.",
+        "cu-mon": "Tiền kiếm bằng chuyên môn, tăng theo tay nghề. Mọi thỏa thuận nên có giấy tờ.",
+        "thien-tuong": "Thu nhập đều, ít mạo hiểm. Khó giàu nhanh nhưng không thiếu.",
+        "thien-luong": "Không hợp đầu cơ, làm nghề chuyên môn thì tiền bền. Hạn chế cho vay.",
+        "that-sat": "Tiền lên xuống mạnh theo từng giai đoạn. Lúc có phải dự phòng cho lúc không.",
+        "pha-quan": "Dám bỏ vốn lớn, có lần lỗ nặng rồi mới có lãi. Không nên dồn hết tiền vào một chỗ."
     },
     love: {
-        "tu-vi": "Trong tình cảm, bạn bị hút bởi người có khí chất. Tử Vi đòi sự tôn trọng ngang tầm; bị coi nhẹ trước mặt người khác là điều rất khó bỏ qua.",
-        "liem-trinh": "Trong tình cảm, bạn yêu hết mình và cũng ghi nhớ hết mình. Liêm Trinh cần sự chung thủy rõ ràng, mập mờ một lần là lòng tin nứt.",
-        "thien-dong": "Trong tình cảm, bạn tìm người để cùng cười. Thiên Đồng dễ yêu, dễ tha thứ, và cần một người đủ vững để không phải lúc nào cũng làm người lớn.",
-        "vu-khuc": "Trong tình cảm, bạn chậm và chắc. Vũ Khúc thường có duyên muộn hoặc yêu qua công việc; hai người thân nhau nhờ cùng lo một mục tiêu.",
-        "thai-duong": "Trong tình cảm, bạn là người chủ động cho. Thái Dương hạnh phúc khi được cần đến, và tổn thương khi sự quan tâm bị xem là đương nhiên.",
-        "thien-co": "Trong tình cảm, bạn yêu qua những cuộc trò chuyện. Thiên Cơ hay suy đoán ý người kia, nên phần lớn hiểu lầm nằm ở điều bạn nghĩ chứ chưa phải điều họ nói.",
-        "thien-phu": "Trong tình cảm, bạn chọn người để sống cùng hơn là để say. Thiên Phủ cho mái nhà ổn định, tiền bạc rõ, bữa cơm đều.",
-        "thai-am": "Trong tình cảm, bạn chờ được đọc ra. Thái Âm yêu dịu dàng, chăm từ cái nhỏ, và buồn rất lâu nếu người kia vô tâm.",
-        "tham-lang": "Trong tình cảm, bạn có nhiều người để ý hơn mức bạn cần. Tham Lang yêu bằng sự hào hứng, thử thách nằm ở năm thứ ba, thứ tư, khi mọi thứ đã quen.",
-        "cu-mon": "Trong tình cảm, bạn thân ai mới cãi người ấy. Cự Môn cần người hiểu rằng bạn nói nhiều vì còn quan tâm, im hẳn mới là lúc đáng ngại.",
-        "thien-tuong": "Trong tình cảm, bạn cư xử đẹp từ đầu đến cuối. Thiên Tướng chọn người biết điều, hợp với hai bên gia đình, đôi khi quên hỏi mình có thật sự vui không.",
-        "thien-luong": "Trong tình cảm, bạn thương bằng cách lo. Thiên Lương hợp người cách biệt tuổi tác hoặc từng trải, cẩn thận kẻo quan tâm thành dạy bảo.",
-        "that-sat": "Trong tình cảm, bạn dứt khoát đến mức người kia choáng. Thất Sát hợp người độc lập, hai người cho nhau khoảng riêng thì lại gần nhau hơn.",
-        "pha-quan": "Trong tình cảm, bạn hiếm khi đi đường thẳng. Phá Quân có thể qua một lần đổ vỡ mới biết mình cần gì, và cuộc sống chung nào cũng cần thỉnh thoảng làm mới."
+        "tu-vi": "Cần người tôn trọng mình, khó chịu khi bị coi thường. Hai người đều muốn quyết thì dễ mâu thuẫn.",
+        "liem-trinh": "Tình cảm mãnh liệt nhưng hay ghen và để bụng. Cần tin nhau và nói rõ từ đầu.",
+        "thien-dong": "Dễ yêu, dễ tha thứ, sống tình cảm. Hôn nhân êm ấm nếu có một người biết lo việc lớn.",
+        "vu-khuc": "Đường tình đến muộn, ít lãng mạn. Hai người hợp nhau khi cùng làm ăn, cùng lo kinh tế.",
+        "thai-duong": "Chủ động, chăm lo cho người yêu. Dễ buồn khi công sức không được để ý.",
+        "thien-co": "Cần người hợp suy nghĩ, nói chuyện được với nhau. Hay nghi ngờ, tự đoán rồi giận.",
+        "thien-phu": "Chọn người để sống lâu dài, coi trọng kinh tế gia đình. Hôn nhân ổn định, ít sóng gió.",
+        "thai-am": "Yêu sâu sắc, chu đáo, dễ tủi thân. Người kia vô tâm thì buồn lâu.",
+        "tham-lang": "Có nhiều người theo đuổi, trải qua vài mối tình. Kết hôn rồi cần giữ khoảng cách với người khác phái.",
+        "cu-mon": "Thương nhau nhưng hay cãi vì lời nói. Bớt tranh phần đúng thì sống được lâu dài.",
+        "thien-tuong": "Tình cảm đứng đắn, có trách nhiệm với hai bên gia đình. Hôn nhân khá thuận, ít điều tiếng.",
+        "thien-luong": "Hợp người lớn tuổi hoặc chín chắn. Vợ chồng chăm sóc nhau tốt, nên bớt khuyên răn.",
+        "that-sat": "Yêu ghét rõ ràng, gặp là quyết. Dễ xung khắc, sống xa nhau một thời gian lại tốt.",
+        "pha-quan": "Tình duyên thay đổi, có lần đổ vỡ rồi mới gặp người hợp. Không nên cưới vội."
     },
     health: {
-        "tu-vi": "Bạn có nền sức khá nhưng ít chịu nghỉ. Tử Vi hay coi mệt mỏi là chuyện không nên để người khác biết.",
-        "liem-trinh": "Cơ thể bạn giữ hộ những cơn giận bạn không nói. Liêm Trinh dễ căng cơ, khó ngủ sau những ngày phải nhịn.",
-        "thien-dong": "Cơ thể bạn đi theo niềm vui. Thiên Đồng khỏe lên khi đời sống nhẹ nhàng và xuống rõ khi buồn chán kéo dài.",
-        "vu-khuc": "Bạn quen lờ đi những dấu hiệu nhỏ. Vũ Khúc bền sức thật, nên khi thấy mệt thì cái mệt ấy đã tích từ lâu.",
-        "thai-duong": "Bạn đốt năng lượng như thể lúc nào cũng còn. Thái Dương hay mỏi mắt, nặng đầu, mất ngủ vào những đợt lo việc chung.",
-        "thien-co": "Đầu bạn chạy cả khi người đã nằm. Thiên Cơ thường mệt từ giấc ngủ trước, rồi mới tới vai gáy và tiêu hóa.",
-        "thien-phu": "Bạn có vốn sức khỏe tốt và hơi ỷ vào nó. Thiên Phủ dễ nặng nề vì ăn ngon mà ngồi nhiều.",
-        "thai-am": "Sức của bạn lên xuống như con nước. Thái Âm chịu ảnh hưởng của giấc ngủ, thời tiết và những chuyện giữ trong lòng.",
-        "tham-lang": "Bạn khỏe khi có chừng mực. Tham Lang mệt vì vui, vì thức, vì tham thêm một việc nữa trong ngày.",
-        "cu-mon": "Dạ dày và cổ họng hay lên tiếng thay bạn. Cự Môn ăn uống thất thường mỗi khi có chuyện phải nói mà chưa nói.",
-        "thien-tuong": "Bạn mệt vì người nhiều hơn vì việc. Thiên Tướng thường nhận thêm phần của người khác rồi về nhà không còn sức.",
-        "thien-luong": "Bạn có phúc về sức khỏe, ốm đau hay gặp người tốt. Thiên Lương chỉ dở ở chỗ lo cho cả nhà trước rồi mới tới mình.",
-        "that-sat": "Bạn dùng sức như đi mượn. Thất Sát ít ốm vặt, nhưng những lần phải dừng thường dừng đột ngột.",
-        "pha-quan": "Bạn sống theo từng đợt: dốc cạn, đổ gục, rồi lại dốc. Phá Quân hồi nhanh khi trẻ, càng về sau khoảng hồi phục càng dài."
+        "tu-vi": "Thể trạng khá, bệnh chủ yếu do làm việc nhiều và ăn uống thất thường.",
+        "liem-trinh": "Hay nóng trong người, khó ngủ. Giận dữ kéo dài ảnh hưởng đến sức khỏe.",
+        "thien-dong": "Ít bệnh nặng. Ăn uống không điều độ thì dễ đau bụng, tăng cân.",
+        "vu-khuc": "Sức chịu đựng tốt nên hay bỏ qua dấu hiệu nhỏ. Yếu nhất là đường hô hấp.",
+        "thai-duong": "Hao sức vì làm nhiều, nghỉ ít. Mắt và đầu dễ mệt trước.",
+        "thien-co": "Bệnh thường do lo nghĩ mà ra, giấc ngủ kém. Vai gáy hay đau mỏi.",
+        "thien-phu": "Nền sức khỏe tốt, mau hồi phục. Ít vận động thì dễ béo.",
+        "thai-am": "Thể chất hơi yếu, hay mệt khi trái gió trở trời. Ngủ đủ thì khỏe lên rõ.",
+        "tham-lang": "Khỏe hay yếu do lối sống. Thức khuya, tiệc tùng nhiều thì xuống sức nhanh.",
+        "cu-mon": "Hệ tiêu hóa là chỗ yếu. Lo buồn hay làm ăn uống kém đi.",
+        "thien-tuong": "Ít bệnh nặng, chủ yếu mệt mỏi do ôm việc của người khác.",
+        "thien-luong": "Có sao giải nên bệnh thường qua. Tuổi thọ tốt.",
+        "that-sat": "Dễ bị va chạm, thương tích. Ít ốm vặt nhưng khi bệnh thì nặng hơn người.",
+        "pha-quan": "Sức khỏe lên xuống theo từng thời kỳ. Làm quá sức thì lâu hồi phục."
     }
 };
 
 exports.RELATED = {
     career: {
-        "Thiên Di": { good: "Cung Thiên Di đẹp, nên cơ hội nghề nghiệp hay đến từ bên ngoài: một lời mời, một chuyến đi, một nơi làm mới.", mixed: "Thiên Di nửa thuận nửa khó. Đổi môi trường có thể giúp bạn lên, nhưng tháng đầu ở chỗ mới thường không dễ chịu.", hard: "Thiên Di hơi gập ghềnh, nên mỗi lần chuyển chỗ làm bạn phải chứng minh lại từ đầu." },
-        "Tài Bạch": { good: "Tài Bạch cũng sáng, làm việc và kiếm tiền đi cùng nhau, ít cảnh giỏi mà nghèo.", mixed: "Tài Bạch ở mức vừa, lương thưởng có lúc xứng, có lúc phải tự lên tiếng mới xứng.", hard: "Tài Bạch lại yếu hơn, thành ra có giai đoạn tiếng thơm nhiều mà tiền chưa tương xứng." }
+        "Thiên Di": { good: "Thiên Di tốt, ra ngoài gặp quý nhân, đi xa có lợi cho sự nghiệp.", mixed: "Thiên Di trung bình, đổi chỗ làm có được có mất.", hard: "Thiên Di xấu, chuyển việc hoặc đi xa hay gặp trở ngại, nên tính kỹ." },
+        "Tài Bạch": { good: "Tài Bạch cũng tốt, công việc và tiền bạc đi cùng nhau.", mixed: "Tài Bạch trung bình, thu nhập tương xứng với công sức.", hard: "Tài Bạch yếu, có danh nhưng tiền chưa nhiều." }
     },
     money: {
-        "Quan Lộc": { good: "Quan Lộc đỡ rất tốt cho túi tiền, nghề nghiệp ổn thì thu nhập khó tụt sâu.", mixed: "Quan Lộc lúc thuận lúc không, mỗi lần đổi việc là một lần sổ thu chi phải tính lại.", hard: "Quan Lộc nhiều trắc trở, nên những khúc nghề nghiệp chững lại sẽ thấy ngay ở ví." },
-        "Điền Trạch": { good: "Điền Trạch đẹp, tiền đổ vào nhà đất thường ở lại, thậm chí sinh thêm.", mixed: "Điền Trạch bình thường, nhà cửa giữ được tiền nhưng cũng ngốn kha khá cho sửa sang, thủ tục.", hard: "Điền Trạch lại kém, tiền gom mãi mới đủ mà mua nhà thì hay phát sinh." }
+        "Quan Lộc": { good: "Quan Lộc tốt, nghề nghiệp ổn định nên nguồn thu vững.", mixed: "Quan Lộc trung bình, đổi việc thì thu nhập cũng thay đổi.", hard: "Quan Lộc yếu, công việc trục trặc thường kéo theo thiếu tiền." },
+        "Điền Trạch": { good: "Điền Trạch tốt, nên chuyển tiền thành nhà đất để giữ.", mixed: "Điền Trạch trung bình, mua nhà được nhưng tốn thêm chi phí sửa sang, giấy tờ.", hard: "Điền Trạch yếu, mua bán nhà đất dễ lỗ hoặc vướng thủ tục." }
     },
     love: {
-        "Phúc Đức": { good: "Phúc Đức tốt giúp bạn nguôi nhanh sau mỗi lần giận, nhờ đó quan hệ có đường quay lại.", mixed: "Phúc Đức khi yên khi động, bạn dễ mang tâm trạng ở nơi khác về trút nhầm lên người thương.", hard: "Phúc Đức không được yên, có những nỗi buồn cũ chen vào chuyện hiện tại mà người kia không biết." },
-        "Mệnh": { good: "Mệnh vững nên bạn yêu mà không đánh mất mình, đây là điều người ta quý ở bạn.", mixed: "Mệnh vừa có chỗ mạnh vừa có chỗ gai, người thương bạn sẽ thấy cả hai, thường là trong cùng một ngày.", hard: "Mệnh nhiều sao gai góc, bạn dễ thủ thế ngay cả khi người kia chỉ muốn hỏi thăm." }
+        "Phúc Đức": { good: "Phúc Đức tốt, hôn nhân được phúc nhà che chở.", mixed: "Phúc Đức trung bình, tâm trạng thất thường ảnh hưởng đến tình cảm.", hard: "Phúc Đức yếu, hay buồn phiền, dễ mang chuyện cũ vào hôn nhân." },
+        "Mệnh": { good: "Mệnh tốt, bản thân có sức hút và biết giữ gìn quan hệ.", mixed: "Mệnh có tốt có xấu, tính tình lúc dễ lúc khó.", hard: "Mệnh nhiều sao xấu, tính nóng hoặc cố chấp, cần nhường nhịn hơn." }
     },
     family: {
-        "Phụ Mẫu": { good: "Cha mẹ là chỗ dựa tốt. Bạn có thể không đồng ý với họ nhiều chuyện, nhưng lúc khó thì cửa nhà vẫn mở.", mixed: "Với cha mẹ, bạn vừa thương vừa thấy ngột. Ở xa một chút, nói chuyện ít hơn mà thật hơn thì lại thân.", hard: "Với cha mẹ có một khoảng khó gọi tên, có khi vì xa cách, có khi vì bạn phải lớn quá sớm." },
-        "Huynh Đệ": { good: "Anh chị em nhờ được. Có người cùng gánh chuyện nhà nên bạn không phải lo một mình.", mixed: "Anh chị em lúc gần lúc xa, việc lớn có nhau, việc nhỏ thì mỗi người một ý.", hard: "Anh chị em ít đỡ được nhau, chuyện chung thường dồn về người chịu khó nhất, và người đó hay là bạn." },
-        "Nô Bộc": { good: "Ngoài gia đình, bạn có những người bạn thân như ruột thịt, đôi khi còn hiểu bạn hơn người nhà.", mixed: "Bạn bè thì có người tốt có người không, vòng thân nhất nên nhỏ thôi.", hard: "Bạn bè lại là chỗ dễ thất vọng, nên chuyện nhà kể với người mới thân dễ thành chuyện dở." }
+        "Phụ Mẫu": { good: "Phụ Mẫu tốt, được cha mẹ thương và giúp đỡ.", mixed: "Phụ Mẫu trung bình, với cha mẹ có lúc bất đồng nhưng vẫn quan tâm nhau.", hard: "Phụ Mẫu xấu, xa cách cha mẹ hoặc phải tự lập sớm." },
+        "Huynh Đệ": { good: "Huynh Đệ tốt, anh chị em giúp được nhau.", mixed: "Huynh Đệ trung bình, anh chị em ít qua lại nhưng có việc vẫn có mặt.", hard: "Huynh Đệ xấu, anh chị em dễ bất hòa, khó nhờ cậy." },
+        "Nô Bộc": { good: "Nô Bộc tốt, có bạn bè thân thiết giúp đỡ.", mixed: "Nô Bộc trung bình, bạn bè có người tốt người xấu, nên chọn lọc.", hard: "Nô Bộc xấu, dễ bị bạn bè làm phiền, không nên tin vội." }
     },
     health: {
-        "Mệnh": { good: "Mệnh tốt cho bạn ý chí, muốn chỉnh nếp sống là chỉnh được.", mixed: "Mệnh có lúc hăng lúc lười, nếp sinh hoạt vì vậy tốt được vài tuần rồi lại trượt.", hard: "Mệnh hay căng nên cơ thể ít khi được nghỉ thật sự." },
-        "Phúc Đức": { good: "Phúc Đức yên, tinh thần đỡ cho thể xác, mệt rồi cũng lại sức nhanh.", mixed: "Phúc Đức khi yên khi không, tuần nào nhiều chuyện nghĩ là tuần ấy người uể oải.", hard: "Phúc Đức nặng lo nghĩ, tinh thần thường mệt trước và kéo cơ thể theo sau." }
+        "Mệnh": { good: "Mệnh tốt, thể chất bẩm sinh khá.", mixed: "Mệnh trung bình, sức khỏe tùy cách giữ gìn.", hard: "Mệnh nhiều sao xấu, dễ căng thẳng và hao sức." },
+        "Phúc Đức": { good: "Phúc Đức tốt, tinh thần yên ổn, sống thọ.", mixed: "Phúc Đức trung bình, có lúc lo nghĩ nhiều.", hard: "Phúc Đức yếu, hay lo buồn, tinh thần ảnh hưởng đến sức khỏe." }
     }
 };
 
 exports.VERDICT = {
-    career: {
-        good: "Nhìn chung đường công danh của bạn thuận. {s} đóng ở Quan Lộc là lực đẩy tốt, càng làm lâu trong một nghề càng lên.",
-        mixed: "Nhìn chung công việc của bạn đi được xa nhưng không đi thẳng. Lên một đoạn, chững một đoạn, và những lúc chững thường là lúc bạn học thêm nghề.",
-        hard: "Nhìn chung công việc là nơi bạn phải trả giá nhiều. {c} ở Quan Lộc khiến thành quả đến muộn hơn năng lực; qua khoảng tuổi bốn mươi thường dễ thở hơn vì đã quen gió."
-    },
-    money: {
-        good: "Nhìn chung bạn không phải lo thiếu. {s} giữ cho Tài Bạch có gốc, việc còn lại là đừng để tiền nằm ở quá nhiều chỗ.",
-        mixed: "Nhìn chung tiền bạc của bạn đủ dùng và có dư, với điều kiện tháng nào cũng biết mình tiêu vào đâu. Năm dư bù năm thiếu là hình ảnh đúng nhất.",
-        hard: "Nhìn chung tiền là bài học dài. {c} ở Tài Bạch làm của dễ tan, thường vì tin người hoặc vì vội, nên khoản để dành ít ai biết tới lại là khoản cứu bạn."
-    },
-    love: {
-        good: "Nhìn chung bạn có phúc về đường tình cảm. {s} ở Phu Thê cho duyên lành, gặp đúng người thì ở được lâu.",
-        mixed: "Nhìn chung chuyện hai người có ngọt có mặn. Quan hệ của bạn bền nhờ sau mỗi lần va, cả hai hiểu nhau thêm một chút.",
-        hard: "Nhìn chung tình cảm của bạn nhiều thử thách. {c} ở Phu Thê làm duyên đầu khó thành hoặc phải qua sóng gió, người đến khi bạn đã chín chắn thường ở lại."
-    },
-    family: {
-        good: "Phúc Đức có {s} nên gốc nhà bạn khá dày. Bạn nhận được từ gia đình nhiều hơn những gì kể ra được.",
-        mixed: "Phúc Đức ở mức vừa phải: họ hàng có chuyện vui có chuyện buồn, và bạn là người nhớ cả hai.",
-        hard: "Phúc Đức có {c}, trong họ có thể có những chuyện ít người muốn nhắc. Bạn không gây ra chúng, nhưng có thể là người đầu tiên chịu nói về chúng."
-    },
-    health: {
-        good: "Nhìn chung sức khỏe là điểm cộng. {s} ở Tật Ách đỡ cho bạn, ốm đau thường qua nhanh.",
-        mixed: "Nhìn chung bạn không yếu, chỉ là hay dùng quá sức rồi mới nhớ ra mình cần nghỉ.",
-        hard: "Nhìn chung cơ thể bạn nhạy với sự quá tải. {c} ở Tật Ách khiến những đợt căng thẳng để lại dấu vết lâu hơn ở người khác."
-    }
+    career: { good: "Quan Lộc có {s}, tính chung là tốt. Sự nghiệp thuận, có cơ hội thăng tiến, làm lâu trong một nghề thì có vị trí.", mixed: "Quan Lộc có tốt có xấu. Sự nghiệp có lúc lên lúc xuống, từ trung niên ổn định hơn.", hard: "Quan Lộc gặp {c}, tính chung là vất vả. Công việc hay thay đổi, bị cản trở, sau bốn mươi tuổi mới vững." },
+    money: { good: "Tài Bạch có {s}, tính chung là tốt. Có số giữ được tiền, về sau khá giả.", mixed: "Tài Bạch có tốt có xấu. Tiền đủ dùng, có năm dư có năm thiếu.", hard: "Tài Bạch gặp {c}, tiền khó tụ. Tránh đầu cơ, cho vay và bảo lãnh cho người khác." },
+    love: { good: "Phu Thê có {s}, tính chung là tốt. Gặp được người hợp, hôn nhân bền.", mixed: "Phu Thê có tốt có xấu. Vợ chồng có lúc cãi vã, biết nhường nhau thì ở được lâu dài.", hard: "Phu Thê gặp {c}, tình duyên trắc trở. Mối đầu khó thành, kết hôn muộn thì tốt hơn." },
+    family: { good: "Phúc Đức có {s}, phúc nhà dày. Họ hàng hòa thuận, có người làm nên.", mixed: "Phúc Đức có tốt có xấu. Họ hàng có người giúp được, có người phải lo cho họ.", hard: "Phúc Đức gặp {c}, họ hàng ít nhờ cậy được. Bản thân phải tự lập và tự vun đắp phúc." },
+    health: { good: "Tật Ách có {s}, tính chung là tốt. Ít bệnh nặng, đau ốm mau khỏi.", mixed: "Tật Ách có tốt có xấu. Sức khỏe trung bình, giữ nếp sinh hoạt đều thì ổn.", hard: "Tật Ách gặp {c}, dễ đau ốm hoặc bị thương. Không nên làm quá sức." }
 };
-
 exports.OVERVIEW_TOPIC = {
-    career: { good: "Đây là mảng sáng, đi đúng nghề thì lên khá đều.", mixed: "Có tài nhưng đường đi nhiều khúc rẽ, nghề sau thường hợp hơn nghề đầu.", hard: "Mảng này nhiều sức cản, kết quả đến muộn hơn công sức." },
-    money: { good: "Chuyện tiền nong nhìn chung dễ thở, có của để dành.", mixed: "Tiền có vào có ra, dư hay thiếu tùy năm.", hard: "Kiếm không khó bằng giữ, và những lần hao thường bất ngờ." },
-    love: { good: "Duyên khá lành, sống với nhau được lâu.", mixed: "Có thương có giận, hiểu nhau nhờ va chạm.", hard: "Đường tình có sóng, người đến muộn thường hợp hơn." },
-    family: { good: "Gốc nhà vững, có chuyện thì người thân đỡ được nhau.", mixed: "Tình thân có đủ, chỉ là mỗi người thương theo một kiểu nên hay lệch nhịp.", hard: "Có những khoảng cách trong nhà mà bạn cảm nhận rõ hơn mọi người." }
+    career: { good: "Đường công danh thuận, lên đều.", mixed: "Sự nghiệp có lên có xuống, trung niên mới vững.", hard: "Sự nghiệp vất vả, thành công muộn." },
+    money: { good: "Tiền bạc khá, có tích lũy.", mixed: "Tiền đủ dùng, có năm dư năm thiếu.", hard: "Tiền khó giữ, dễ hao bất ngờ." },
+    love: { good: "Hôn nhân thuận, vợ chồng giúp nhau.", mixed: "Hôn nhân bình thường, có lúc va chạm.", hard: "Tình duyên trắc trở, nên cưới muộn." },
+    family: { good: "Phúc nhà dày, họ hàng hòa thuận.", mixed: "Họ hàng bình thường, có tốt có xấu.", hard: "Ít nhờ được họ hàng, phải tự lập." }
 };
 
-exports.DECADE_LONG = byPalace([
-    "Đây là những năm đầu đời, tính nết của bạn hình thành và người lớn đã nhìn thấy khá rõ bạn là đứa trẻ thế nào.",
-    "Chuyện với cha mẹ, thầy cô chiếm phần lớn mười năm này. Bạn vừa cần họ, vừa bắt đầu muốn tự quyết, và nhiều tranh cãi trong nhà thật ra xoay quanh đúng một điều ấy.",
-    "Mười năm này bạn quay vào trong nhiều hơn. Câu hỏi mình thật sự muốn gì cứ trở lại, và chuyện gia đình, gốc gác cũng tác động tới bạn mạnh hơn trước.",
-    "Nhà cửa là việc lớn của mười năm này: mua, xây, sửa, chuyển hoặc chia. Bạn muốn có một chỗ gọi là của mình, và nhiều quyết định khác phải xếp sau chuyện đó.",
-    "Công việc đứng ở giữa mười năm này. Vị trí, trách nhiệm, cách người ta gọi tên bạn trong nghề đều thay đổi, và phần lớn sức lực của bạn dồn vào đây.",
-    "Mười năm này bạn sống nhiều với người ngoài: cộng sự, nhân viên, bạn làm ăn. Được giúp và bị phụ đều có thể đến trong cùng quãng này, nên con mắt nhìn người đáng giá nhất.",
-    "Mười năm này có gió. Đi xa, đổi chỗ, đổi môi trường hoặc bước ra gặp nhiều người hơn, và bạn khó giữ nguyên nếp cũ dù có muốn.",
-    "Mười năm này cơ thể bắt đầu có ý kiến. Nhịp sống từng quen có thể không còn hợp, bạn phải chọn lại xem điều gì đáng để mệt.",
-    "Tiền là câu chuyện chính của mười năm này: kiếm thế nào, giữ thế nào, chia cho ai. Những thói quen tiền bạc hình thành ở đây sẽ theo bạn rất lâu.",
-    "Con cái, học trò hoặc một thứ bạn tự tay gây dựng sẽ lấy phần lớn thời gian của mười năm này. Kết quả đến chậm, nhưng đây là loại kết quả bạn nhớ nhất.",
-    "Mười năm này xoay quanh một người khác: yêu, cưới, chung sống hoặc hợp tác lâu dài. Bạn học cách cam kết, và học cả cách phân chia vai trò để không ai thấy mình thiệt.",
-    "Anh chị em và bạn cùng lứa có mặt nhiều trong mười năm này. Bạn so mình với họ, cạnh tranh với họ, rồi dựa vào họ, có khi trong cùng một năm."
-]);
-
-exports.DECADE_SHORT = byPalace([
-    "Tính nết lộ rõ từ sớm, người lớn trong nhà nhớ nhiều chuyện về bạn ở tuổi này.",
-    "Lớn lên trong vòng tay và cả khuôn phép của người lớn, bắt đầu muốn cãi lại.",
-    "Nhiều lúc tự hỏi mình muốn sống thế nào, chuyện gia đình cũng chạm tới bạn sâu hơn.",
-    "Chuyện nhà cửa nổi lên, có nhu cầu ổn định chỗ ở và gây dựng tài sản.",
-    "Công việc bước vào giai đoạn gánh vai trò lớn, tiếng tăm trong nghề định hình ở đây.",
-    "Cộng sự và bạn bè tác động mạnh, đúng người thì lên, sai người thì mất công sửa.",
-    "Có dịch chuyển, đổi môi trường, gặp nhiều người lạ có ảnh hưởng tới hướng đi.",
-    "Phải học cách giữ sức, chọn việc đáng làm và bỏ bớt việc cho có.",
-    "Tiền bạc là chuyện hàng đầu, cả phần kiếm lẫn phần giữ.",
-    "Con cái hoặc một công trình tâm huyết cần bạn dành nhiều năm.",
-    "Tình cảm và chuyện chung sống đứng ở giữa, có những cam kết lớn.",
-    "Bạn đồng lứa, anh chị em ảnh hưởng nhiều tới lựa chọn của bạn."
-]);
-
-exports.CHILD = {
-    "tu-vi": "Tử Vi cho đứa trẻ có tự ái cao, thích được giao việc như người lớn và rất nhớ lời khen.",
-    "liem-trinh": "Liêm Trinh cho đứa trẻ thẳng tính, bị oan thì cãi đến cùng, được tin thì ngoan hẳn.",
-    "thien-dong": "Thiên Đồng cho đứa trẻ dễ thương, ham chơi, được nhiều người bế bồng cưng chiều.",
-    "vu-khuc": "Vũ Khúc cho đứa trẻ ít khóc, biết giữ đồ, thích tự làm và ghét bị giúp khi chưa nhờ.",
-    "thai-duong": "Thái Dương cho đứa trẻ hiếu động, nhiệt tình, hay đứng ra bênh bạn.",
-    "thien-co": "Thiên Cơ cho đứa trẻ lắm câu hỏi, tháo đồ chơi ra xem bên trong rồi không lắp lại được.",
-    "thien-phu": "Thiên Phủ cho đứa trẻ điềm, dễ nuôi, có gì ngon cũng để dành một ít.",
-    "thai-am": "Thái Âm cho đứa trẻ nhút nhát, tình cảm, quấn mẹ và dễ tủi thân.",
-    "tham-lang": "Tham Lang cho đứa trẻ lanh lợi, thích múa hát, chơi gì cũng muốn chơi thử.",
-    "cu-mon": "Cự Môn cho đứa trẻ sớm biết lý sự, nói nhiều với người quen và im thin thít với người lạ.",
-    "thien-tuong": "Thiên Tướng cho đứa trẻ lễ phép, thích quần áo gọn gàng, hay đi dàn hòa cho các bạn.",
-    "thien-luong": "Thiên Lương cho đứa trẻ ông cụ non, thích ngồi nghe người lớn nói chuyện.",
-    "that-sat": "Thất Sát cho đứa trẻ gan lì, ngã không khóc, càng cấm càng làm.",
-    "pha-quan": "Phá Quân cho đứa trẻ nghịch, hay làm hỏng đồ, chuyển trường hay đổi chỗ đều thích nghi nhanh."
-};
-exports.EMPTY_CHILD = "Mệnh không có chính tinh nên đứa trẻ này chịu ảnh hưởng của người chăm sóc rất nhiều, ở với ai thì học nết người ấy.";
-
-exports.STAR_DECADE = {
-    "tu-vi": "Tử Vi đưa bạn lên vị trí phải đứng mũi chịu sào. Có người theo, có tiếng nói, và cũng không còn ai để đổ lỗi khi việc hỏng.",
-    "liem-trinh": "Liêm Trinh đem tới cạnh tranh và những cuộc phân định rõ đúng sai. Giữ được kỷ luật thì tiến nhanh, nóng lên thì dễ vướng chuyện giấy tờ, lời lẽ.",
-    "thien-dong": "Thiên Đồng cho một quãng dễ chịu hơn, có đổi thay nhưng không đau. Chỉ sợ êm quá mà bỏ lỡ lúc nên cố.",
-    "vu-khuc": "Vũ Khúc là quãng cày cuốc. Bạn làm nhiều, ít vui chơi, và cuối chặng có được thứ gì đó cầm nắm được.",
-    "thai-duong": "Thái Dương đẩy bạn ra trước đám đông. Tên tuổi lên, việc cũng dồn về, và bạn sẽ phải học cách từ chối.",
-    "thien-co": "Thiên Cơ mang tới nhiều thay đổi về kế hoạch. Bạn đổi hướng vài lần, và cái đầu nhanh là thứ giúp bạn không bị cuốn đi.",
-    "thien-phu": "Thiên Phủ là quãng gom góp. Không ồn ào, nhưng mỗi năm chắc thêm một chút, về sau nhìn lại mới thấy dày.",
-    "thai-am": "Thái Âm cho một quãng trầm và tích lũy. Bạn làm được nhiều việc mà ít kể, chuyện nhà và phụ nữ trong nhà có vai trò lớn.",
-    "tham-lang": "Tham Lang mở ra nhiều cuộc gặp và nhiều ham muốn. Cơ hội là thật, cám dỗ cũng là thật, khác nhau ở chỗ sáng hôm sau còn thấy muốn không.",
-    "cu-mon": "Cự Môn khiến lời nói thành con dao hai lưỡi trong quãng này. Bạn được việc nhờ nói đúng, và cũng mệt vì phải giải thích.",
-    "thien-tuong": "Thiên Tướng đặt bạn vào vai người đứng giữa. Uy tín tăng, việc nhờ vả cũng tăng theo.",
-    "thien-luong": "Thiên Lương như có người đỡ sau lưng. Có chuyện đáng lo rồi lại qua, và bạn bắt đầu trở thành người để người khác hỏi.",
-    "that-sat": "Thất Sát là quãng phải đánh trận thật. Có bước ngoặt lớn, quyết rồi thì khó quay lại, nhưng bạn trưởng thành rất nhanh.",
-    "pha-quan": "Phá Quân dọn cái cũ đi, kể cả khi bạn chưa sẵn sàng. Nửa đầu xáo trộn, nửa sau mới thấy rõ cái mới đang thành hình."
-};
-
-exports.EMPTY_DECADE = [
-    "Cung không có chính tinh nên quãng này chưa có hướng định sẵn. Gặp người nào, vào môi trường nào sẽ quyết định nhiều, và bạn có thể đổi ý giữa chừng mà không sao.",
-    "Đại hạn đi qua cung trống, mọi thứ mở và hơi lỏng. Bạn thử được nhiều điều, chỉ là khó thấy ngay điều nào sẽ ở lại.",
-    "Cung này vắng chính tinh, quãng đời đi qua nó thường êm hoặc rối tùy hoàn cảnh bên ngoài. Có một người đáng tin ở cạnh thì khác hẳn.",
-    "Không có chính tinh dẫn đường, bạn sẽ dò dẫm một thời gian. Bù lại, đây là lúc ít bị khuôn cũ trói buộc nhất."
-];
-
-exports.ELDER = byPalace([
-    "Tuổi này nhìn lại chính mình là chính, tính nết đã rõ và chẳng cần chứng minh với ai.",
-    "Tuổi này hay nhớ về cha mẹ, chuyện ngày nhỏ hiện ra rõ hơn chuyện hôm qua.",
-    "Tuổi này phúc nhà là chỗ dựa, vui buồn theo con cháu và nếp nhà.",
-    "Tuổi này gắn với ngôi nhà mình ở, thích quanh quẩn chỗ quen, chuyện để lại nhà đất cho ai cũng là điều nghĩ tới.",
-    "Tuổi này công việc đã thành kỷ niệm, nhưng người trong nghề có thể vẫn tìm đến hỏi chuyện cũ.",
-    "Tuổi này quý bạn già. Một người bạn còn ghé chơi đáng hơn nhiều thứ khác.",
-    "Tuổi này vẫn thích ra ngoài, gặp người, chỉ là đường đi ngắn lại.",
-    "Tuổi này cơ thể cần được chiều, sống chậm và đều thì nhẹ người.",
-    "Tuổi này tiền bạc là chuyện sắp xếp, chia phần cho yên lòng cả nhà.",
-    "Tuổi này niềm vui nằm ở con cháu, được chúng hỏi han là đủ.",
-    "Tuổi này nghĩa vợ chồng, tình bạn đời hoặc ký ức về người ấy là điều ấm nhất.",
-    "Tuổi này anh chị em còn lại với nhau thì quý, chuyện hờn giận ngày trước nhẹ đi nhiều."
-]);
-
-exports.NOUN = byPalace(["bản thân", "cha mẹ, gia đình", "đời sống tinh thần", "nhà cửa", "sự nghiệp", "bạn bè, cộng sự", "đi lại, giao thiệp bên ngoài", "sức khỏe", "tiền bạc", "con cái, việc tự gây dựng", "tình cảm lứa đôi", "anh em, bạn đồng lứa"]);
-
-exports.WHERE = byPalace(["Ở chính con người bạn", "Với cha mẹ", "Trong lòng bạn", "Về chuyện nhà đất", "Trong công việc", "Trong vòng bạn bè", "Khi ra ngoài", "Về sức khỏe", "Quanh chuyện tiền bạc", "Với con cái", "Giữa hai vợ chồng", "Giữa anh chị em"]);
-
-exports.YEAR_PALACE = byPalace([
-    "Tiểu hạn về Mệnh, năm nay chuyện nào cũng quay lại chính bạn. Bạn muốn đổi điều gì đó ở mình, từ cách sống tới cách ăn mặc, và người quen sẽ nhận ra.",
-    "Tiểu hạn vào Phụ Mẫu, năm nay cha mẹ, bề trên hoặc giấy tờ nhà nước chiếm nhiều thời gian của bạn. Có việc phải xin ý kiến người trên mới xong.",
-    "Tiểu hạn vào Phúc Đức, năm nay bạn cần yên hơn cần hơn thua. Chuyện họ hàng, giỗ chạp, mồ mả hay tinh thần của bạn đều có dịp nhắc tới.",
-    "Tiểu hạn vào Điền Trạch, năm nay có chuyện nhà: sửa, thuê, mua, dọn hoặc sắp lại chỗ ở. Tiền và thời gian đổ vào đó nhiều hơn dự tính.",
-    "Tiểu hạn vào Quan Lộc, năm nay công việc lên tiếng trước. Vai trò mới, sếp mới hoặc một dự án lớn khiến bạn phải sắp lại các thứ khác.",
-    "Tiểu hạn vào Nô Bộc, năm nay bạn gặp và lọc lại nhiều người. Có người mới đến đáng tin, có người cũ lộ ra không như bạn nghĩ.",
-    "Tiểu hạn vào Thiên Di, năm nay khó ngồi yên. Đi công tác, chuyển chỗ hoặc bước vào môi trường lạ đều dễ xảy ra, và phần nhiều cơ hội nằm ở đó.",
-    "Tiểu hạn vào Tật Ách, năm nay sức bạn có hạn hơn bạn nghĩ. Những việc ôm thêm sẽ phải trả bằng giấc ngủ.",
-    "Tiểu hạn vào Tài Bạch, năm nay tiền là chuyện nghĩ tới mỗi ngày. Có khoản vào đáng kể và cũng có khoản phải chi không tránh được.",
-    "Tiểu hạn vào Tử Tức, năm nay con cái hoặc một dự án riêng đòi bạn để mắt. Nhà nào mong con thì chuyện ấy cũng được nhắc tới nhiều.",
-    "Tiểu hạn vào Phu Thê, năm nay chuyện hai người đứng ở giữa. Đang yêu thì bàn tới bước tiếp, đã cưới thì có điều cần nói cho rõ.",
-    "Tiểu hạn vào Huynh Đệ, năm nay anh chị em hoặc bạn đồng lứa kéo bạn vào chuyện của họ. Giúp được, miễn là nói trước mình giúp tới đâu."
-]);
-
-exports.MONTH_PALACE = byPalace([
-    "bạn hay nghĩ về mình, dễ có một quyết định riêng tư mà vài tháng sau mới kể.",
-    "có việc liên quan tới cha mẹ, cấp trên hoặc giấy tờ, nên chừa sẵn thời gian.",
-    "lòng muốn yên, bớt ham việc, hợp gặp lại người thân hoặc nghỉ vài ngày.",
-    "chuyện nhà cửa đòi để mắt, từ hỏng hóc nhỏ tới việc dời dọn.",
-    "công việc dồn lại, có dịp cho người khác thấy bạn làm được tới đâu.",
-    "gặp gỡ nhiều, bạn bè nhờ vả nhiều, tiền tiêu cho giao thiệp cũng nhiều.",
-    "đi lại nhiều hơn thường lệ, tin tức tốt hay đến từ nơi khác.",
-    "người dễ mệt, việc nào hoãn được thì hoãn sẽ nhẹ hơn cố.",
-    "tiền ra tiền vào nhộn nhịp, là lúc nên nhìn lại sổ sách.",
-    "con cái hoặc việc riêng bạn ấp ủ cần thêm kiên nhẫn.",
-    "chuyện tình cảm nổi lên, có lời cần nói và có lời nên nghe.",
-    "anh chị em, đồng nghiệp cùng lứa có việc cần bàn, dễ vui mà cũng dễ cãi."
-]);
-
+exports.DECADE_LONG = byPalace(["Giai đoạn thơ ấu, chịu ảnh hưởng chính từ gia đình và người nuôi dạy.", "Giai đoạn này gắn với cha mẹ, việc học và người dạy dỗ. Chưa tự quyết được nhiều, hay bất đồng với người lớn.", "Giai đoạn này chú trọng đời sống tinh thần và chuyện gia đình, dòng họ. Hay suy nghĩ về hướng đi của mình.", "Giai đoạn này có việc nhà cửa như mua, xây, sửa hoặc chuyển chỗ. Dễ phải chi khoản lớn cho nhà đất.", "Giai đoạn này sự nghiệp là chính. Có thay đổi về chức vụ, vai trò hoặc nơi làm việc.", "Giai đoạn này gặp nhiều người, có cộng sự và cấp dưới mới. Tốt xấu phụ thuộc vào việc chọn người.", "Giai đoạn này hay đi xa, đổi chỗ ở hoặc môi trường làm việc. Quan hệ xã hội mở rộng.", "Giai đoạn này cần giữ sức khỏe. Công việc nên giảm bớt, tránh ôm nhiều.", "Giai đoạn này tập trung kiếm tiền và quản lý tài sản. Thu chi đều tăng.", "Giai đoạn này phải lo cho con cái hoặc một công việc gây dựng lâu dài.", "Giai đoạn này có chuyện yêu đương, kết hôn hoặc hợp tác lâu dài. Vợ chồng, đối tác ảnh hưởng lớn đến công việc.", "Giai đoạn này gắn với anh chị em, bạn bè cùng lứa. Có hợp tác và cũng có cạnh tranh."]);
+exports.DECADE_SHORT = byPalace(["Tuổi nhỏ, tính cách hình thành. Chịu ảnh hưởng nhiều của gia đình và người nuôi dạy.", "Lo học hành, còn phụ thuộc cha mẹ. Có lúc bất đồng với người lớn trong nhà.", "Hay suy nghĩ về hướng đi của mình. Có việc liên quan đến gia đình, dòng họ.", "Có việc mua, sửa hoặc chuyển nhà. Bắt đầu tích lũy tài sản, chi khoản lớn.", "Sự nghiệp là chính. Có thay đổi về chức vụ, vai trò hoặc nơi làm việc.", "Có nhiều quan hệ mới. Việc tốt hay xấu phần lớn do chọn cộng sự.", "Hay đi xa, đổi môi trường sống hoặc làm việc. Quan hệ xã hội mở rộng.", "Cần giữ sức khỏe. Nên giảm bớt công việc, không ôm nhiều trách nhiệm.", "Tập trung kiếm tiền và quản lý tài sản. Thu chi đều tăng so với trước.", "Lo cho con cái hoặc một việc gây dựng lâu dài. Phải bỏ nhiều thời gian.", "Có chuyện yêu đương, kết hôn hoặc hợp tác lâu dài. Việc riêng ảnh hưởng đến công việc.", "Gắn với anh chị em, bạn cùng lứa. Có hợp tác làm ăn và cũng có cạnh tranh."]);
+exports.CHILD = { "tu-vi": "Tử Vi: từ nhỏ đã có chủ kiến, tự ái cao, thích được khen.", "liem-trinh": "Liêm Trinh: thẳng tính, hay cãi khi thấy bất công, khó nuôi lúc nhỏ.", "thien-dong": "Thiên Đồng: ngoan, ham chơi, được nhiều người chiều.", "vu-khuc": "Vũ Khúc: cứng cỏi, ít khóc, sớm biết tự làm.", "thai-duong": "Thái Dương: hiếu động, nhiệt tình, hay bênh bạn.", "thien-co": "Thiên Cơ: thông minh, tò mò, hay hỏi, khó ngủ.", "thien-phu": "Thiên Phủ: điềm đạm, dễ nuôi, biết giữ đồ.", "thai-am": "Thái Âm: nhút nhát, tình cảm, gần mẹ, dễ tủi thân.", "tham-lang": "Tham Lang: lanh lợi, thích văn nghệ, ham vui.", "cu-mon": "Cự Môn: hay lý sự, nói nhiều với người quen, lúc nhỏ hay ốm vặt.", "thien-tuong": "Thiên Tướng: lễ phép, sạch sẽ, hòa đồng với bạn.", "thien-luong": "Thiên Lương: già dặn trước tuổi, biết nghe lời, có người lớn che chở.", "that-sat": "Thất Sát: gan, bướng, dễ bị ngã, bị thương.", "pha-quan": "Phá Quân: nghịch, hay phá đồ, có thể phải chuyển chỗ ở hoặc chuyển trường." };
+exports.EMPTY_CHILD = "Mệnh vô chính diệu nên lúc nhỏ hay thay đổi theo người nuôi dạy, sức khỏe chưa vững.";
+exports.STAR_DECADE = { "tu-vi": "Tử Vi chủ quyền lực, dễ lên chức hoặc tự đứng ra làm chủ, có quý nhân giúp.", "liem-trinh": "Liêm Trinh chủ cạnh tranh, công việc tiến nhanh nhưng dễ vướng tranh chấp, giấy tờ.", "thien-dong": "Thiên Đồng chủ sự thay đổi nhẹ nhàng, đời sống dễ chịu, dễ sinh lười.", "vu-khuc": "Vũ Khúc chủ tiền bạc, làm nhiều có của, ít thời gian cho gia đình.", "thai-duong": "Thái Dương chủ danh tiếng, có vị trí, nhưng việc nhiều và vất vả.", "thien-co": "Thiên Cơ chủ thay đổi, dễ đổi việc, đổi kế hoạch, phải tính toán nhiều.", "thien-phu": "Thiên Phủ chủ tích lũy, ổn định, tài sản tăng dần.", "thai-am": "Thái Âm chủ nhà đất và tiền để dành, mọi việc đi chậm mà chắc.", "tham-lang": "Tham Lang chủ giao thiệp, nhiều cơ hội và nhiều cám dỗ, dễ có chuyện tình cảm.", "cu-mon": "Cự Môn chủ thị phi, được việc nhờ ăn nói, cũng dễ bị hiểu lầm.", "thien-tuong": "Thiên Tướng chủ sự giúp đỡ, được tin dùng, công việc ổn định.", "thien-luong": "Thiên Lương chủ che chở, gặp khó có người giúp, uy tín tăng.", "that-sat": "Thất Sát chủ biến động, có bước ngoặt lớn, thành bại đều nhanh.", "pha-quan": "Phá Quân chủ thay đổi, bỏ cái cũ làm cái mới, hao tiền trước rồi mới có lại." };
+exports.EMPTY_DECADE = ["Cung vô chính diệu, vận chưa ổn định, tốt xấu theo hoàn cảnh bên ngoài.", "Không có chính tinh, công việc hay thay đổi, nên giữ mức vừa phải.", "Vô chính diệu nên khó đoán trước, cần có người đáng tin giúp đỡ.", "Cung trống chính tinh, nên đi chậm, không quyết việc lớn vội vàng."];
+exports.ELDER = byPalace(["Tuổi già tính tình ít thay đổi. Sống theo ý mình, ít nhờ con cháu.", "Tuổi già hay nhớ cha mẹ, quê hương. Lo việc thờ cúng, giỗ chạp trong họ.", "Tuổi già nhờ phúc con cháu. Tinh thần thoải mái thì sức khỏe cũng tốt.", "Tuổi già lo việc nhà đất. Nên sắp xếp sớm phần để lại cho con cháu.", "Tuổi già đã nghỉ việc nhưng vẫn được người trong nghề kính trọng, hỏi ý kiến.", "Tuổi già vui với bạn bè cùng lứa. Có người qua lại thăm hỏi thường xuyên.", "Tuổi già vẫn thích đi lại, thăm hỏi người quen. Đi xa cần có người đi cùng.", "Tuổi già cần chú ý sức khỏe. Sinh hoạt điều độ, tránh lao lực và lo nghĩ.", "Tuổi già lo sắp xếp tiền bạc, tài sản cho gia đình. Nên giữ phần dưỡng già.", "Tuổi già gần gũi con cháu. Được con cháu chăm sóc, trong nhà đông vui.", "Tuổi già nặng tình nghĩa vợ chồng. Hai người nương tựa nhau là chính.", "Tuổi già gần lại với anh chị em trong nhà. Chuyện bất hòa cũ dễ bỏ qua."]);
+exports.NOUN = byPalace(["bản thân", "cha mẹ, gia đình", "tinh thần, họ hàng", "nhà cửa", "sự nghiệp", "bạn bè, cộng sự", "việc bên ngoài, đi lại", "sức khỏe", "tiền bạc", "con cái", "tình cảm, hôn nhân", "anh chị em"]);
+exports.YEAR_PALACE = byPalace(["Tiểu hạn vào Mệnh, năm có thay đổi về bản thân như công việc, chỗ ở hoặc cách sống.", "Tiểu hạn vào Phụ Mẫu, năm có việc liên quan đến cha mẹ, cấp trên hoặc giấy tờ.", "Tiểu hạn vào Phúc Đức, năm có việc họ hàng, giỗ chạp, mồ mả. Tinh thần cần được nghỉ ngơi.", "Tiểu hạn vào Điền Trạch, năm có việc nhà cửa như mua, bán, sửa hoặc chuyển nhà.", "Tiểu hạn vào Quan Lộc, năm công việc có thay đổi, dễ nhận thêm trách nhiệm hoặc đổi vị trí.", "Tiểu hạn vào Nô Bộc, năm nhiều quan hệ mới. Cẩn thận khi hợp tác và cho mượn tiền.", "Tiểu hạn vào Thiên Di, năm hay đi xa, đi công tác hoặc đổi chỗ làm.", "Tiểu hạn vào Tật Ách, năm cần giữ sức khỏe, tránh làm quá sức.", "Tiểu hạn vào Tài Bạch, năm tiền bạc vào ra nhiều, có khoản thu và khoản chi lớn.", "Tiểu hạn vào Tử Tức, năm có việc về con cái, hoặc khởi đầu một công việc riêng.", "Tiểu hạn vào Phu Thê, năm có chuyện tình cảm, cưới hỏi, hoặc việc giữa hai vợ chồng.", "Tiểu hạn vào Huynh Đệ, năm có việc của anh chị em, bạn bè cần giúp."]);
+exports.MONTH_PALACE = byPalace(["có việc riêng của bản thân, dễ thay đổi ý định.", "có việc với cha mẹ, cấp trên hoặc giấy tờ.", "có việc gia đình, họ hàng, tinh thần cần nghỉ ngơi.", "có việc nhà cửa, sửa chữa hoặc mua sắm.", "công việc nhiều, có việc mới được giao.", "nhiều gặp gỡ, bạn bè nhờ vả.", "hay đi lại, có việc ở xa.", "sức khỏe kém hơn thường ngày, nên nghỉ ngơi.", "tiền vào ra nhiều, cần tính toán chi tiêu.", "có việc của con cái hoặc kế hoạch riêng.", "có chuyện tình cảm, vợ chồng cần bàn bạc.", "có việc của anh chị em, đồng nghiệp."]);
 exports.MOVE_TILT = {
-    good: ["Thuận nhiều hơn khó, việc đang dở có thể đẩy tới.", "Gió đang xuôi, hỏi ai nhờ ai cũng dễ hơn.", "Có lực đỡ, những chỗ trước đây kẹt sẽ nhúc nhích.", "Làm ít mà được nhiều hơn mọi khi.", "Có tin tốt, dù có thể chưa lớn như bạn mong."],
-    hard: ["Khó nhiều hơn thuận, làm chậm lại một chút thì đỡ sai.", "Có sức cản, việc lớn đợi qua quãng này vẫn chưa muộn.", "Dễ mệt vì chuyện ngoài ý muốn, giữ bình tĩnh đã là được nửa phần.", "Có chuyện ngược ý, qua rồi sẽ thấy nó nhỏ.", "Nói ít đi một câu thì nhẹ được cả tháng."],
-    mixed: ["Được và mất đi liền nhau, vui một chuyện thì cũng phải lo một chuyện.", "Có cửa mở và có cửa đóng, đừng vội kết luận từ tuần đầu.", "Vừa có người giúp vừa có việc vướng, kết quả tùy cách bạn chọn việc trước việc sau.", "Việc chạy nhưng tốn sức hơn dự tính.", "Vui buồn đan nhau, cuối quãng nhìn lại vẫn thấy ổn."]
+    good: ["Tháng này thuận.", "Có người giúp, việc dễ xong.", "Hợp làm việc đã định sẵn.", "Có tin tốt.", "Cầu việc dễ được."],
+    hard: ["Tháng này có trở ngại, nên cẩn thận.", "Không nên quyết việc lớn.", "Dễ bực mình, cần giữ bình tĩnh.", "Việc hay chậm, nên kiên nhẫn.", "Hạn chế tranh cãi."],
+    mixed: ["Tốt xấu ngang nhau.", "Có người giúp nhưng cũng có người cản.", "Việc xong nhưng tốn công.", "Được việc này, mất việc kia.", "Nên làm từng việc một."]
 };
-
 exports.QUIET_MOVE = {
-    good: ["Không có sao lưu nào chen vào, cung này vốn đẹp nên mọi việc êm.", "Sao lưu không ghé qua, nhờ nền sẵn tốt nên bạn thấy khá nhẹ.", "Quãng này yên ắng theo nghĩa tốt, cứ làm việc đang làm.", "Ít chuyện lạ, lòng nhẹ, làm gì cũng thong thả.", "Mọi thứ vào nếp, có thể tranh thủ lo việc dài hơi."],
-    hard: ["Không có sao lưu, nhưng cung này vốn có chỗ gai nên chuyện cũ dễ quay lại.", "Sao lưu không ghé qua; cái khó nếu có là cái khó quen mặt, bạn đã biết cách đi vòng.", "Quãng này không thêm chuyện mới, chủ yếu xử lý nốt phần còn tồn.", "Ngoài mặt yên, trong lòng vẫn còn chút lấn cấn từ trước.", "Chưa có gì gấp, hợp để gỡ từng việc nhỏ đang vướng."],
-    mixed: ["Không có sao lưu nào đáng kể, mọi việc trôi theo nếp thường ngày.", "Sao lưu vắng mặt, vui buồn đều ở mức vừa phải.", "Quãng này bình thường, hợp để dọn dẹp và chuẩn bị.", "Không vội được mà cũng chẳng cần vội.", "Chuyện đến đâu lo đến đó là vừa sức."]
+    good: ["Không có sao lưu xấu, cung gốc tốt, mọi việc yên ổn.", "Cung gốc tốt, ít biến động.", "Tháng bình yên, làm việc thuận.", "Không có việc gì đáng lo.", "Yên ổn, có thể tính việc dài hạn."],
+    hard: ["Không có sao lưu, nhưng cung gốc xấu nên vẫn cần cẩn thận.", "Cung gốc yếu, việc cũ dễ trở lại.", "Ít việc mới, còn việc tồn đọng phải lo.", "Nên giữ mức cũ, không mở thêm việc.", "Cẩn thận trong lời nói và tiền bạc."],
+    mixed: ["Không có sao lưu đáng kể, tháng bình thường.", "Ít biến động, không tốt không xấu.", "Công việc đều đều.", "Bình thường, hợp thu xếp việc nhỏ.", "Không có việc lớn."]
 };
-
 exports.YEAR_TOPIC = {
-    "Quan Lộc": {
-        good: "Đây là năm công việc có người đẩy và có dịp để lên. Nếu đang chờ một lời đề nghị hay một vị trí, khả năng nó đến trong năm khá cao.",
-        hard: "Đây là năm công việc nhiều va vấp. Kế hoạch dễ bị sửa, người trên người dưới dễ hiểu lầm, làm xong phần mình cho gọn đã là tốt.",
-        mixed: "Công việc năm nay vừa có cơ hội vừa có cái giá đi kèm: thêm trách nhiệm, thêm va chạm, và cuối năm nhìn lại vẫn thấy mình tiến.",
-        quiet: "Quan Lộc không có sao lưu, công việc năm nay ít biến động lớn. Nếu có đổi thay thì phần nhiều do bạn chủ động, không phải do thời thế đẩy."
-    },
-    "Tài Bạch": {
-        good: "Tiền năm nay dễ thở. Có khoản vào thêm hoặc món cũ được trả, đủ để để dành chứ không chỉ để tiêu.",
-        hard: "Tiền năm nay hay ra ngoài kế hoạch: đồ hỏng, việc nhà, người mượn. Thu có thể không giảm, chỉ là khó thấy nó đọng lại.",
-        mixed: "Tiền năm nay vào khá mà ra cũng khá. Khoản được và khoản mất thường sát nhau, vì vậy cảm giác bận hơn là giàu.",
-        quiet: "Tài Bạch không có sao lưu, tiền bạc năm nay đi theo mức quen thuộc. Thu nhập tăng hay giảm chủ yếu nhìn vào chuyện công việc."
-    },
-    "Phu Thê": {
-        good: "Tình cảm năm nay ấm hơn. Người độc thân dễ được giới thiệu, người có đôi dễ có việc vui làm chung.",
-        hard: "Tình cảm năm nay dễ căng vì những chuyện nhỏ dồn lại. Có buồn, có xa nhau ít lâu vì công việc hoặc vì giận, chưa hẳn là hết.",
-        mixed: "Tình cảm năm nay có lúc rất gần, có lúc như người lạ. Điều nói ra được trong năm này thường gỡ được chuyện của nhiều năm trước.",
-        quiet: "Phu Thê không có sao lưu, chuyện tình cảm giữ nếp cũ. Ai đang yên thì yên tiếp, ai đang chờ thì năm nay chưa hẳn là lúc bùng lên."
-    },
-    "Tật Ách": {
-        good: "Sức khỏe năm nay khá hơn, hợp để gây lại một thói quen tốt đã bỏ dở.",
-        hard: "Người năm nay dễ mệt, dễ va quệt, giấc ngủ thất thường vào những đợt căng. Đây là năm cơ thể ít chiều bạn hơn mọi khi.",
-        mixed: "Sức khỏe năm nay lên xuống theo việc. Đợt nào dồn dập thì đợt ấy uể oải, nghỉ được là lại sức.",
-        quiet: "Tật Ách không có sao lưu, sức khỏe năm nay không có gì đột ngột. Người khỏe hay mệt chủ yếu theo giờ giấc sinh hoạt."
-    }
+    "Quan Lộc": { good: "Năm nay công việc thuận, có quý nhân, dễ được đề bạt hoặc có việc mới tốt hơn.", hard: "Năm nay công việc nhiều trở ngại, dễ bất đồng với cấp trên, đồng nghiệp. Không nên đổi việc vội.", mixed: "Năm nay công việc có cơ hội nhưng áp lực cũng tăng, phải cạnh tranh mới được.", quiet: "Quan Lộc không có sao lưu, công việc năm nay ít thay đổi. Nên giữ việc đang làm, chưa phải lúc mở rộng." },
+    "Tài Bạch": { good: "Năm nay tài lộc tốt, thu nhập tăng, có khoản để dành.", hard: "Năm nay dễ hao tiền vì việc bất ngờ. Tránh đầu tư lớn và cho vay.", mixed: "Năm nay tiền vào nhiều nhưng chi cũng nhiều, cuối năm khó dư.", quiet: "Tài Bạch không có sao lưu, tiền bạc năm nay như mọi năm. Thu nhập theo công sức, ít có khoản bất ngờ." },
+    "Phu Thê": { good: "Năm nay tình cảm thuận, người độc thân dễ gặp duyên, vợ chồng hòa hợp.", hard: "Năm nay tình cảm dễ cãi vã, xa cách. Người đang yêu không nên quyết định vội.", mixed: "Năm nay tình cảm có vui có buồn, giận nhau rồi lại hòa.", quiet: "Phu Thê không có sao lưu, tình cảm năm nay ít thay đổi. Người độc thân chưa có duyên rõ, vợ chồng sống như cũ." },
+    "Tật Ách": { good: "Năm nay sức khỏe tốt, bệnh cũ thuyên giảm.", hard: "Năm nay dễ mệt mỏi, đau ốm hoặc va chạm khi đi lại. Cần giữ gìn hơn mọi năm.", mixed: "Năm nay sức khỏe lúc tốt lúc kém, mệt khi nhiều việc.", quiet: "Tật Ách không có sao lưu, sức khỏe năm nay bình thường. Giữ nếp ăn ngủ như cũ là được, ít lo bệnh mới." }
 };
-
-exports.YEAR_HIT = {
-    "Lưu Lộc Tồn": "Lộc của năm nằm ở {n}, đây là nơi công sức bỏ ra dễ thu lại nhất.",
-    "Lưu Hóa Lộc": "Cơ hội mới hay ló ra quanh {n}.",
-    "Lưu Hóa Quyền": "Bạn có thêm quyền, và cũng thêm việc, về mặt {n}.",
-    "Lưu Hóa Khoa": "Tiếng tốt và người gỡ rối gắn với {n}.",
-    "Lưu Hóa Kỵ": "Nút thắt của năm nằm ở {n}, có việc tưởng xong rồi lại phải làm lại.",
-    "Lưu Thiên Mã": "Sự dịch chuyển trong năm gắn với {n}.",
-    "Lưu Kình Dương": "Va chạm dễ xảy ra nhất ở {n}.",
-    "Lưu Đà La": "Còn chuyện {n} thì chậm, sốt ruột cũng không nhanh hơn."
-};
-
+exports.YEAR_HIT = { "Lưu Lộc Tồn": "Lưu Lộc Tồn ở cung {p}, có lộc về {n}.", "Lưu Hóa Lộc": "Lưu Hóa Lộc ở {p}, thêm cơ hội về {n}.", "Lưu Hóa Quyền": "Lưu Hóa Quyền ở {p}, thêm quyền và trách nhiệm về {n}.", "Lưu Hóa Khoa": "Lưu Hóa Khoa ở {p}, có tiếng tốt, có người giúp về {n}.", "Lưu Hóa Kỵ": "Lưu Hóa Kỵ ở {p}, dễ trắc trở về {n}.", "Lưu Thiên Mã": "Lưu Thiên Mã ở {p}, có thay đổi, di chuyển liên quan đến {n}.", "Lưu Kình Dương": "Lưu Kình Dương ở {p}, dễ xung đột về {n}.", "Lưu Đà La": "Lưu Đà La ở {p}, việc chậm trễ về {n}." };
 exports.YEAR_NATURE = {
-    "Quan Lộc": { good: "Nghề của bạn có gốc tốt, năm nào khó cũng chỉ là chậm lại.", mixed: "Đường nghề vốn có đoạn thông đoạn tắc, nên chuyện trong năm tác động khá rõ.", hard: "Đường nghề vốn đã nhiều đoạn dốc, nên một năm yên cũng là một năm được." },
-    "Tài Bạch": { good: "Túi tiền có đáy, năm hao cũng không tới mức cạn.", mixed: "Túi tiền này đầy vơi theo thời, nên sao lưu của năm nói lên khá nhiều.", hard: "Túi tiền này vốn khó giữ, gặp năm hao thì thấy ngay." },
-    "Phu Thê": { good: "Nền tình cảm lành, giận nhau rồi cũng có đường quay về.", mixed: "Nền tình cảm có ngọt có mặn, năm nào nghiêng bên nào thì thấy rõ bên ấy.", hard: "Nền tình cảm vốn nhạy, một chuyện nhỏ trong năm cũng dễ thành lớn." },
-    "Tật Ách": { good: "Vốn sức khỏe tốt, mệt rồi cũng hồi nhanh.", mixed: "Vốn sức khỏe vừa phải, giữ được hay không tùy nhịp sống của năm.", hard: "Vốn sức khỏe hơi mỏng, những đợt dồn việc sẽ thấy ngay trên người." }
+    "Quan Lộc": { good: "Cung gốc tốt, năm xấu cũng không ảnh hưởng nhiều đến công việc.", mixed: "Cung gốc trung bình, công việc tốt xấu theo vận từng năm.", hard: "Cung gốc yếu, gặp năm xấu thì công việc vất vả hơn." },
+    "Tài Bạch": { good: "Cung gốc tốt, tiền bạc có nền vững.", mixed: "Cung gốc trung bình, tiền bạc lên xuống theo từng năm.", hard: "Cung gốc yếu, năm nào cũng nên giữ khoản dự phòng." },
+    "Phu Thê": { good: "Cung gốc tốt, có bất hòa cũng dễ qua.", mixed: "Cung gốc trung bình, tình cảm thay đổi theo từng năm.", hard: "Cung gốc yếu, gặp năm xấu dễ mâu thuẫn." },
+    "Tật Ách": { good: "Cung gốc tốt, ít lo bệnh nặng.", mixed: "Cung gốc trung bình, cần giữ sinh hoạt điều độ.", hard: "Cung gốc yếu, gặp năm xấu dễ đau ốm." }
 };

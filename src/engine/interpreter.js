@@ -139,18 +139,21 @@ function relevant(stars, palace) {
 
 function starClause(star) {
     const clause = text.STAR_CLAUSE[star.name] || text.STAR_CLAUSE[movingBaseName(star.name)];
-    return clause ? `${star.name} ${clause}` : "";
+    return clause ? `${star.name}: ${clause}` : "";
 }
 
 function clauseSentence(support, challenge, lead = "") {
     const good = support.map(starClause).filter(Boolean);
     const bad = challenge.map(starClause).filter(Boolean);
-    const open = lead ? `${lead}, ` : "";
-    if (good.length && bad.length)
-        return `${open}${good.join(", ")}; bù lại ${bad.join(", ")}.`;
-    if (good.length)
-        return `${open}${good.join(", ")}.`;
-    return bad.length ? `${open}${bad.join(", ")}.` : "";
+    if (!good.length && !bad.length)
+        return "";
+    const parts = [...good.map((clause) => `Có ${clauseInline(clause)}.`), ...bad.map((clause) => `Gặp ${clauseInline(clause)}.`)];
+    return [lead, ...parts].filter(Boolean).join(" ");
+}
+
+function clauseInline(clause) {
+    const [name, meaning] = clause.split(": ");
+    return `${name}, ${meaning}`;
 }
 
 function leadingStars(palace, tone, limit) {
@@ -171,7 +174,7 @@ function makeItem(id, topic, title, paragraphs) {
     const cleanParagraphs = [];
     paragraphs.map((paragraph) => String(paragraph || "").trim()).filter(Boolean).forEach((paragraph) => {
         const previous = cleanParagraphs.length - 1;
-        if (previous >= 0 && paragraph.length < 80)
+        if (previous >= 0 && (paragraph.length < 80 || cleanParagraphs[previous].length < 80))
             cleanParagraphs[previous] = `${cleanParagraphs[previous]} ${paragraph}`;
         else
             cleanParagraphs.push(paragraph);
@@ -184,7 +187,7 @@ function majorParagraph(palaces, palace) {
     if (major.length) {
         const lines = major.map((star, index) => {
             const line = text.STAR_PALACE[star.id][palace.name];
-            return index ? line.replace(" thủ Mệnh", " cùng thủ Mệnh") : line;
+            return index ? line.replace(" thủ Mệnh", " cũng thủ Mệnh") : line;
         });
         const states = major.map((star) => (BRIGHT.includes(star.brightness) ? text.STAR_BRIGHT[star.id] : DIM.includes(star.brightness) ? text.STAR_DIM[star.id] : ""));
         return [lines.join(" "), states.filter(Boolean).join(" ")];
@@ -207,21 +210,17 @@ function minorParagraph(palace) {
     const bad = relevant(rest(challengeStars(palace)), palace).slice(0, crowded ? 1 : 2);
     return [
         [...transforms, ...pairLines("support"), ...pairLines("challenge")].join(" "),
-        clauseSentence(good, bad, text.WHERE[palace.name])
+        clauseSentence(good, bad)
     ];
 }
 
 function blockerSentence(palace) {
     if (palace.hasTuan && palace.hasTriet)
-        return `Tuần và Triệt cùng nằm ở ${palace.name}, nên chuyện ở đây hay phải làm hai lần. Lần đầu hỏng thì chưa phải là hết.`;
-    if (palace.hasTriet && palace.id % 2)
-        return `${palace.name} bị Triệt án, những gì đến sớm ở đây thường không giữ được lâu, đến muộn mới là của mình.`;
-    if (palace.hasTuan && palace.id % 2)
-        return `${palace.name} có Tuần, chuyện ở đây hay bị hoãn. Sốt ruột cũng vậy, mà bỏ cuộc sớm thì phí.`;
+        return `${palace.name} bị cả Tuần và Triệt, việc thuộc cung này hay trở ngại, phải làm lại mới thành.`;
     if (palace.hasTriet)
-        return `Triệt chắn ở ${palace.name} làm nửa đời đầu hay gặp cảnh đang đi thì gãy khúc, qua tuổi ba mươi lăm sẽ nhẹ dần.`;
+        return palace.id % 2 ? `${palace.name} bị Triệt, trước ba mươi tuổi kém thuận, về sau đỡ dần.` : `${palace.name} gặp Triệt, sao tốt giảm tốt, sao xấu bớt xấu, tuổi trẻ hay trắc trở.`;
     if (palace.hasTuan)
-        return `Tuần phủ lên ${palace.name} khiến điều tốt lẫn điều xấu ở đây đều bớt gắt, và thường đến chậm hơn bạn mong.`;
+        return palace.id % 2 ? `${palace.name} bị Tuần, kết quả đến chậm, sau tuổi trung niên rõ hơn.` : `${palace.name} gặp Tuần, tốt xấu đều giảm, việc hay bị trì hoãn.`;
     return "";
 }
 
@@ -229,21 +228,19 @@ function palaceParagraphs(palaces, palace) {
     const [main, state] = majorParagraph(palaces, palace);
     const [strong, small] = minorParagraph(palace);
     const closing = [small, blockerSentence(palace)].filter(Boolean).join(" ");
-    if (strong.length + closing.length < 260)
+    if (strong.length + closing.length < 190)
         return [main, [state, strong, closing].filter(Boolean).join(" ")];
     return [[main, state].filter(Boolean).join(" "), strong, closing];
 }
 
 function portraitParagraph(life) {
     const major = majorStars(life);
-    return major.length ? major.map((star) => text.PORTRAIT[star.id]).join(" ") : text.EMPTY_PORTRAIT;
+    return major.length ? major.map((star) => text.PORTRAIT[star.id]).join(" ").replace(/(?<=\. )Người này /gu, "Lại ") : text.EMPTY_PORTRAIT;
 }
 
-function pairTension(life) {
-    const [first, second] = majorStars(life);
-    if (!first || !second)
-        return "";
-    return `${first.name} và ${second.name} cùng ngồi ở Mệnh nên hai nét trên có mặt cùng lúc. Người mới quen thường chỉ thấy một nét, người ở gần lâu mới gặp nét còn lại.`;
+function pairNote(life) {
+    const major = majorStars(life);
+    return major.length > 1 ? `Mệnh có ${formatList(major.map((star) => star.name))} đồng cung nên tính cách mang nét của cả hai sao, tùy lúc mà nét nào nổi hơn.` : "";
 }
 
 function extremesParagraphs(palaces) {
@@ -252,28 +249,19 @@ function extremesParagraphs(palaces) {
     const worst = sorted[sorted.length - 1];
     const reason = (palace, tone, fallback) => {
         const names = formatList(leadingStars(palace, tone, 3));
-        return names ? `Căn cứ ở đây là ${names} cùng nằm tại ${palace.name}.` : fallback;
+        return names ? `Cung này có ${names}.` : fallback;
     };
     return [
-        `${text.BEST[best.name]} ${reason(best, "good", "Cung này không bị sao xấu quấy nhiều nên giữ được sự êm thuận.")}`,
-        `${text.WORST[worst.name]} ${reason(worst, "hard", "Chính tinh ở cung này không được sáng, nên việc gì cũng tốn sức hơn một chút.")}`
+        `${text.BEST[best.name]} ${reason(best, "good", "Cung này ít sao xấu.")}`,
+        `${text.WORST[worst.name]} ${reason(worst, "hard", "Chính tinh ở cung này không sáng.")}`
     ];
 }
 
 function overviewTopicParagraph(palaces, topic, label, primaryName, fragments) {
     const primary = byName(palaces, primaryName);
     const guides = guidingStars(palaces, primary);
-    const link = topic === "career" ? ", cũng hợp " : ", đồng thời ";
-    const source = majorStars(primary).length ? `${formatList(guides.map((star) => star.name))} ở ${primaryName}` : `${primaryName} trống, mượn ${formatList(guides.map((star) => star.name))} từ cung ${oppositeOf(palaces, primary).name}`;
-    return `${label} ${guides.map((star) => fragments[star.id].replace(/^hợp (?=người)/u, "hợp với ")).join(link)} (${source}). ${text.OVERVIEW_TOPIC[topic][toneOf(primary)]}`;
-}
-
-function topicLine(topic, star, index) {
-    const line = text.TOPIC[topic][star.id];
-    if (!index)
-        return line;
-    const trimmed = line.replace(/^Trong (?:công việc|tình cảm), /u, "");
-    return trimmed === line ? line : sentenceStart(trimmed.replace(/^bạn /u, "bạn cũng "));
+    const source = majorStars(primary).length ? `${primaryName} có ${formatList(guides.map((star) => star.name))}` : `${primaryName} vô chính diệu, mượn ${formatList(guides.map((star) => star.name))} ở ${oppositeOf(palaces, primary).name}`;
+    return `${label}: ${source}. ${sentenceStart((topic === "career" ? "hợp " : "") + guides.map((star) => fragments[star.id]).join("; "))}. ${text.OVERVIEW_TOPIC[topic][toneOf(primary)]}`;
 }
 
 function topicParagraphs(palaces, topic, primaryName) {
@@ -283,8 +271,8 @@ function topicParagraphs(palaces, topic, primaryName) {
     if (topic === "family")
         return [verdict, related];
     const guides = guidingStars(palaces, primary);
-    const intro = majorStars(primary).length ? "" : `${primaryName} không có chính tinh, phải nhìn sang cung ${oppositeOf(palaces, primary).name} đối diện để đoán hướng. `;
-    return [`${intro}${guides.map((star, index) => topicLine(topic, star, index)).join(" ")}`, related, verdict];
+    const intro = majorStars(primary).length ? "" : `${primaryName} vô chính diệu, xét theo chính tinh ở ${oppositeOf(palaces, primary).name} chiếu về. `;
+    return [`${intro}${guides.map((star) => `${star.name}: ${lowerStart(text.TOPIC[topic][star.id])}`).join(" ")}`, related, verdict];
 }
 
 function rangeOf(palace) {
@@ -292,15 +280,21 @@ function rangeOf(palace) {
 }
 
 const DECADE_TILT = {
-    good: ["Tính chung cả mười năm, thuận nhiều hơn khó.", "Đây là quãng đáng để đi nhanh hơn thường ngày.", "Nền của quãng này khá tốt, có sai cũng sửa kịp."],
-    hard: ["Tính chung cả mười năm, phải gắng nhiều hơn được hưởng.", "Quãng này đi chậm mà chắc sẽ đỡ tiếc về sau.", "Nền của quãng này hơi xóc, giữ được cái đang có đã là một thành quả."],
-    mixed: ["Tính chung cả mười năm, có lên có xuống, không năm nào giống năm nào.", "Quãng này được mất xen nhau, nhìn từng năm thì mệt, nhìn cả chặng thì ổn.", "Nền của quãng này vừa phải, hơn kém nhau ở cách bạn chọn việc."]
+    good: ["Tính chung là đại hạn tốt.", "Đại hạn này thuận, nên tranh thủ làm việc lớn.", "Vận tốt, có trở ngại cũng vượt qua được."],
+    hard: ["Tính chung là đại hạn vất vả.", "Đại hạn này nhiều trở ngại, nên giữ vững hơn là mở rộng.", "Vận kém, cần cẩn thận về tiền bạc và giấy tờ."],
+    mixed: ["Tính chung là đại hạn trung bình, tốt xấu xen nhau.", "Đại hạn này có năm tốt có năm xấu.", "Vận bình thường, kết quả tùy công sức."]
+};
+
+const DECADE_ADVICE = {
+    good: "Mấy năm này hợp mở rộng công việc, mua sắm tài sản lớn. Đừng chủ quan mà bỏ lỡ.",
+    hard: "Mấy năm này không nên vay mượn lớn, không đổi hướng đột ngột. Giữ được nền cũ là tốt.",
+    mixed: "Mấy năm này nên chọn năm tốt để làm việc lớn, năm xấu thì giữ nguyên. Tiền bạc cần có khoản dự phòng."
 };
 
 function decadeStarParagraph(palaces, palace, index) {
     const major = majorStars(palace);
     if (index === 0)
-        return major.length ? major.map((star, order) => (order ? text.CHILD[star.id].replace("cho đứa trẻ", "góp thêm nét") : text.CHILD[star.id])).join(" ") : text.EMPTY_CHILD;
+        return major.length ? major.map((star) => text.CHILD[star.id]).join(" ") : text.EMPTY_CHILD;
     if (major.length)
         return major.map((star) => text.STAR_DECADE[star.id]).join(" ");
     const emptyBefore = palaces.filter((item) => !majorStars(item).length && item.decadeStart < palace.decadeStart).length;
@@ -316,29 +310,27 @@ function decadeParagraphs(palaces, ordered, index, activeId, nominalAge, detaile
     const major = formatList(majorStars(palace).map((star) => star.name));
     const place = `${rangeOf(palace)} tuổi, đại hạn đi qua cung ${palace.name}${major ? ` có ${major}` : ""}.`;
     if (palace.decadeStart >= 74)
-        return [`${place} ${text.ELDER[palace.name]} ${detailed ? DECADE_TILT[toneOf(palace)][index % 3] : ""}`, detailed ? decadeMinorSentence(palace, "Quãng này") : ""];
+        return [`${place} ${text.ELDER[palace.name]} ${detailed ? DECADE_TILT[toneOf(palace)][index % 3] : ""}`, detailed ? decadeMinorSentence(palace, "Xét phụ tinh của đại hạn.") : ""];
     const stars = decadeStarParagraph(palaces, palace, index);
     if (!detailed)
-        return [`${place} ${index === 0 ? `${stars} ${text.DECADE_LONG[palace.name]}` : `${stars} ${decadeMinorSentence(palace, "")}`}`];
+        return [`${place} ${index === 0 ? `${stars} ${text.DECADE_LONG[palace.name]}` : `${stars} ${decadeMinorSentence(palace, "Xét phụ tinh của đại hạn.")}`}`];
     const previous = ordered[index - 1];
     const next = ordered[index + 1];
-    const shifts = [
-        previous ? `Mối bận tâm của bạn chuyển từ ${text.NOUN[previous.name]} sang ${text.NOUN[palace.name]}` : "",
-        previous ? `So với mười năm trước nghiêng về ${text.NOUN[previous.name]}, giờ ${text.NOUN[palace.name]} mới là chuyện chính` : "",
-        previous ? `Chuyện ${text.NOUN[previous.name]} lùi lại phía sau, nhường chỗ cho ${text.NOUN[palace.name]}` : ""
-    ];
-    const onward = next ? `Từ ${next.decadeStart} tuổi, câu chuyện sẽ ngả dần sang ${text.NOUN[next.name]}` : "";
-    const shift = [shifts[index % 3], onward].filter(Boolean).map((part) => `${part}.`).join(" ");
+    const shift = [
+        previous ? `Đại hạn trước ở ${previous.name}, chủ về ${text.NOUN[previous.name]}. Đại hạn này chuyển sang ${text.NOUN[palace.name]}.` : "",
+        next ? `Đại hạn sau từ ${next.decadeStart} tuổi vào cung ${next.name}.` : ""
+    ].filter(Boolean).join(" ");
     const paragraphs = [
         `${place} ${text.DECADE_LONG[palace.name]}`,
         stars,
-        `${index === 0 ? "" : decadeMinorSentence(palace, "Trong mười năm này")} ${DECADE_TILT[toneOf(palace)][index % 3]}`,
+        `${index === 0 ? "" : decadeMinorSentence(palace, "Xét phụ tinh của đại hạn.")} ${palace.id === activeId ? "" : DECADE_TILT[toneOf(palace)][index % 3]}`.trim(),
         shift
     ];
     if (palace.id === activeId) {
+        paragraphs.splice(3, 0, `${DECADE_TILT[toneOf(palace)][index % 3]} ${DECADE_ADVICE[toneOf(palace)]}`);
         const year = nominalAge - palace.decadeStart + 1;
-        const stage = year <= 3 ? "Bạn mới bước vào chặng này, những gì vừa thay đổi còn đang lắng xuống." : year <= 7 ? "Bạn đang ở giữa chặng, là lúc thấy rõ nhất điều gì đang đi đúng và điều gì cần sửa." : "Bạn đã ở cuối chặng, việc còn dở nên thu xếp dần trước khi sang quãng mới.";
-        paragraphs.push(`Đây là đại hạn bạn đang sống, năm nay là năm thứ ${year} trong mười năm (tuổi mụ ${nominalAge}). ${stage}`);
+        const stage = year <= 3 ? "Vận mới đổi, công việc và cuộc sống còn đang điều chỉnh." : year <= 7 ? "Đang ở giữa đại hạn, tốt xấu của cung này thể hiện rõ nhất." : "Đã về cuối đại hạn, nên hoàn tất việc đang dở trước khi sang vận mới.";
+        paragraphs.push(`Đây là đại hạn hiện tại. Năm nay ${nominalAge} tuổi mụ, là năm thứ ${year} của đại hạn. ${stage}`);
     }
     return paragraphs;
 }
@@ -355,8 +347,8 @@ function timelineParagraphs(palaces, activeDecadePalaceId) {
     return ordered.filter((palace) => selectedIds.has(palace.id)).map((palace) => {
         const tone = toneOf(palace);
         const heavy = tone === "hard" ? challengeStars(palace).find((star) => HEAVY_CHALLENGE.has(star.name)) : supportingStars(palace).find((star) => HEAVY_SUPPORT.has(star.name));
-        const note = heavy && palace.id !== ordered[0].id ? ` ${sentenceStart(starClause(heavy))}.` : "";
-        const current = palace.id === activeDecadePalaceId ? " Bạn đang ở quãng này." : "";
+        const note = heavy && palace.id !== ordered[0].id ? ` Có ${clauseInline(starClause(heavy))}.` : "";
+        const current = palace.id === activeDecadePalaceId ? " Đây là đại hạn hiện tại." : "";
         return `${rangeOf(palace)} tuổi (cung ${palace.name}): ${lowerStart(palace.decadeStart >= 74 ? text.ELDER[palace.name] : text.DECADE_SHORT[palace.name])}${note}${current}`;
     });
 }
@@ -379,7 +371,7 @@ function annualHighlights(palaces) {
     const placed = palaces.flatMap((palace) => (palace.annualStars || []).map((star) => ({ star, palace })));
     const line = (name) => {
         const hit = placed.find((item) => item.star.name === name);
-        return hit ? text.YEAR_HIT[name].replace("{n}", text.NOUN[hit.palace.name]) : "";
+        return hit ? text.YEAR_HIT[name].replace("{n}", text.NOUN[hit.palace.name]).replace("{p}", hit.palace.name) : "";
     };
     return [
         ["Lưu Lộc Tồn", "Lưu Hóa Lộc", "Lưu Hóa Quyền", "Lưu Hóa Khoa"].map(line).filter(Boolean).join(" "),
@@ -389,20 +381,16 @@ function annualHighlights(palaces) {
 
 function annualFoundation(palaces, primary) {
     const guides = guidingStars(palaces, primary);
-    const config = {
-        "Quan Lộc": ["Nền nghề nghiệp của bạn hợp", text.JOB],
-        "Tài Bạch": ["Nền tiền bạc của bạn là kiểu", text.MONEY],
-        "Phu Thê": ["Trong tình cảm, bạn vốn là người", text.LOVE],
-        "Tật Ách": ["Về sức khỏe, bạn thuộc kiểu", text.BODYSTYLE]
-    }[primary.name];
-    const reference = majorStars(primary).length ? `${formatList(guides.map((star) => star.name))} ở ${primary.name}` : `${primary.name} trống, nhìn theo ${formatList(guides.map((star) => star.name))} đối cung`;
-    return `${config[0]} ${guides.map((star) => config[1][star.id]).join(", đồng thời ")} (${reference}). ${text.YEAR_NATURE[primary.name][toneOf(primary)]}`;
+    const fragments = { "Quan Lộc": text.JOB, "Tài Bạch": text.MONEY, "Phu Thê": text.LOVE, "Tật Ách": text.BODYSTYLE }[primary.name];
+    const source = majorStars(primary).length ? `có ${formatList(guides.map((star) => star.name))}` : `vô chính diệu, mượn ${formatList(guides.map((star) => star.name))} ở cung đối`;
+    const lead = primary.name === "Quan Lộc" ? "hợp " : "";
+    return `Lá số gốc, ${primary.name} ${source}: ${lead}${guides.map((star) => fragments[star.id]).join("; ")}. ${text.YEAR_NATURE[primary.name][toneOf(primary)]}`;
 }
 
 function annualMovement(primary) {
     const stars = primary.annualStars || [];
     const tone = movingTone(stars);
-    return `${text.YEAR_TOPIC[primary.name][tone]} ${movingSentence(stars, "Trong năm")}`.trim();
+    return `${text.YEAR_TOPIC[primary.name][tone]} ${movingSentence(stars, "")}`.trim();
 }
 
 function yearVerdict(palaces, subjects) {
@@ -413,10 +401,10 @@ function yearVerdict(palaces, subjects) {
     const mixed = pick("mixed");
     const calm = pick("quiet");
     return [
-        good.length ? `Chỗ dễ có tin vui là ${formatList(good)}.` : "Năm này không có mảng nào được đẩy lên hẳn, thành quả đến từ sự đều đặn.",
-        hard.length ? `Chỗ cần nhẹ tay là ${formatList(hard)}.` : "Cũng không có mảng nào bị ép quá sức.",
-        mixed.length ? `${sentenceStart(formatList(mixed))} thì được mất đi liền nhau.` : "",
-        calm.length ? `Riêng ${formatList(calm)} tương đối yên.` : ""
+        good.length ? `Tốt nhất là ${formatList(good)}.` : "",
+        hard.length ? `Cần cẩn thận về ${formatList(hard)}.` : good.length ? "" : "Không có mặt nào quá tốt hay quá xấu.",
+        mixed.length ? `${sentenceStart(formatList(mixed))} có tốt có xấu.` : "",
+        calm.length ? `${sentenceStart(formatList(calm))} ít thay đổi.` : ""
     ].filter(Boolean).join(" ");
 }
 
@@ -435,34 +423,34 @@ function buildInterpretations(params) {
     const orderedDecades = [...palaces].sort((a, b) => a.decadeStart - b.decadeStart);
     const activeIndex = orderedDecades.findIndex((palace) => palace.id === activeDecadePalaceId);
 
-    items.push(makeItem("overview-structure", "Tổng quan", "Bạn là người thế nào", [portraitParagraph(life), pairTension(life)]));
-    items.push(makeItem("overview-capacity", "Tổng quan", "Chỗ thuận và chỗ khó của lá số", extremesParagraphs(palaces)));
+    items.push(makeItem("overview-structure", "Tổng quan", "Tính cách", [portraitParagraph(life), pairNote(life)]));
+    items.push(makeItem("overview-capacity", "Tổng quan", "Cung tốt nhất và cung yếu nhất", extremesParagraphs(palaces)));
     items.push(makeItem("overview-work", "Tổng quan", "Công việc và tiền bạc", [
-        overviewTopicParagraph(palaces, "career", "Bạn hợp", "Quan Lộc", text.JOB),
-        overviewTopicParagraph(palaces, "money", "Về tiền, bạn thuộc kiểu", "Tài Bạch", text.MONEY)
+        overviewTopicParagraph(palaces, "career", "Sự nghiệp", "Quan Lộc", text.JOB),
+        overviewTopicParagraph(palaces, "money", "Tiền bạc", "Tài Bạch", text.MONEY)
     ]));
     items.push(makeItem("overview-relations", "Tổng quan", "Tình cảm và gia đình", [
-        overviewTopicParagraph(palaces, "love", "Khi yêu, bạn", "Phu Thê", text.LOVE),
-        `Với gia đình, nền chung nằm ở Phúc Đức và Phụ Mẫu. ${text.OVERVIEW_TOPIC.family[toneOf(byName(palaces, "Phúc Đức"))]} ${text.RELATED.family["Phụ Mẫu"][toneOf(byName(palaces, "Phụ Mẫu"))]}`
+        overviewTopicParagraph(palaces, "love", "Tình cảm", "Phu Thê", text.LOVE),
+        `Gia đình: ${text.OVERVIEW_TOPIC.family[toneOf(byName(palaces, "Phúc Đức"))]} ${text.RELATED.family["Phụ Mẫu"][toneOf(byName(palaces, "Phụ Mẫu"))]}`
     ]));
     items.push(makeItem("overview-timeline", "Tổng quan", "Dòng thời gian đáng chú ý", [
-        "Dưới đây là vài chặng mười năm đáng để ý nhất, tính theo tuổi mụ. Mỗi chặng cho biết chuyện gì sẽ chiếm tâm trí bạn, chứ không chấm điểm tuổi tốt hay tuổi xấu.",
+        "Các đại hạn đáng chú ý, tính theo tuổi mụ. Mỗi đại hạn kéo dài mười năm và chủ về một mặt của cuộc sống.",
         ...timelineParagraphs(palaces, activeDecadePalaceId)
     ]));
 
     if (hasAnnualScope) {
         items.push(makeItem("overview-period", "Tổng quan", `Điểm đáng chú ý trong năm ${viewYearCanChi}`, [
-            `Năm ${viewYearCanChi} bạn ${nominalAge} tuổi mụ. ${activeDecade ? `Chặng mười năm hiện tại xoay quanh ${text.NOUN[activeDecade.name]}` : "Bạn chưa vào đại hạn đầu tiên"}, còn riêng năm nay ${minorFortune.id === activeDecade?.id ? "tiểu hạn cũng về đúng cung ấy, nên chuyện này càng rõ" : `tiểu hạn kéo sự chú ý về ${text.NOUN[minorFortune.name]}`}.`,
+            `Năm ${viewYearCanChi}, ${nominalAge} tuổi mụ. ${activeDecade ? `Đại hạn ở ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : "Chưa vào đại hạn đầu tiên. "}Tiểu hạn ở ${minorFortune.name}, trong năm có việc về ${text.NOUN[minorFortune.name]}.`,
             yearVerdict(palaces, ["Quan Lộc", "Tài Bạch", "Phu Thê", "Tật Ách"])
         ]));
     }
 
     const lifeStars = majorStars(life);
     const bureau = (0, fortune_1.getElementRelation)(birthElement, bureauElement);
-    items.push(makeItem("life-detail", "Mệnh - Thân", "Mệnh, Thân và cách bạn đi qua lúc khó", [
-        lifeStars.length ? lifeStars.map((star) => text.STRESS[star.id]).join(" ").replace(/(?<=\. )Lúc bị dồn, /gu, "Cũng có khi ") : text.EMPTY_STRESS,
-        text.BODY[body.name] || `Thân đóng ở ${body.name}, nên nửa sau cuộc đời bạn dồn nhiều tâm sức cho ${text.NOUN[body.name]}.`,
-        `Bạn mệnh ${birthElement}, cục ${bureauElement}. ${text.BUREAU[bureau.code] || text.BUREAU.neutral}`
+    items.push(makeItem("life-detail", "Mệnh - Thân", "Mệnh, Thân và Cục", [
+        lifeStars.length ? lifeStars.map((star, index) => (index ? text.STRESS[star.id].replace(/^Gặp khó (thì |vẫn )?/u, `${star.name} thêm nét `) : text.STRESS[star.id])).join(" ") : text.EMPTY_STRESS,
+        text.BODY[body.name] || `Thân cư ${body.name}, hậu vận gắn nhiều với ${text.NOUN[body.name]}.`,
+        `Bản mệnh hành ${birthElement}, Cục hành ${bureauElement}. ${text.BUREAU[bureau.code] || text.BUREAU.neutral}`
     ]));
 
     palaces.forEach((palace) => {
@@ -470,12 +458,12 @@ function buildInterpretations(params) {
     });
 
     items.push(makeItem("career-synthesis", "Sự nghiệp", "Đường nghề nghiệp", topicParagraphs(palaces, "career", "Quan Lộc")));
-    items.push(makeItem("finance-synthesis", "Tài chính", "Cách tiền đến và cách tiền đi", topicParagraphs(palaces, "money", "Tài Bạch")));
-    items.push(makeItem("relationship-synthesis", "Tình cảm", "Bạn trong một mối quan hệ", topicParagraphs(palaces, "love", "Phu Thê")));
-    items.push(makeItem("family-synthesis", "Gia đình - Quan hệ", "Gia đình và những người quanh bạn", topicParagraphs(palaces, "family", "Phúc Đức")));
+    items.push(makeItem("finance-synthesis", "Tài chính", "Tiền bạc và tài sản", topicParagraphs(palaces, "money", "Tài Bạch")));
+    items.push(makeItem("relationship-synthesis", "Tình cảm", "Tình duyên và hôn nhân", topicParagraphs(palaces, "love", "Phu Thê")));
+    items.push(makeItem("family-synthesis", "Gia đình - Quan hệ", "Gia đình, họ hàng và bạn bè", topicParagraphs(palaces, "family", "Phúc Đức")));
     items.push(makeItem("health-synthesis", "Sức khỏe - Nhịp sống", "Sức khỏe và nhịp sống", [
         ...topicParagraphs(palaces, "health", "Tật Ách"),
-        "Tử Vi chỉ nói về khuynh hướng và thói quen, không thay được việc đi khám. Có triệu chứng cụ thể thì ý kiến bác sĩ mới là căn cứ."
+        "Phần này luận theo Tử Vi truyền thống, chỉ để tham khảo, không thay cho chẩn đoán của bác sĩ."
     ]));
 
     if (viewScope === "natal_overview") {
@@ -490,7 +478,7 @@ function buildInterpretations(params) {
     else if (hasAnnualScope) {
         const first = orderedDecades[0];
         items.push(makeItem("decade-before-start", "Đại vận", "Trước đại hạn đầu tiên", [
-            `Tuổi mụ ${nominalAge} chưa vào đại hạn. Đại hạn đầu bắt đầu lúc ${first.decadeStart} tuổi ở cung ${first.name}, nên quãng này nhìn vào cung Mệnh và nếp chăm sóc trong nhà là chính.`,
+            `Tuổi mụ ${nominalAge} chưa vào đại hạn. Đại hạn đầu bắt đầu lúc ${first.decadeStart} tuổi ở cung ${first.name}, trước tuổi đó xem theo cung Mệnh.`,
             decadeStarParagraph(palaces, first, 0)
         ]));
     }
@@ -498,19 +486,19 @@ function buildInterpretations(params) {
     if (hasAnnualScope) {
         if (annualDecade) {
             items.push(makeItem("annual-decade", "Đại vận", `Lưu đại hạn năm ${viewYear}`, [
-                `Trong chặng mười năm, riêng năm ${viewYear} lưu đại hạn dừng ở cung ${annualDecade.name}, đưa chuyện ${text.NOUN[annualDecade.name]} lên trước. ${{ good: "Cung này nền tốt, việc thuộc mảng ấy có thể mạnh dạn hơn.", mixed: "Cung này nửa thuận nửa khó, việc thuộc mảng ấy tiến được nhưng phải sửa vài lần.", hard: "Cung này vốn nhiều chỗ gai, việc thuộc mảng ấy đáng để chuẩn bị kỹ hơn mọi năm." }[toneOf(annualDecade)]}`
+                `Năm ${viewYear}, lưu đại hạn ở cung ${annualDecade.name}, trong năm có việc về ${text.NOUN[annualDecade.name]}. ${{ good: "Cung này tốt, việc dễ thành.", mixed: "Cung này trung bình, việc được nhưng tốn công.", hard: "Cung này xấu, nên cẩn thận và tính kỹ trước khi làm." }[toneOf(annualDecade)]}`
             ]));
         }
         items.push(makeItem("minor-fortune", "Tiểu vận", `Tiểu hạn năm ${viewYear}`, [
             text.YEAR_PALACE[minorFortune.name],
-            `${movingSentence(minorFortune.annualStars || [], `Trong năm ${viewYear}`) || `Không có sao lưu mạnh nào rơi vào cung này trong năm ${viewYear}, chuyện đến từ từ chứ ít bất ngờ.`} ${decadeMinorSentence(minorFortune, "Về nền")}`
+            `${movingSentence(minorFortune.annualStars || [], "Xét sao lưu của năm.") || `Năm ${viewYear} không có sao lưu quan trọng tại cung này.`} ${decadeMinorSentence(minorFortune, "Xét sao gốc của cung.")}`
         ]));
         items.push(makeItem("annual-moving-stars", "Tiểu vận", "Sao lưu của năm rơi vào đâu", annualHighlights(palaces)));
 
         const annualTopic = `Vận hạn ${viewYear}`;
         const focusIds = [activeDecadePalaceId, annualDecadePalaceId, minorFortunePalaceId, yearBranchPalaceId];
         items.push(makeItem("year-synthesis", annualTopic, `Tổng hợp vận hạn năm ${viewYearCanChi}`, [
-            `Năm ${viewYearCanChi} có ${unique([activeDecade, minorFortune, yearBranchPalace].map((palace) => palace?.id)).length} chuyện chính. ${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name} là nền chung. ` : ""}Tiểu hạn ở ${minorFortune.name} cho biết việc của riêng năm nay là ${text.NOUN[minorFortune.name]}. Lưu Thái Tuế đến cung ${yearBranchPalace.name}, nên với ${text.NOUN[yearBranchPalace.name]}, lời nói và giấy tờ cần cẩn thận hơn.`,
+            `${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : ""}Tiểu hạn ở ${minorFortune.name}, chủ về ${text.NOUN[minorFortune.name]}. Lưu Thái Tuế ở ${yearBranchPalace.name}, chú ý lời nói và giấy tờ liên quan đến ${text.NOUN[yearBranchPalace.name]}.`,
             (0, patterns_1.buildActivationParagraph)(palaces, focusIds, `Năm ${viewYear}`)
         ]));
         const annualSubjects = [["year-career", "Công việc", "Quan Lộc"], ["year-finance", "Tiền bạc", "Tài Bạch"], ["year-relationship", "Tình cảm", "Phu Thê"], ["year-health", "Sức khỏe", "Tật Ách"]];
@@ -519,7 +507,7 @@ function buildInterpretations(params) {
             items.push(makeItem(id, annualTopic, `${title} năm ${viewYear}`, [annualFoundation(palaces, primary), annualMovement(primary)]));
         });
         items.push(makeItem("year-conclusion", annualTopic, `Nhìn lại năm ${viewYear}`, [
-            `Gom lại, năm ${viewYear} của bạn xoay quanh ${text.NOUN[minorFortune.name]}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]))} Vận năm chỉ là thời tiết: trời mưa thì vẫn đi được, chỉ là nên biết trước để mang ô.`
+            `Năm ${viewYear} tiểu hạn ở ${minorFortune.name}, việc chính là ${text.NOUN[minorFortune.name]}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]))}`
         ]));
     }
 

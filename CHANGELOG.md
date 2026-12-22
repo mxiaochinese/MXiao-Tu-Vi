@@ -3,7 +3,7 @@
 ## Viết lại lời luận Tử Vi
 
 - Thay cách ráp cụm danh từ bằng kho câu viết sẵn trọn vẹn: 14 chính tinh ở từng cung, cung vô chính diệu mượn sao đối cung, Tứ Hóa và các cặp phụ tinh theo cung, đại hạn, tiểu hạn, bốn mặt của vận năm và từng tháng.
-- Xưng "bạn" thống nhất với Bản đồ sao và Thần số học; mỗi mục có nhận định rõ thuận, khó hay đan xen.
+- Dùng giọng thầy xem tử vi: câu ngắn, nói thẳng, không văn vẻ; mỗi mục có nhận định rõ tốt, xấu hay trung bình.
 - Tổng quan chỉ ra cung thuận nhất và cung phải để tâm nhất của từng lá số.
 - Tạm tắt phần chân dung do máy chủ tổng hợp ở Tử Vi vì văn phong không khớp lời luận mới.
 - Không đổi công thức an sao, Đại hạn, Tiểu hạn hay sao lưu.

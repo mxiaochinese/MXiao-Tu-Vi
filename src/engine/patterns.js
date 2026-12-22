@@ -168,11 +168,11 @@ function buildAdjacentParagraphs(palaces, targetId) {
 function buildActivationParagraph(palaces, focusIds, label) {
     const network = analyzeActivationNetwork(palaces, focusIds);
     if (!network.uniqueIds.length)
-        return `${label} chưa có cung nào nổi lên riêng, nên nhìn vào nền lá số gốc là chính.`;
+        return `${label} chưa đủ mốc vận hạn, xem theo lá số gốc.`;
     if (network.exact.length)
-        return `${label}, nhiều mốc vận hạn cùng dồn về ${formatList(network.exact.map((item) => `cung ${item.palace.name}`))}. Chuyện ở đó khó tránh mặt, xử lý xong thì các mặt khác nhẹ theo.`;
+        return `${label}, đại hạn, tiểu hạn và lưu niên cùng gặp nhau ở ${formatList(network.exact.map((item) => `cung ${item.palace.name}`))}. Việc thuộc cung này là quan trọng nhất trong năm.`;
     const [linked] = [...network.relations.opposite, ...network.relations.triad];
     if (linked)
-        return `${label}, ${linked.a.name} và ${linked.b.name} kéo nhau: động vào chuyện bên này thì bên kia đổi theo. Quyết việc gì liên quan tới một trong hai cung, nhìn luôn sang cung còn lại sẽ đỡ bất ngờ.`;
-    return `${label}, các mốc vận hạn nằm rải ra nhiều cung. Sẽ không có một biến cố lớn chi phối cả năm, mà là nhiều việc vừa vừa đến lần lượt.`;
+        return `${label}, cung ${linked.a.name} và cung ${linked.b.name} ${network.relations.opposite.length ? "xung chiếu" : "tam hợp"} với nhau. Việc ở cung này ảnh hưởng đến cung kia, nên xét cả hai khi quyết định.`;
+    return `${label}, các vận nằm ở nhiều cung khác nhau. Trong năm có nhiều việc nhỏ, không có việc nào chi phối cả năm.`;
 }
