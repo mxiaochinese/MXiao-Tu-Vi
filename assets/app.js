@@ -555,8 +555,11 @@
     renderPdfOptions();
   }
 
+  // Phần Tổng quan đã có chân dung viết riêng cho từng lá số, nên tạm không gọi bản tổng hợp từ máy chủ.
+  const USE_SERVER_PORTRAIT = false;
+
   async function synthesizeOverview(chart) {
-    if (!S || !chart) return;
+    if (!USE_SERVER_PORTRAIT || !S || !chart) return;
     const input = S.tuviInput(chart);
     if (!input.evidence.length) return;
     const profile = await S.requestWholePerson(input);

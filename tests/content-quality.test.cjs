@@ -99,4 +99,22 @@ const topics = ['Sự nghiệp', 'Tài chính', 'Tình cảm', 'Gia đình - Qua
 const topicOpenings = topics.map((topic) => sentenceKey(chart.interpretations.find((item) => item.topic === topic).paragraphs[0]).split(' ').slice(0, 9).join(' '));
 assert.equal(new Set(topicOpenings).size, topics.length, 'Các chuyên đề không được dùng cùng một câu mở đầu');
 
+// Quét nhiều lá số để bắt câu ráp lỗi và khuôn văn cũ quay lại.
+const assembled = /undefined|null|NaN|[{}$]|\.\.|,,|\s[,.;]|\s{2}/u;
+const stiff = ['ở trạng thái', 'phần phải xử lý', 'khả năng làm kết luận thay đổi rõ nhất', 'yếu tố giải thích nhận định này', 'ở người này', 'khiến người này', 'đáng chú ý nằm ở'];
+let scanned = 0;
+for (let index = 0; index < 60; index += 1) {
+  const birth = { ...normalizedBirth(), hourBranch: 1 + (index * 5) % 12 };
+  const [year, month, day] = [1950 + index, 1 + (index * 5) % 12, 1 + (index * 7) % 28];
+  const lunar = calendar.solarToLunar(day, month, year, 7);
+  Object.assign(birth, { solar: { year, month, day }, originalSolar: { year, month, day }, lunar, yearStem: core.getYearStem(lunar.year), yearBranch: core.getYearBranch(lunar.year), yearCanChi: core.getYearCanChi(lunar.year) });
+  const sample = engine.buildTuviChart({ fullName: 'Quét văn phong', gender: index % 2 ? 'male' : 'female', calendarType: 'solar', lunarLeap: false, timezone: 'Asia/Ho_Chi_Minh', viewScope: index % 3 ? 'yearly' : 'natal_overview', ...(index % 3 ? { viewYear: 2026 } : {}), timePrecision: 'branch', birthHourBranch: birth.hourBranch, calculationProfileId: 'VN_TAN_BIEN_1956' }, birth);
+  for (const paragraph of sample.interpretations.flatMap((item) => item.paragraphs)) {
+    scanned += 1;
+    assert.doesNotMatch(paragraph, assembled, `Câu ráp lỗi: ${paragraph}`);
+    for (const phrase of stiff) assert.ok(!paragraph.includes(phrase), `Khuôn văn cũ quay lại (${phrase}): ${paragraph}`);
+  }
+}
+assert.ok(scanned > 3000);
+
 console.log(`Content quality regression passed: ${paragraphs.length} paragraphs for Vũ Minh Hiếu`);

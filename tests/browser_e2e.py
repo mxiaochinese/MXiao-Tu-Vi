@@ -307,7 +307,7 @@ try:
         assert 'Vũ Minh Hiếu' in regression_text
         assert '20/10/2001' in regression_text
         assert 'Đại hạn 24-33 tuổi' in regression_text
-        assert 'cam kết, hợp tác lâu dài' in regression_text
+        assert 'yêu, cưới, chung sống hoặc hợp tác lâu dài' in ' '.join(regression_text.split())
         assert 'Tagged:' in regression_info_text and 'yes' in regression_info_text.lower()
         assert regression_data.count(b'/Subtype /Image') >= 1
         assert b'/StructTreeRoot' in regression_data

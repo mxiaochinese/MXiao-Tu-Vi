@@ -165,27 +165,14 @@ function buildAdjacentParagraphs(palaces, targetId) {
     });
 }
 
-function pairLabels(pairs, limit = 3) {
-    return pairs.slice(0, limit).map((pair) => `${pair.a.name} ở ${pair.a.branch} với ${pair.b.name} ở ${pair.b.branch}`);
-}
-
 function buildActivationParagraph(palaces, focusIds, label) {
     const network = analyzeActivationNetwork(palaces, focusIds);
     if (!network.uniqueIds.length)
-        return `${label} chưa có đủ vị trí để xác định lĩnh vực nào đáng chú ý hơn. Phần vận hạn vì thế chủ yếu dựa vào đặc điểm gốc của lá số.`;
-    const clauses = [];
+        return `${label} chưa có cung nào nổi lên riêng, nên nhìn vào nền lá số gốc là chính.`;
     if (network.exact.length)
-        clauses.push(`có nhiều mốc cùng đi vào ${formatList(network.exact.map((item) => `${item.palace.name} ở ${item.palace.branch}`))}`);
-    if (network.relations.triad.length)
-        clauses.push(`các cặp tam hợp đáng chú ý gồm ${formatList(pairLabels(network.relations.triad))}`);
-    if (network.relations.opposite.length)
-        clauses.push(`các cặp xung chiếu gồm ${formatList(pairLabels(network.relations.opposite))}`);
-    if (network.relations.adjacent.length)
-        clauses.push(`các cung kề nhau gồm ${formatList(pairLabels(network.relations.adjacent))}`);
-    let conclusion = `Các mốc phân bố tương đối rời, nên diễn biến có thể xuất hiện ở nhiều lĩnh vực thay vì tập trung vào một việc duy nhất.`;
-    if (network.structure === "linked")
-        conclusion = `Các cung có liên hệ nhưng chưa cùng quy tụ vào một vị trí. Một thay đổi có thể kéo theo cung tam hợp, xung chiếu hoặc cung kề, song mức độ còn tùy thời điểm.`;
-    if (network.structure === "concentrated")
-        conclusion = `Nhiều mốc cùng tập trung vào một số cung. Chủ đề của các cung đó dễ xuất hiện rõ và có thể kéo theo những lĩnh vực liên quan qua tam hợp hoặc xung chiếu.`;
-    return `${label} ${clauses.length ? clauses.join("; ") : "phân bố trên các cung chưa tạo thành quan hệ trực tiếp"}. ${conclusion}`;
+        return `${label}, nhiều mốc vận hạn cùng dồn về ${formatList(network.exact.map((item) => `cung ${item.palace.name}`))}. Chuyện ở đó khó tránh mặt, xử lý xong thì các mặt khác nhẹ theo.`;
+    const [linked] = [...network.relations.opposite, ...network.relations.triad];
+    if (linked)
+        return `${label}, ${linked.a.name} và ${linked.b.name} kéo nhau: động vào chuyện bên này thì bên kia đổi theo. Quyết việc gì liên quan tới một trong hai cung, nhìn luôn sang cung còn lại sẽ đỡ bất ngờ.`;
+    return `${label}, các mốc vận hạn nằm rải ra nhiều cung. Sẽ không có một biến cố lớn chi phối cả năm, mà là nhiều việc vừa vừa đến lần lượt.`;
 }
