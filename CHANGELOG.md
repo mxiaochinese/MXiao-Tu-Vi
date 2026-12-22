@@ -4,6 +4,9 @@
 
 - Thay cách ráp cụm danh từ bằng kho câu viết sẵn trọn vẹn: 14 chính tinh ở từng cung, cung vô chính diệu mượn sao đối cung, Tứ Hóa và các cặp phụ tinh theo cung, đại hạn, tiểu hạn, bốn mặt của vận năm và từng tháng.
 - Dùng giọng thầy xem tử vi: câu ngắn, nói thẳng, không văn vẻ; mỗi mục có nhận định rõ tốt, xấu hay trung bình.
+- Luận theo tổ hợp: 24 cặp chính tinh đồng cung, 20 tổ hợp phụ tinh và Tứ Hóa, sao lưu gặp sao gốc, câu kết khi sao tốt và sao xấu trái chiều.
+- Vận năm và vận tháng có lời riêng cho người dưới 18 tuổi mụ và từ 70 tuổi mụ.
+- Thêm `tests/combinations.test.cjs` quét 1.500 lá số, đủ 468 trường hợp chính tinh theo cung.
 - Tổng quan chỉ ra cung thuận nhất và cung phải để tâm nhất của từng lá số.
 - Tạm tắt phần chân dung do máy chủ tổng hợp ở Tử Vi vì văn phong không khớp lời luận mới.
 - Không đổi công thức an sao, Đại hạn, Tiểu hạn hay sao lưu.

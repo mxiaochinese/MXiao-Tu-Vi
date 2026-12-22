@@ -1640,10 +1640,113 @@ exports.YEAR_TOPIC = {
 };
 exports.YEAR_HIT = { "Lưu Lộc Tồn": "Lưu Lộc Tồn ở cung {p}, có lộc về {n}.", "Lưu Hóa Lộc": "Lưu Hóa Lộc ở {p}, thêm cơ hội về {n}.", "Lưu Hóa Quyền": "Lưu Hóa Quyền ở {p}, thêm quyền và trách nhiệm về {n}.", "Lưu Hóa Khoa": "Lưu Hóa Khoa ở {p}, có tiếng tốt, có người giúp về {n}.", "Lưu Hóa Kỵ": "Lưu Hóa Kỵ ở {p}, dễ trắc trở về {n}.", "Lưu Thiên Mã": "Lưu Thiên Mã ở {p}, có thay đổi, di chuyển liên quan đến {n}.", "Lưu Kình Dương": "Lưu Kình Dương ở {p}, dễ xung đột về {n}.", "Lưu Đà La": "Lưu Đà La ở {p}, việc chậm trễ về {n}." };
 exports.YEAR_NATURE = {
-    "Quan Lộc": { good: "Cung gốc tốt, năm xấu cũng không ảnh hưởng nhiều đến công việc.", mixed: "Cung gốc trung bình, công việc tốt xấu theo vận từng năm.", hard: "Cung gốc yếu, gặp năm xấu thì công việc vất vả hơn." },
+    "Quan Lộc": { good: "Cung gốc tốt, gặp năm xấu cũng không ảnh hưởng nhiều.", mixed: "Cung gốc trung bình, tốt xấu theo vận từng năm.", hard: "Cung gốc yếu, gặp năm xấu thì vất vả hơn." },
     "Tài Bạch": { good: "Cung gốc tốt, tiền bạc có nền vững.", mixed: "Cung gốc trung bình, tiền bạc lên xuống theo từng năm.", hard: "Cung gốc yếu, năm nào cũng nên giữ khoản dự phòng." },
     "Phu Thê": { good: "Cung gốc tốt, có bất hòa cũng dễ qua.", mixed: "Cung gốc trung bình, tình cảm thay đổi theo từng năm.", hard: "Cung gốc yếu, gặp năm xấu dễ mâu thuẫn." },
     "Tật Ách": { good: "Cung gốc tốt, ít lo bệnh nặng.", mixed: "Cung gốc trung bình, cần giữ sinh hoạt điều độ.", hard: "Cung gốc yếu, gặp năm xấu dễ đau ốm." }
+};
+
+// Hai chính tinh đồng cung: self dùng cho Mệnh, work cho Quan Lộc, Tài Bạch, Điền Trạch, people cho các cung chỉ người thân, bạn bè.
+exports.MAJOR_PAIR = {
+    "thien-phu+tu-vi": { self: "Tử Phủ đồng cung, vừa có uy vừa biết giữ của, hợp làm người đứng đầu. Dễ tự mãn và ngại thay đổi.", work: "Tử Phủ đồng cung, có quyền và có của, hợp cơ quan lớn hoặc quản lý tài sản.", people: "Tử Phủ đồng cung, người thân có địa vị, giúp được mình nhưng hay áp đặt." },
+    "tham-lang+tu-vi": { self: "Tử Tham đồng cung, tài hoa, khéo giao thiệp nhưng ham vui. Có kỷ luật thì mới thành việc lớn.", work: "Tử Tham đồng cung, tiến nhờ quan hệ và tài ngoại giao, cần tránh chạy theo hình thức.", people: "Tử Tham đồng cung, quan hệ sôi nổi, nhiều người vây quanh, khó giữ được lâu." },
+    "thien-tuong+tu-vi": { self: "Tử Tướng đồng cung, có uy, có tình nghĩa nhưng bướng. Không thích bị người khác sai bảo.", work: "Tử Tướng đồng cung, làm quản lý tốt, được cấp dưới nể. Hay bất đồng với cấp trên.", people: "Tử Tướng đồng cung, người thân có tự trọng, giúp nhau lúc khó nhưng ít chịu nhường." },
+    "that-sat+tu-vi": { self: "Tử Sát đồng cung, quyết đoán, nhiều tham vọng, dám làm lớn. Dễ độc đoán, cần nghe thêm người khác.", work: "Tử Sát đồng cung, có quyền lực, lập nghiệp nhanh. Thành công đi kèm áp lực lớn.", people: "Tử Sát đồng cung, ai cũng muốn quyết nên hay va chạm, phân rõ việc thì yên." },
+    "pha-quan+tu-vi": { self: "Tử Phá đồng cung, thích đổi mới, không chịu theo lối cũ. Đời nhiều thay đổi, phải tự gây dựng.", work: "Tử Phá đồng cung, hợp mở cái mới, cải tổ việc cũ. Tiền và chức đều có lúc lên lúc xuống.", people: "Tử Phá đồng cung, quan hệ có hợp có tan, người thân cá tính mạnh." },
+    "liem-trinh+thien-phu": { self: "Liêm Phủ đồng cung, bề ngoài cứng, bên trong cẩn thận. Làm việc chắc chắn, giữ được của.", work: "Liêm Phủ đồng cung, công việc ổn định, tiền vào chậm nhưng bền.", people: "Liêm Phủ đồng cung, quan hệ có nguyên tắc, ít lời nhưng giúp thật." },
+    "liem-trinh+tham-lang": { self: "Liêm Tham đồng cung, nhiều ham muốn, dễ bị lôi kéo. Tuổi trẻ lận đận, giữ mình nghiêm thì khá.", work: "Liêm Tham đồng cung, công việc và tiền bạc nhiều trắc trở, cần tránh việc sai quy định.", people: "Liêm Tham đồng cung, quan hệ dễ rắc rối, giận hờn, tình cảm phải rõ ràng." },
+    "liem-trinh+thien-tuong": { self: "Liêm Tướng đồng cung, nghiêm túc, trung thành, biết giữ khuôn phép. Hơi cứng và hay để bụng.", work: "Liêm Tướng đồng cung, hợp việc hành chính, pháp lý, kỹ thuật, lên dần theo năm.", people: "Liêm Tướng đồng cung, đối với nhau có trách nhiệm, giận thì im lặng lâu." },
+    "liem-trinh+that-sat": { self: "Liêm Sát đồng cung, gan dạ, chịu khổ được, lập nghiệp bằng sức mình. Tính nóng, dễ gây xung đột.", work: "Liêm Sát đồng cung, thành công nhờ cạnh tranh và chịu khó, phải đề phòng tranh chấp.", people: "Liêm Sát đồng cung, tính nhau đều cứng, ở gần hay xung khắc, ở xa thì tốt hơn." },
+    "liem-trinh+pha-quan": { self: "Liêm Phá đồng cung, ngang tàng, dám bỏ cái cũ. Tuổi trẻ nhiều vấp váp, về sau mới vững.", work: "Liêm Phá đồng cung, đổi nghề, đổi hướng nhiều lần, hợp việc khó người khác ngại làm.", people: "Liêm Phá đồng cung, quan hệ khó bền, có lúc cắt đứt rồi mới nối lại." },
+    "thien-phu+vu-khuc": { self: "Vũ Phủ đồng cung, giỏi tiền bạc, chắc chắn, có số giàu. Hơi khô khan và tính toán.", work: "Vũ Phủ đồng cung, là thế tốt về tiền bạc, kiếm được và giữ được.", people: "Vũ Phủ đồng cung, người thân khá giả, giúp nhau bằng việc thực tế." },
+    "tham-lang+vu-khuc": { self: "Vũ Tham đồng cung, tham vọng lớn, chịu làm. Tuổi trẻ chưa thành, sau ba mươi tuổi mới phát.", work: "Vũ Tham đồng cung, tiền đến muộn mà nhiều, sau ba mươi tuổi kinh doanh có lợi.", people: "Vũ Tham đồng cung, quan hệ gắn với lợi ích, tiền bạc cần nói rõ." },
+    "thien-tuong+vu-khuc": { self: "Vũ Tướng đồng cung, thực tế mà biết điều, có người giúp. Đời ít thiếu thốn.", work: "Vũ Tướng đồng cung, làm ăn có người hỗ trợ, thu nhập ổn định.", people: "Vũ Tướng đồng cung, người thân đứng đắn, có việc thì giúp nhau được." },
+    "that-sat+vu-khuc": { self: "Vũ Sát đồng cung, cứng rắn, quyết liệt, ít nhượng bộ. Lập thân vất vả nhưng tự làm nên.", work: "Vũ Sát đồng cung, kiếm tiền bằng sức và gan, tránh tranh chấp tiền bạc.", people: "Vũ Sát đồng cung, dễ mâu thuẫn vì tiền, nên phân minh từ đầu." },
+    "pha-quan+vu-khuc": { self: "Vũ Phá đồng cung, làm nhiều nhưng tiêu cũng nhiều, thích tự làm chủ. Phải rời quê hoặc rời nghề cũ mới khá.", work: "Vũ Phá đồng cung, tiền khó tụ, có lần phá sản vốn cũ rồi mới gây lại.", people: "Vũ Phá đồng cung, tình cảm và tiền bạc đều hay thay đổi, khó nhờ cậy lâu dài." },
+    "thai-am+thai-duong": { self: "Nhật Nguyệt đồng cung, lúc sôi nổi lúc trầm lặng, tính thay đổi trong ngày. Có tài nhưng hay phân vân.", work: "Nhật Nguyệt đồng cung, việc và tiền lúc nhiều lúc ít, làm hai nghề cùng lúc cũng được.", people: "Nhật Nguyệt đồng cung, tình cảm khi gần khi xa, cần kiên nhẫn với nhau." },
+    "cu-mon+thai-duong": { self: "Cự Nhật đồng cung, nói năng có sức thuyết phục, thích tranh luận. Có danh nhờ tài ăn nói.", work: "Cự Nhật đồng cung, hợp giảng dạy, luật, truyền thông, có danh trước, có tiền sau.", people: "Cự Nhật đồng cung, thương nhau nhưng hay to tiếng, nói xong rồi thôi." },
+    "thai-duong+thien-luong": { self: "Dương Lương đồng cung, ngay thẳng, thích giúp đời, có danh tiếng. Ít coi trọng tiền bạc.", work: "Dương Lương đồng cung, hợp giáo dục, y dược, việc công, danh nhiều hơn lợi.", people: "Dương Lương đồng cung, người thân tốt bụng, che chở nhau, hay dạy bảo." },
+    "thai-am+thien-co": { self: "Cơ Nguyệt đồng cung, thông minh, nhạy cảm, khéo tính. Hay lo và dễ đổi ý.", work: "Cơ Nguyệt đồng cung, hợp việc trí óc, thiết kế, kế toán, hay đi lại hoặc đổi chỗ làm.", people: "Cơ Nguyệt đồng cung, quan tâm nhau tinh tế nhưng hay đoán ý, dễ hiểu lầm." },
+    "cu-mon+thien-co": { self: "Cơ Cự đồng cung, đầu óc sắc bén, giỏi nghiên cứu, hay tranh luận. Tay trắng làm nên, đừng tự phá thành quả.", work: "Cơ Cự đồng cung, hợp nghiên cứu, kỹ thuật, phân tích, phải đổi vài lần mới định được nghề.", people: "Cơ Cự đồng cung, hay cãi lý với nhau, ít người chịu nhận sai." },
+    "thien-co+thien-luong": { self: "Cơ Lương đồng cung, có mưu trí và lòng tốt, hợp làm cố vấn. Nói hay, cần làm nhiều hơn.", work: "Cơ Lương đồng cung, hợp tư vấn, giáo dục, y dược, không hợp tranh giành quyền lực.", people: "Cơ Lương đồng cung, người thân có hiểu biết, cho lời khuyên tốt." },
+    "thai-am+thien-dong": { self: "Đồng Âm đồng cung, hiền, tình cảm, có duyên. Sống theo cảm xúc, cần cứng rắn hơn.", work: "Đồng Âm đồng cung, hợp dịch vụ, nghệ thuật, chăm sóc, tiền tăng dần theo tuổi.", people: "Đồng Âm đồng cung, tình cảm êm đềm, chiều nhau, hay tủi thân." },
+    "cu-mon+thien-dong": { self: "Đồng Cự đồng cung, ngoài vui trong buồn, có chuyện ít nói ra. Dễ bị hiểu lầm.", work: "Đồng Cự đồng cung, công việc và tiền bạc hay vướng thị phi, đi chậm thì chắc.", people: "Đồng Cự đồng cung, giận nhau vì chuyện nhỏ, để lâu thì thành xa cách." },
+    "thien-dong+thien-luong": { self: "Đồng Lương đồng cung, hiền hậu, thích giúp người, đời ít sóng gió. Thiếu ý chí tranh đua.", work: "Đồng Lương đồng cung, hợp y tế, giáo dục, công tác xã hội, ổn định hơn là giàu nhanh.", people: "Đồng Lương đồng cung, người thân tốt tính, giúp đỡ nhau lâu dài." }
+};
+
+// Tổ hợp phụ tinh trong cùng một cung. Mỗi phần tử của all là một nhóm, chỉ cần có một sao trong nhóm. Xếp theo độ ưu tiên.
+exports.STAR_COMBO = [
+    { all: [["Hóa Lộc"], ["Hóa Kỵ"]], self: "Lộc Kỵ đồng cung, được rồi lại mất, vui buồn đi liền nhau.", work: "Lộc Kỵ đồng cung, có tiền vào nhưng cũng có khoản kẹt, đừng tính là lãi khi chưa cầm tiền.", people: "Lộc Kỵ đồng cung, có giúp nhau nhưng cũng dễ giận nhau vì quyền lợi." },
+    { all: [["Lộc Tồn", "Hóa Lộc"], ["Địa Không", "Địa Kiếp"]], self: "{a} gặp {b}, của đến tay dễ hao, không nên dựa vào may mắn.", work: "{a} gặp {b}, kiếm được mà khó giữ, nên đổi thành tài sản chắc chắn.", people: "{a} gặp {b}, giúp nhau tiền bạc thì dễ mất cả tiền lẫn tình." },
+    { all: [["tham-lang"], ["Hỏa Tinh", "Linh Tinh"]], self: "Tham Lang gặp {b}, có lúc phát bất ngờ, phải biết dừng.", work: "Tham Lang gặp {b}, có vận phát nhanh, phát rồi phải giữ ngay.", people: "Tham Lang gặp {b}, thân nhanh mà giận cũng nhanh." },
+    { all: [["cu-mon"], ["Hóa Kỵ"]], self: "Cự Môn gặp Hóa Kỵ, dễ mang tiếng vì lời nói, nên nói ít.", work: "Cự Môn gặp Hóa Kỵ, dễ vướng tranh cãi, giấy tờ phải rõ ràng.", people: "Cự Môn gặp Hóa Kỵ, lời nói gây tổn thương, giận nhau lâu." },
+    { all: [["liem-trinh"], ["Hóa Kỵ", "Thiên Hình"]], self: "Liêm Trinh gặp {b}, phải tránh việc trái quy định.", work: "Liêm Trinh gặp {b}, công việc và tiền bạc cần đúng luật, đủ giấy tờ.", people: "Liêm Trinh gặp {b}, bất hòa dễ thành kiện cáo hoặc đoạn tuyệt." },
+    { all: [["Văn Xương", "Văn Khúc"], ["Hóa Kỵ"]], self: "{a} gặp Hóa Kỵ, học được nhưng thi cử, giấy tờ hay trục trặc.", work: "{a} gặp Hóa Kỵ, hợp đồng dễ sai sót, cần đọc kỹ trước khi ký.", people: "{a} gặp Hóa Kỵ, hứa hẹn với nhau hay không thành." },
+    { all: [["Thiên Mã"], ["Địa Không", "Địa Kiếp"]], self: "Thiên Mã gặp {b}, đi nhiều mà ít kết quả.", work: "Thiên Mã gặp {b}, chạy nhiều nơi nhưng thu về không tương xứng.", people: "Thiên Mã gặp {b}, hay phải xa nhau, hẹn ước dễ lỡ." },
+    { all: [["Lộc Tồn", "Hóa Lộc"], ["Thiên Mã"]], self: "Lộc Mã giao trì, đi xa thì khá, càng năng động càng có lộc.", work: "Lộc Mã giao trì, tiền đến từ việc đi lại, buôn bán hoặc làm ăn xa.", people: "Lộc Mã giao trì, người thân ở xa lại giúp được nhiều." },
+    { all: [["Hóa Quyền"], ["Hóa Kỵ"]], self: "Quyền Kỵ đồng cung, muốn nắm quyền nhưng hay bị chống đối.", work: "Quyền Kỵ đồng cung, có chức thì có người ganh, quyết việc phải có lý lẽ.", people: "Quyền Kỵ đồng cung, tranh nhau quyền quyết định nên sinh bất hòa." },
+    { all: [["Hóa Khoa"], ["Hóa Kỵ"]], self: "Khoa Kỵ đồng cung, có lúc mang tiếng oan nhưng rồi được minh oan.", work: "Khoa Kỵ đồng cung, gặp trục trặc nhưng có người gỡ giúp.", people: "Khoa Kỵ đồng cung, có hiểu lầm nhưng nói ra thì hết." },
+    { all: [["Hóa Lộc"], ["Hóa Quyền"]], self: "Lộc Quyền đồng cung, vừa có của vừa có quyền, là thế tốt.", work: "Lộc Quyền đồng cung, chức vụ và tiền bạc cùng lên.", people: "Lộc Quyền đồng cung, người thân có thế lực và chịu giúp." },
+    { all: [["Hóa Lộc"], ["Hóa Khoa"]], self: "Lộc Khoa đồng cung, có của và có tiếng tốt.", work: "Lộc Khoa đồng cung, kiếm tiền nhờ danh tiếng, chuyên môn.", people: "Lộc Khoa đồng cung, người thân có học, đối xử với nhau tử tế." },
+    { all: [["Hóa Quyền"], ["Hóa Khoa"]], self: "Quyền Khoa đồng cung, có thực quyền và được nể trọng.", work: "Quyền Khoa đồng cung, lên chức nhờ năng lực thật.", people: "Quyền Khoa đồng cung, người thân giỏi, nói thì có người nghe." },
+    { all: [["Hóa Kỵ"], ["Địa Không", "Địa Kiếp"]], self: "Hóa Kỵ gặp {b}, xui đến dồn dập, lúc đó nên đứng yên.", work: "Hóa Kỵ gặp {b}, dễ mất trắng nếu làm liều.", people: "Hóa Kỵ gặp {b}, dễ mất lòng tin, khó hàn gắn." },
+    { all: [["that-sat"], ["Kình Dương", "Đà La"]], self: "Thất Sát gặp {b}, hung tính tăng, phải bớt nóng.", work: "Thất Sát gặp {b}, cạnh tranh gay gắt, dễ đổ vỡ giữa chừng.", people: "Thất Sát gặp {b}, xung khắc nặng, nên giữ khoảng cách." },
+    { all: [["Kình Dương", "Đà La"], ["Hỏa Tinh", "Linh Tinh"]], self: "{a} gặp {b}, dễ nóng giận sinh chuyện.", work: "{a} gặp {b}, việc gấp mà lại vướng, dễ làm hỏng.", people: "{a} gặp {b}, cãi nhau to, khó nhường nhau." },
+    { all: [["Tả Phù", "Hữu Bật"], ["Địa Không", "Địa Kiếp", "Kình Dương", "Đà La", "Hóa Kỵ"]], self: "{a} gặp {b}, người giúp có mà người hại cũng có.", work: "{a} gặp {b}, có cộng sự nhưng phải chọn kỹ.", people: "{a} gặp {b}, trong số người thân có người tốt, có người lợi dụng." },
+    { all: [["Văn Xương", "Văn Khúc"], ["Hóa Khoa"]], self: "{a} gặp Hóa Khoa, học hành thi cử rất thuận.", work: "{a} gặp Hóa Khoa, thành danh nhờ bằng cấp, chuyên môn.", people: "{a} gặp Hóa Khoa, người thân học giỏi, có tiếng." },
+    { all: [["Đào Hoa", "Hồng Loan"], ["Thiên Riêu"]], only: ["Mệnh", "Phúc Đức", "Phu Thê", "Nô Bộc"], self: "{a} gặp Thiên Riêu, nhiều duyên nhưng dễ vướng tình cảm phức tạp.", work: "", people: "{a} gặp Thiên Riêu, dễ có người thứ ba, cần rõ ràng." },
+    { all: [["Thiên Khôi", "Thiên Việt"], ["Địa Không", "Địa Kiếp"]], self: "{a} gặp {b}, quý nhân có nhưng giúp không trọn.", work: "{a} gặp {b}, được hứa giúp mà hay lỡ.", people: "{a} gặp {b}, người muốn giúp lại không đủ sức." }
+];
+
+// Câu kết khi tốt xấu trong cung trái chiều nhau: {m} chính tinh, {s} sao tốt, {c} sao xấu, {n} việc của cung (AREA).
+exports.CONFLICT = {
+    saved: ["{m} ở đây vốn kém, nhờ {s} nâng đỡ nên {n} vẫn khá.", "Có {s} hóa giải cho {m}, tính chung {n} tốt nhiều hơn xấu.", "{m} gây khó lúc đầu, có {s} nên {n} về sau thuận."],
+    spoiled: ["{m} tốt nhưng gặp {c}, {n} giảm tốt.", "Vì {c}, cái tốt của {m} về {n} chỉ còn một nửa.", "{m} vẫn giữ được nền, nhưng {c} làm {n} hay trục trặc."],
+    crowded: ["Cung này vừa có {s} vừa gặp {c}, {n} khi thuận khi trở ngại.", "Sao tốt là {s}, sao xấu là {c}, về {n} được mất ngang nhau.", "Có {s} đỡ, có {c} cản, {n} phải qua trắc trở mới thành."]
+};
+
+// Vận năm của người dưới 18 tuổi mụ và từ 70 tuổi mụ, khi chuyện nghề nghiệp, cưới hỏi không còn hợp.
+exports.YEAR_TOPIC_YOUNG = {
+    "Quan Lộc": { good: "Tuổi này Quan Lộc xem về học hành. Năm nay học tiến bộ, thi cử thuận, được thầy cô quý.", hard: "Tuổi này Quan Lộc xem về học hành. Năm nay học hay mất tập trung, kết quả thất thường, cần người kèm.", mixed: "Tuổi này Quan Lộc xem về học hành. Năm nay học có tiến bộ nhưng áp lực, môn được môn không.", quiet: "Tuổi này Quan Lộc xem về học hành. Năm nay không có sao lưu, việc học giữ mức như năm trước." },
+    "Tài Bạch": { good: "Tuổi này tiền bạc do cha mẹ lo. Năm nay gia đình chi tiêu thoải mái, có quà, có thưởng.", hard: "Tuổi này tiền bạc do cha mẹ lo. Năm nay hay làm mất đồ, gia đình tốn thêm khoản cho con.", mixed: "Tuổi này tiền bạc do cha mẹ lo. Năm nay gia đình có thêm khoản chi cho học hành.", quiet: "Tuổi này tiền bạc do cha mẹ lo. Năm nay không có sao lưu, chi tiêu cho con như mọi năm." },
+    "Phu Thê": { good: "Tuổi này chưa xét hôn nhân, xem về bạn bè. Năm nay hòa đồng, có thêm bạn tốt.", hard: "Tuổi này chưa xét hôn nhân, xem về bạn bè. Năm nay dễ giận dỗi, có chuyện buồn với bạn.", mixed: "Tuổi này chưa xét hôn nhân, xem về bạn bè. Năm nay có bạn mới, cũng có bạn xa dần.", quiet: "Tuổi này chưa xét hôn nhân, xem về bạn bè. Năm nay không có sao lưu, bạn bè vẫn như cũ." }
+};
+exports.YEAR_TOPIC_OLD = {
+    "Quan Lộc": { good: "Tuổi này Quan Lộc xem về uy tín. Năm nay được con cháu nghe lời, người ngoài kính trọng.", hard: "Tuổi này Quan Lộc xem về uy tín. Năm nay không nên gánh việc chung, dễ mệt và bị trách.", mixed: "Tuổi này Quan Lộc xem về uy tín. Năm nay có người mời giúp việc, nên nhận vừa sức.", quiet: "Tuổi này Quan Lộc xem về uy tín. Năm nay không có sao lưu, đời sống giữ nếp như cũ." },
+    "Tài Bạch": { good: "Năm nay tiền dưỡng già đủ dùng, con cháu biếu thêm. Có thể thu xếp việc chia tài sản.", hard: "Năm nay dễ tốn tiền ngoài dự tính. Không nên cho vay, không giao tiền cho người lạ.", mixed: "Năm nay tiền có vào có ra, phần lớn chi cho việc nhà và con cháu. Nên giữ phần dưỡng già.", quiet: "Tài Bạch năm nay không có sao lưu, tiền bạc yên ổn. Chi tiêu như mọi năm là đủ." },
+    "Phu Thê": { good: "Năm nay vợ chồng già hòa thuận, nương tựa nhau. Ai ở một mình thì có con cháu, bạn bè gần gũi.", hard: "Năm nay dễ buồn vì chuyện vợ chồng hoặc thấy cô quạnh. Con cháu nên qua lại nhiều hơn.", mixed: "Năm nay chuyện vợ chồng có vui có buồn. Hay giận chuyện nhỏ nhưng vẫn lo cho nhau.", quiet: "Phu Thê năm nay không có sao lưu, tình nghĩa vợ chồng giữ như cũ, ít chuyện phải nghĩ." }
+};
+exports.YEAR_PALACE_YOUNG = { "Quan Lộc": "Tiểu hạn vào Quan Lộc, năm việc học là chính, có thi cử hoặc chuyển lớp.", "Phu Thê": "Tiểu hạn vào Phu Thê, năm có chuyện vui buồn với bạn bè thân.", "Tử Tức": "Tiểu hạn vào Tử Tức, năm có sở thích mới, thích tự làm việc của mình.", "Tài Bạch": "Tiểu hạn vào Tài Bạch, năm gia đình chi nhiều cho việc học và sinh hoạt.", "Điền Trạch": "Tiểu hạn vào Điền Trạch, năm gia đình có việc nhà cửa hoặc chuyển chỗ ở.", "Nô Bộc": "Tiểu hạn vào Nô Bộc, năm có nhiều bạn mới, cần chọn bạn.", "Thiên Di": "Tiểu hạn vào Thiên Di, năm hay đi chơi xa hoặc đổi trường, đổi môi trường." };
+exports.YEAR_PALACE_OLD = { "Quan Lộc": "Tiểu hạn vào Quan Lộc, năm có người nhờ góp ý, giúp việc chung của họ hàng, làng xóm.", "Phu Thê": "Tiểu hạn vào Phu Thê, năm phải để ý sức khỏe và tâm trạng của vợ hoặc chồng.", "Tử Tức": "Tiểu hạn vào Tử Tức, năm có việc của con cháu cần lo.", "Thiên Di": "Tiểu hạn vào Thiên Di, năm có dịp đi xa thăm người thân.", "Tài Bạch": "Tiểu hạn vào Tài Bạch, năm có việc sắp xếp tiền bạc, tài sản cho con cháu.", "Nô Bộc": "Tiểu hạn vào Nô Bộc, năm nhiều người qua lại thăm hỏi, cẩn thận khi cho mượn tiền." };
+exports.MONTH_PALACE_YOUNG = { "Quan Lộc": "việc học nhiều, có bài kiểm tra hoặc việc được giao.", "Phu Thê": "có chuyện với bạn thân, nên nói rõ với nhau.", "Tử Tức": "có sở thích mới, muốn tự làm.", "Tài Bạch": "gia đình có khoản chi cho học hành, sinh hoạt.", "Huynh Đệ": "có việc với anh chị em, bạn cùng lớp." };
+exports.MONTH_PALACE_OLD = { "Quan Lộc": "có người đến hỏi ý kiến, nhờ góp sức việc chung.", "Phu Thê": "hai vợ chồng cần quan tâm nhau hơn.", "Tử Tức": "con cháu có việc cần đến mình.", "Huynh Đệ": "có việc của anh chị em trong họ." };
+exports.NOUN_YOUNG = { "Quan Lộc": "học hành", "Phu Thê": "bạn bè thân", "Tử Tức": "sở thích riêng", "Nô Bộc": "bạn bè" };
+exports.NOUN_OLD = { "Quan Lộc": "uy tín, việc chung", "Phu Thê": "nghĩa vợ chồng", "Tử Tức": "con cháu" };
+
+exports.AREA = byPalace(["cuộc đời", "quan hệ với cha mẹ", "đời sống tinh thần", "nhà đất", "sự nghiệp", "quan hệ bạn bè", "việc ra ngoài", "sức khỏe", "tiền bạc", "đường con cái", "hôn nhân", "tình anh em"]);
+
+// Sao lưu gặp lại sao cùng loại đã có sẵn trong cung gốc.
+exports.YEAR_COMBO = [
+    { natal: ["Hóa Kỵ"], moving: ["Hóa Kỵ"], line: "Lưu Hóa Kỵ gặp Hóa Kỵ gốc, chuyện cũ về {n} dễ tái diễn, năm nay phải cẩn thận gấp đôi." },
+    { natal: ["Lộc Tồn", "Hóa Lộc"], moving: ["Lộc Tồn", "Hóa Lộc"], line: "Lộc lưu gặp lộc gốc, năm nay {n} có lộc rõ hơn các năm khác." },
+    { natal: ["Kình Dương", "Đà La"], moving: ["Kình Dương", "Đà La"], line: "Kình Đà lưu gặp Kình Đà gốc, năm nay {n} dễ va chạm, nên nhịn." },
+    { natal: ["Lộc Tồn", "Hóa Lộc"], moving: ["Hóa Kỵ"], line: "Cung gốc có lộc mà gặp Lưu Hóa Kỵ, {n} được rồi dễ mất, nên giữ hơn là mở rộng." },
+    { natal: ["Hóa Kỵ"], moving: ["Lộc Tồn", "Hóa Lộc"], line: "Cung gốc có Hóa Kỵ, năm nay gặp lộc nên vướng mắc cũ về {n} được gỡ bớt." }
+];
+
+// Lời riêng cho cung Tật Ách, vì nghĩa chung của các sao này nói về danh, lợi hoặc tranh chấp.
+exports.HEALTH_CLAUSE = {
+    "Lộc Tồn": "thể chất được bồi đắp, ít bệnh nặng", "Hóa Lộc": "sức khỏe được chăm lo, bệnh mau khỏi", "Hóa Quyền": "sức chịu đựng tốt nhưng hay cố quá", "Hóa Khoa": "là sao giải, có bệnh gặp thầy giỏi", "Hóa Kỵ": "bệnh cũ dễ trở lại, cần theo dõi", "Thiên Mã": "đi lại nhiều nên dễ mệt", "Kình Dương": "dễ trầy xước, va chạm", "Đà La": "bệnh lâu khỏi, hay tái lại", "Hỏa Tinh": "dễ nóng sốt, bỏng", "Linh Tinh": "hay bứt rứt, khó ngủ", "Địa Không": "sức khỏe xuống bất ngờ", "Địa Kiếp": "dễ hao sức", "Thiên Hình": "dễ bị thương, đứt tay chân", "Thái Tuế": "hay mệt vì chuyện bên ngoài", "Tang Môn": "tinh thần buồn, ăn ngủ kém", "Bạch Hổ": "đi lại phải cẩn thận kẻo bị thương", "Thiên Hư": "người hay mệt, thiếu sức", "Thiên Khốc": "hay buồn nên ăn ngủ kém", "Thiên Sứ": "có bệnh nên chữa sớm", "Thiên Thương": "dễ xuống sức vì lo cho người khác", "Thiên La": "bệnh hay dây dưa", "Địa Võng": "bệnh cũ khó dứt", "Kiếp Sát": "đau ốm hay đến đột ngột", "Thiên Không": "sức khỏe thất thường", "Nguyệt Đức": "bệnh tật được giảm nhẹ", "Thiên Đức": "gặp nạn thường qua", "Thiên Quý": "ốm đau có người thương", "Thiên Phúc": "có phúc nên bệnh dễ qua", "Tả Phù": "ốm đau có người chăm", "Hữu Bật": "ốm đau có người giúp", "Văn Xương": "biết cách giữ gìn sức khỏe", "Văn Khúc": "tinh thần dễ chịu nên khỏe hơn", "Thiên Khôi": "gặp được thầy thuốc tốt", "Thiên Việt": "được chỉ đúng chỗ chữa"
+};
+exports.YEAR_HIT_HEALTH = { "Lưu Lộc Tồn": "Lưu Lộc Tồn ở Tật Ách, sức khỏe khá hơn.", "Lưu Hóa Lộc": "Lưu Hóa Lộc ở Tật Ách, bệnh cũ dễ thuyên giảm.", "Lưu Hóa Quyền": "Lưu Hóa Quyền ở Tật Ách, khỏe nhưng hay cố quá sức.", "Lưu Hóa Khoa": "Lưu Hóa Khoa ở Tật Ách, có bệnh gặp thầy giỏi.", "Lưu Hóa Kỵ": "Lưu Hóa Kỵ ở Tật Ách, bệnh cũ dễ trở lại.", "Lưu Thiên Mã": "Lưu Thiên Mã ở Tật Ách, đi lại nhiều nên dễ mệt.", "Lưu Kình Dương": "Lưu Kình Dương ở Tật Ách, dễ va chạm, trầy xước.", "Lưu Đà La": "Lưu Đà La ở Tật Ách, bệnh vặt lâu khỏi." };
+// Sao sáng, hãm ở các cung chỉ người thân và sức khỏe.
+exports.STATE_PALACE = {
+    "Tật Ách": ["{m} sáng, bệnh nhẹ và mau khỏi.", "{m} hãm, bệnh dễ kéo dài hơn."],
+    "Phụ Mẫu": ["{m} sáng, cha mẹ khỏe mạnh, làm ăn được.", "{m} hãm, cha mẹ vất vả."],
+    "Phu Thê": ["{m} sáng, người bạn đời có năng lực.", "{m} hãm, vợ chồng phải nhường nhau nhiều."],
+    "Tử Tức": ["{m} sáng, con cái khỏe mạnh, có tương lai.", "{m} hãm, nuôi dạy con vất vả hơn."],
+    "Nô Bộc": ["{m} sáng, bạn bè, cấp dưới được việc.", "{m} hãm, bạn bè, cấp dưới khó nhờ."],
+    "Huynh Đệ": ["{m} sáng, anh chị em khá giả.", "{m} hãm, anh chị em vất vả."]
 };
 
 });
@@ -1786,14 +1889,15 @@ function relevant(stars, palace) {
     return stars.filter((star) => !STAR_SCOPE[star.name] || STAR_SCOPE[star.name].includes(palace.name));
 }
 
-function starClause(star) {
-    const clause = text.STAR_CLAUSE[star.name] || text.STAR_CLAUSE[movingBaseName(star.name)];
+function starClause(star, palace) {
+    const health = palace && palace.name === "Tật Ách" ? text.HEALTH_CLAUSE[movingBaseName(star.name)] : "";
+    const clause = health || text.STAR_CLAUSE[star.name] || text.STAR_CLAUSE[movingBaseName(star.name)];
     return clause ? `${star.name}: ${clause}` : "";
 }
 
-function clauseSentence(support, challenge, lead = "") {
-    const good = support.map(starClause).filter(Boolean);
-    const bad = challenge.map(starClause).filter(Boolean);
+function clauseSentence(support, challenge, lead = "", palace = null) {
+    const good = support.map((star) => starClause(star, palace)).filter(Boolean);
+    const bad = challenge.map((star) => starClause(star, palace)).filter(Boolean);
     if (!good.length && !bad.length)
         return "";
     const parts = [...good.map((clause) => `Có ${clauseInline(clause)}.`), ...bad.map((clause) => `Gặp ${clauseInline(clause)}.`)];
@@ -1838,6 +1942,11 @@ function majorParagraph(palaces, palace) {
             const line = text.STAR_PALACE[star.id][palace.name];
             return index ? line.replace(" thủ Mệnh", " cũng thủ Mệnh") : line;
         });
+        const special = text.STATE_PALACE[palace.name];
+        if (special) {
+            const pick = (levels, line) => { const names = major.filter((star) => levels.includes(star.brightness)).map((star) => star.name); return names.length ? line.replace("{m}", formatList(names)) : ""; };
+            return [lines.join(" "), [pick(BRIGHT, special[0]), pick(DIM, special[1])].filter(Boolean).join(" ")];
+        }
         const states = major.map((star) => (BRIGHT.includes(star.brightness) ? text.STAR_BRIGHT[star.id] : DIM.includes(star.brightness) ? text.STAR_DIM[star.id] : ""));
         return [lines.join(" "), states.filter(Boolean).join(" ")];
     }
@@ -1859,7 +1968,7 @@ function minorParagraph(palace) {
     const bad = relevant(rest(challengeStars(palace)), palace).slice(0, crowded ? 1 : 2);
     return [
         [...transforms, ...pairLines("support"), ...pairLines("challenge")].join(" "),
-        clauseSentence(good, bad)
+        clauseSentence(good, bad, "", palace)
     ];
 }
 
@@ -1873,23 +1982,67 @@ function blockerSentence(palace) {
     return "";
 }
 
+const WORK_PALACES = ["Quan Lộc", "Tài Bạch", "Điền Trạch"];
+const SELF_PALACES = ["Mệnh", "Phúc Đức", "Thiên Di", "Tật Ách"];
+const HARSH_MAJOR = new Set(["that-sat", "pha-quan", "liem-trinh", "cu-mon"]);
+
+function palaceKind(palace) {
+    return WORK_PALACES.includes(palace.name) ? "work" : SELF_PALACES.includes(palace.name) ? "self" : "people";
+}
+
+function majorPairLine(palace, kind) {
+    const pair = text.MAJOR_PAIR[majorStars(palace).map((star) => star.id).sort().join("+")];
+    const who = { "Phu Thê": "người bạn đời", "Nô Bộc": "bạn bè", "Phụ Mẫu": "cha mẹ", "Huynh Đệ": "anh chị em" }[palace.name];
+    return pair ? (who ? pair[kind].replace("người thân", who) : pair[kind]) : "";
+}
+
+function comboLines(palace) {
+    const kind = palaceKind(palace);
+    return text.STAR_COMBO.filter((combo) => combo[kind] && (!combo.only || combo.only.includes(palace.name))).map((combo) => {
+        const found = combo.all.map((group) => palace.stars.filter((star) => group.includes(star.name) || group.includes(star.id)).map((star) => star.name));
+        return found.every((names) => names.length) ? combo[kind].replace("{a}", formatList(found[0])).replace("{b}", formatList(found[1])) : "";
+    }).filter(Boolean).slice(0, 2);
+}
+
+// Khi chính tinh và phụ tinh trái chiều nhau thì nói rõ bên nào mạnh hơn.
+function conflictLine(palace) {
+    const major = majorStars(palace);
+    const tone = toneOf(palace);
+    const support = supportingStars(palace).filter((star) => HEAVY_SUPPORT.has(star.name)).map((star) => star.name).slice(0, 2);
+    const challenge = challengeStars(palace).filter((star) => HEAVY_CHALLENGE.has(star.name)).map((star) => star.name).slice(0, 2);
+    const weak = major.filter((star) => DIM.includes(star.brightness) || (palaceKind(palace) === "people" && HARSH_MAJOR.has(star.id)));
+    const strong = major.filter((star) => BRIGHT.includes(star.brightness));
+    let lines = null;
+    let main = "";
+    if (tone === "good" && weak.length && support.length)
+        [lines, main] = [text.CONFLICT.saved, formatList(weak.map((star) => star.name))];
+    else if (tone === "hard" && strong.length && challenge.length)
+        [lines, main] = [text.CONFLICT.spoiled, formatList(strong.map((star) => star.name))];
+    else if (tone === "mixed" && support.length && challenge.length)
+        lines = text.CONFLICT.crowded;
+    return lines ? sentenceStart(lines[palace.id % lines.length].replace("{m}", main).replace("{s}", formatList(support)).replace("{c}", formatList(challenge)).replace("{n}", text.AREA[palace.name])) : "";
+}
+
+function combinationSentence(palace) {
+    const kind = palaceKind(palace);
+    const pair = kind === "self" || palace.name === "Tử Tức" ? "" : majorPairLine(palace, kind);
+    const combos = comboLines(palace);
+    return [pair, ...combos, combos.length > 1 ? "" : conflictLine(palace)].filter(Boolean).join(" ");
+}
+
 function palaceParagraphs(palaces, palace) {
     const [main, state] = majorParagraph(palaces, palace);
     const [strong, small] = minorParagraph(palace);
     const closing = [small, blockerSentence(palace)].filter(Boolean).join(" ");
+    const summary = combinationSentence(palace);
     if (strong.length + closing.length < 190)
-        return [main, [state, strong, closing].filter(Boolean).join(" ")];
-    return [[main, state].filter(Boolean).join(" "), strong, closing];
+        return [main, [state, strong, closing].filter(Boolean).join(" "), summary];
+    return [[main, state].filter(Boolean).join(" "), strong, closing, summary];
 }
 
 function portraitParagraph(life) {
     const major = majorStars(life);
     return major.length ? major.map((star) => text.PORTRAIT[star.id]).join(" ").replace(/(?<=\. )Người này /gu, "Lại ") : text.EMPTY_PORTRAIT;
-}
-
-function pairNote(life) {
-    const major = majorStars(life);
-    return major.length > 1 ? `Mệnh có ${formatList(major.map((star) => star.name))} đồng cung nên tính cách mang nét của cả hai sao, tùy lúc mà nét nào nổi hơn.` : "";
 }
 
 function extremesParagraphs(palaces) {
@@ -1951,7 +2104,7 @@ function decadeStarParagraph(palaces, palace, index) {
 }
 
 function decadeMinorSentence(palace, lead) {
-    return clauseSentence(relevant(supportingStars(palace), palace).slice(0, 2), relevant(challengeStars(palace), palace).slice(0, 2), lead);
+    return clauseSentence(relevant(supportingStars(palace), palace).slice(0, 2), relevant(challengeStars(palace), palace).slice(0, 2), lead, palace);
 }
 
 function decadeParagraphs(palaces, ordered, index, activeId, nominalAge, detailed) {
@@ -2002,25 +2155,34 @@ function timelineParagraphs(palaces, activeDecadePalaceId) {
     });
 }
 
-function movingSentence(stars, lead) {
-    return clauseSentence(stars.filter((star) => star.group.endsWith("support")), stars.filter((star) => star.group.endsWith("malefic")), lead);
+// Tuổi nhỏ và tuổi già dùng lời riêng cho chuyện học hành, nghề nghiệp, hôn nhân.
+function lifeStage(nominalAge) {
+    return nominalAge < 18 ? "_YOUNG" : nominalAge >= 70 ? "_OLD" : "";
 }
 
-function momentParagraphs(palace, label, starArrayName, used) {
+function byStage(table, key, stage) {
+    return (stage && text[`${table}${stage}`][key]) || text[table][key];
+}
+
+function movingSentence(stars, lead, palace) {
+    return clauseSentence(stars.filter((star) => star.group.endsWith("support")), stars.filter((star) => star.group.endsWith("malefic")), lead, palace);
+}
+
+function momentParagraphs(palace, label, starArrayName, used, stage) {
     const stars = palace[starArrayName] || [];
     const tone = movingTone(stars);
     const lines = tone === "quiet" ? text.QUIET_MOVE[toneOf(palace)] : text.MOVE_TILT[tone];
     const order = used.get(lines) || 0;
     used.set(lines, order + 1);
-    const movement = `${movingSentence(stars, "")} ${lines[order % lines.length]}`.trim();
-    return [`${label} rơi vào cung ${palace.name}: ${text.MONTH_PALACE[palace.name]} ${movement}`];
+    const movement = `${movingSentence(stars, "", palace)} ${lines[order % lines.length]}`.trim();
+    return [`${label} rơi vào cung ${palace.name}: ${byStage("MONTH_PALACE", palace.name, stage)} ${movement}`];
 }
 
-function annualHighlights(palaces) {
+function annualHighlights(palaces, stage) {
     const placed = palaces.flatMap((palace) => (palace.annualStars || []).map((star) => ({ star, palace })));
     const line = (name) => {
         const hit = placed.find((item) => item.star.name === name);
-        return hit ? text.YEAR_HIT[name].replace("{n}", text.NOUN[hit.palace.name]).replace("{p}", hit.palace.name) : "";
+        return hit && hit.palace.name === "Tật Ách" ? text.YEAR_HIT_HEALTH[name] : hit ? text.YEAR_HIT[name].replace("{n}", byStage("NOUN", hit.palace.name, stage)).replace("{p}", hit.palace.name) : "";
     };
     return [
         ["Lưu Lộc Tồn", "Lưu Hóa Lộc", "Lưu Hóa Quyền", "Lưu Hóa Khoa"].map(line).filter(Boolean).join(" "),
@@ -2028,22 +2190,26 @@ function annualHighlights(palaces) {
     ];
 }
 
-function annualFoundation(palaces, primary) {
+function annualFoundation(palaces, primary, stage) {
     const guides = guidingStars(palaces, primary);
     const fragments = { "Quan Lộc": text.JOB, "Tài Bạch": text.MONEY, "Phu Thê": text.LOVE, "Tật Ách": text.BODYSTYLE }[primary.name];
     const source = majorStars(primary).length ? `có ${formatList(guides.map((star) => star.name))}` : `vô chính diệu, mượn ${formatList(guides.map((star) => star.name))} ở cung đối`;
-    const lead = primary.name === "Quan Lộc" ? "hợp " : "";
+    const later = stage === "_YOUNG" && primary.name !== "Tật Ách" ? "sau này " : "";
+    const lead = `${later}${primary.name === "Quan Lộc" ? "hợp " : ""}`;
     return `Lá số gốc, ${primary.name} ${source}: ${lead}${guides.map((star) => fragments[star.id]).join("; ")}. ${text.YEAR_NATURE[primary.name][toneOf(primary)]}`;
 }
 
-function annualMovement(primary) {
+function annualMovement(primary, stage) {
     const stars = primary.annualStars || [];
-    const tone = movingTone(stars);
-    return `${text.YEAR_TOPIC[primary.name][tone]} ${movingSentence(stars, "")}`.trim();
+    const topic = byStage("YEAR_TOPIC", primary.name, stage)[movingTone(stars)];
+    const natal = new Set(primary.stars.map((star) => star.name));
+    const moving = new Set(stars.map((star) => movingBaseName(star.name)));
+    const combo = text.YEAR_COMBO.find((item) => item.natal.some((name) => natal.has(name)) && item.moving.some((name) => moving.has(name)));
+    return [topic, movingSentence(stars, "", primary), combo ? combo.line.replace("{n}", byStage("NOUN", primary.name, stage)) : ""].filter(Boolean).join(" ");
 }
 
-function yearVerdict(palaces, subjects) {
-    const labels = { "Quan Lộc": "công việc", "Tài Bạch": "tiền bạc", "Phu Thê": "tình cảm", "Tật Ách": "sức khỏe" };
+function yearVerdict(palaces, subjects, stage) {
+    const labels = stage === "_YOUNG" ? { "Quan Lộc": "học hành", "Tài Bạch": "chi tiêu", "Phu Thê": "bạn bè", "Tật Ách": "sức khỏe" } : stage === "_OLD" ? { "Quan Lộc": "uy tín", "Tài Bạch": "tiền bạc", "Phu Thê": "nghĩa vợ chồng", "Tật Ách": "sức khỏe" } : { "Quan Lộc": "công việc", "Tài Bạch": "tiền bạc", "Phu Thê": "tình cảm", "Tật Ách": "sức khỏe" };
     const pick = (tone) => subjects.filter((name) => movingTone(byName(palaces, name).annualStars || []) === tone).map((name) => labels[name]);
     const good = pick("good");
     const hard = pick("hard");
@@ -2060,6 +2226,7 @@ function yearVerdict(palaces, subjects) {
 function buildInterpretations(params) {
     const { palaces, viewScope = "legacy", monthlyFortunes = [], lifePalace, bodyPalace, nominalAge, birthElement, bureauElement, activeDecadePalaceId, annualDecadePalaceId, minorFortunePalaceId, yearBranchPalaceId, monthlyPalaceId, dailyPalaceId, hourlyPalaceId, viewYear, viewYearCanChi, viewMonth, viewLeap, monthCanChi, viewDay, viewDayCanChi, viewHourBranch, viewHourCanChi } = params;
     const items = [];
+    const stage = lifeStage(nominalAge);
     const usedLines = new Map();
     const find = (id) => (id ? getPalace(palaces, id) : null);
     const life = find(lifePalace);
@@ -2072,7 +2239,7 @@ function buildInterpretations(params) {
     const orderedDecades = [...palaces].sort((a, b) => a.decadeStart - b.decadeStart);
     const activeIndex = orderedDecades.findIndex((palace) => palace.id === activeDecadePalaceId);
 
-    items.push(makeItem("overview-structure", "Tổng quan", "Tính cách", [portraitParagraph(life), pairNote(life)]));
+    items.push(makeItem("overview-structure", "Tổng quan", "Tính cách", [portraitParagraph(life), majorPairLine(life, "self")]));
     items.push(makeItem("overview-capacity", "Tổng quan", "Cung tốt nhất và cung yếu nhất", extremesParagraphs(palaces)));
     items.push(makeItem("overview-work", "Tổng quan", "Công việc và tiền bạc", [
         overviewTopicParagraph(palaces, "career", "Sự nghiệp", "Quan Lộc", text.JOB),
@@ -2089,8 +2256,8 @@ function buildInterpretations(params) {
 
     if (hasAnnualScope) {
         items.push(makeItem("overview-period", "Tổng quan", `Điểm đáng chú ý trong năm ${viewYearCanChi}`, [
-            `Năm ${viewYearCanChi}, ${nominalAge} tuổi mụ. ${activeDecade ? `Đại hạn ở ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : "Chưa vào đại hạn đầu tiên. "}Tiểu hạn ở ${minorFortune.name}, trong năm có việc về ${text.NOUN[minorFortune.name]}.`,
-            yearVerdict(palaces, ["Quan Lộc", "Tài Bạch", "Phu Thê", "Tật Ách"])
+            `Năm ${viewYearCanChi}, ${nominalAge} tuổi mụ. ${activeDecade ? `Đại hạn ở ${activeDecade.name}, chủ về ${byStage("NOUN", activeDecade.name, stage)}. ` : "Chưa vào đại hạn đầu tiên. "}Tiểu hạn ở ${minorFortune.name}, trong năm có việc về ${byStage("NOUN", minorFortune.name, stage)}.`,
+            yearVerdict(palaces, ["Quan Lộc", "Tài Bạch", "Phu Thê", "Tật Ách"], stage)
         ]));
     }
 
@@ -2135,28 +2302,28 @@ function buildInterpretations(params) {
     if (hasAnnualScope) {
         if (annualDecade) {
             items.push(makeItem("annual-decade", "Đại vận", `Lưu đại hạn năm ${viewYear}`, [
-                `Năm ${viewYear}, lưu đại hạn ở cung ${annualDecade.name}, trong năm có việc về ${text.NOUN[annualDecade.name]}. ${{ good: "Cung này tốt, việc dễ thành.", mixed: "Cung này trung bình, việc được nhưng tốn công.", hard: "Cung này xấu, nên cẩn thận và tính kỹ trước khi làm." }[toneOf(annualDecade)]}`
+                `Năm ${viewYear}, lưu đại hạn ở cung ${annualDecade.name}, trong năm có việc về ${byStage("NOUN", annualDecade.name, stage)}. ${{ good: "Cung này tốt, việc dễ thành.", mixed: "Cung này trung bình, việc được nhưng tốn công.", hard: "Cung này xấu, nên cẩn thận và tính kỹ trước khi làm." }[toneOf(annualDecade)]}`
             ]));
         }
         items.push(makeItem("minor-fortune", "Tiểu vận", `Tiểu hạn năm ${viewYear}`, [
-            text.YEAR_PALACE[minorFortune.name],
-            `${movingSentence(minorFortune.annualStars || [], "Xét sao lưu của năm.") || `Năm ${viewYear} không có sao lưu quan trọng tại cung này.`} ${decadeMinorSentence(minorFortune, "Xét sao gốc của cung.")}`
+            byStage("YEAR_PALACE", minorFortune.name, stage),
+            `${movingSentence(minorFortune.annualStars || [], "Xét sao lưu của năm.", minorFortune) || `Năm ${viewYear} không có sao lưu quan trọng tại cung này.`} ${decadeMinorSentence(minorFortune, "Xét sao gốc của cung.")}`
         ]));
-        items.push(makeItem("annual-moving-stars", "Tiểu vận", "Sao lưu của năm rơi vào đâu", annualHighlights(palaces)));
+        items.push(makeItem("annual-moving-stars", "Tiểu vận", "Sao lưu của năm rơi vào đâu", annualHighlights(palaces, stage)));
 
         const annualTopic = `Vận hạn ${viewYear}`;
         const focusIds = [activeDecadePalaceId, annualDecadePalaceId, minorFortunePalaceId, yearBranchPalaceId];
         items.push(makeItem("year-synthesis", annualTopic, `Tổng hợp vận hạn năm ${viewYearCanChi}`, [
-            `${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : ""}Tiểu hạn ở ${minorFortune.name}, chủ về ${text.NOUN[minorFortune.name]}. Lưu Thái Tuế ở ${yearBranchPalace.name}, chú ý lời nói và giấy tờ liên quan đến ${text.NOUN[yearBranchPalace.name]}.`,
+            `${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name}, chủ về ${byStage("NOUN", activeDecade.name, stage)}. ` : ""}Tiểu hạn ở ${minorFortune.name}, chủ về ${byStage("NOUN", minorFortune.name, stage)}. Lưu Thái Tuế ở ${yearBranchPalace.name}, ${yearBranchPalace.name === "Tật Ách" ? "chú ý giữ sức khỏe" : `chú ý lời nói và việc liên quan đến ${byStage("NOUN", yearBranchPalace.name, stage)}`}.`,
             (0, patterns_1.buildActivationParagraph)(palaces, focusIds, `Năm ${viewYear}`)
         ]));
-        const annualSubjects = [["year-career", "Công việc", "Quan Lộc"], ["year-finance", "Tiền bạc", "Tài Bạch"], ["year-relationship", "Tình cảm", "Phu Thê"], ["year-health", "Sức khỏe", "Tật Ách"]];
+        const annualSubjects = [["year-career", { _YOUNG: "Học hành", _OLD: "Uy tín" }[stage] || "Công việc", "Quan Lộc"], ["year-finance", "Tiền bạc", "Tài Bạch"], ["year-relationship", { _YOUNG: "Bạn bè", _OLD: "Tình nghĩa vợ chồng" }[stage] || "Tình cảm", "Phu Thê"], ["year-health", "Sức khỏe", "Tật Ách"]];
         annualSubjects.forEach(([id, title, name]) => {
             const primary = byName(palaces, name);
-            items.push(makeItem(id, annualTopic, `${title} năm ${viewYear}`, [annualFoundation(palaces, primary), annualMovement(primary)]));
+            items.push(makeItem(id, annualTopic, `${title} năm ${viewYear}`, [annualFoundation(palaces, primary, stage), annualMovement(primary, stage)]));
         });
         items.push(makeItem("year-conclusion", annualTopic, `Nhìn lại năm ${viewYear}`, [
-            `Năm ${viewYear} tiểu hạn ở ${minorFortune.name}, việc chính là ${text.NOUN[minorFortune.name]}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]))}`
+            `Năm ${viewYear} tiểu hạn ở ${minorFortune.name}, việc chính là ${byStage("NOUN", minorFortune.name, stage)}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]), stage)}`
         ]));
     }
 
@@ -2166,16 +2333,16 @@ function buildInterpretations(params) {
             const paragraphs = fortune.parts.flatMap((part) => {
                 const focus = { ...getPalace(palaces, part.palaceId), monthlyStars: part.stars.filter((star) => star.palace === part.palaceId) };
                 const label = fortune.parts.length > 1 ? `${part.phase}, vận ${fortune.label.toLowerCase()}` : `${fortune.label} âm lịch, vận tháng`;
-                return momentParagraphs(focus, label, "monthlyStars", usedLines);
+                return momentParagraphs(focus, label, "monthlyStars", usedLines, stage);
             });
             items.push(makeItem(`month-synthesis-${fortuneIndex + 1}`, monthTopic, `${fortune.label} âm lịch - ${unique(fortune.parts.map((part) => part.monthCanChi)).join(" / ")}`, paragraphs));
         });
     }
     else if (viewScope === "legacy") {
         const leapLabel = viewLeap ? " nhuận" : "";
-        items.push(makeItem("month-synthesis", `Lưu nguyệt tháng ${viewMonth}${leapLabel}`, `Tổng hợp tháng ${viewMonth} âm lịch - ${monthCanChi}`, momentParagraphs(find(monthlyPalaceId), `Vận tháng ${viewMonth}${leapLabel} âm lịch`, "monthlyStars", usedLines)));
-        items.push(makeItem("day-synthesis", `Lưu nhật ngày ${viewDay}`, `Tổng hợp ngày ${viewDay} âm lịch - ${viewDayCanChi}`, momentParagraphs(find(dailyPalaceId), `Vận ngày ${viewDay} âm lịch`, "dailyStars", usedLines)));
-        items.push(makeItem("hour-synthesis", `Lưu thời giờ ${viewHourBranch}`, `Tổng hợp giờ ${viewHourCanChi}`, momentParagraphs(find(hourlyPalaceId), `Vận giờ ${viewHourCanChi}`, "hourlyStars", usedLines)));
+        items.push(makeItem("month-synthesis", `Lưu nguyệt tháng ${viewMonth}${leapLabel}`, `Tổng hợp tháng ${viewMonth} âm lịch - ${monthCanChi}`, momentParagraphs(find(monthlyPalaceId), `Vận tháng ${viewMonth}${leapLabel} âm lịch`, "monthlyStars", usedLines, stage)));
+        items.push(makeItem("day-synthesis", `Lưu nhật ngày ${viewDay}`, `Tổng hợp ngày ${viewDay} âm lịch - ${viewDayCanChi}`, momentParagraphs(find(dailyPalaceId), `Vận ngày ${viewDay} âm lịch`, "dailyStars", usedLines, stage)));
+        items.push(makeItem("hour-synthesis", `Lưu thời giờ ${viewHourBranch}`, `Tổng hợp giờ ${viewHourCanChi}`, momentParagraphs(find(hourlyPalaceId), `Vận giờ ${viewHourCanChi}`, "hourlyStars", usedLines, stage)));
     }
     return (0, content_pipeline_1.finalizeInterpretations)(items);
 }

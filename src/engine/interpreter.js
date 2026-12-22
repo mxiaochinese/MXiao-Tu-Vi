@@ -137,14 +137,15 @@ function relevant(stars, palace) {
     return stars.filter((star) => !STAR_SCOPE[star.name] || STAR_SCOPE[star.name].includes(palace.name));
 }
 
-function starClause(star) {
-    const clause = text.STAR_CLAUSE[star.name] || text.STAR_CLAUSE[movingBaseName(star.name)];
+function starClause(star, palace) {
+    const health = palace && palace.name === "Tật Ách" ? text.HEALTH_CLAUSE[movingBaseName(star.name)] : "";
+    const clause = health || text.STAR_CLAUSE[star.name] || text.STAR_CLAUSE[movingBaseName(star.name)];
     return clause ? `${star.name}: ${clause}` : "";
 }
 
-function clauseSentence(support, challenge, lead = "") {
-    const good = support.map(starClause).filter(Boolean);
-    const bad = challenge.map(starClause).filter(Boolean);
+function clauseSentence(support, challenge, lead = "", palace = null) {
+    const good = support.map((star) => starClause(star, palace)).filter(Boolean);
+    const bad = challenge.map((star) => starClause(star, palace)).filter(Boolean);
     if (!good.length && !bad.length)
         return "";
     const parts = [...good.map((clause) => `Có ${clauseInline(clause)}.`), ...bad.map((clause) => `Gặp ${clauseInline(clause)}.`)];
@@ -189,6 +190,11 @@ function majorParagraph(palaces, palace) {
             const line = text.STAR_PALACE[star.id][palace.name];
             return index ? line.replace(" thủ Mệnh", " cũng thủ Mệnh") : line;
         });
+        const special = text.STATE_PALACE[palace.name];
+        if (special) {
+            const pick = (levels, line) => { const names = major.filter((star) => levels.includes(star.brightness)).map((star) => star.name); return names.length ? line.replace("{m}", formatList(names)) : ""; };
+            return [lines.join(" "), [pick(BRIGHT, special[0]), pick(DIM, special[1])].filter(Boolean).join(" ")];
+        }
         const states = major.map((star) => (BRIGHT.includes(star.brightness) ? text.STAR_BRIGHT[star.id] : DIM.includes(star.brightness) ? text.STAR_DIM[star.id] : ""));
         return [lines.join(" "), states.filter(Boolean).join(" ")];
     }
@@ -210,7 +216,7 @@ function minorParagraph(palace) {
     const bad = relevant(rest(challengeStars(palace)), palace).slice(0, crowded ? 1 : 2);
     return [
         [...transforms, ...pairLines("support"), ...pairLines("challenge")].join(" "),
-        clauseSentence(good, bad)
+        clauseSentence(good, bad, "", palace)
     ];
 }
 
@@ -224,23 +230,67 @@ function blockerSentence(palace) {
     return "";
 }
 
+const WORK_PALACES = ["Quan Lộc", "Tài Bạch", "Điền Trạch"];
+const SELF_PALACES = ["Mệnh", "Phúc Đức", "Thiên Di", "Tật Ách"];
+const HARSH_MAJOR = new Set(["that-sat", "pha-quan", "liem-trinh", "cu-mon"]);
+
+function palaceKind(palace) {
+    return WORK_PALACES.includes(palace.name) ? "work" : SELF_PALACES.includes(palace.name) ? "self" : "people";
+}
+
+function majorPairLine(palace, kind) {
+    const pair = text.MAJOR_PAIR[majorStars(palace).map((star) => star.id).sort().join("+")];
+    const who = { "Phu Thê": "người bạn đời", "Nô Bộc": "bạn bè", "Phụ Mẫu": "cha mẹ", "Huynh Đệ": "anh chị em" }[palace.name];
+    return pair ? (who ? pair[kind].replace("người thân", who) : pair[kind]) : "";
+}
+
+function comboLines(palace) {
+    const kind = palaceKind(palace);
+    return text.STAR_COMBO.filter((combo) => combo[kind] && (!combo.only || combo.only.includes(palace.name))).map((combo) => {
+        const found = combo.all.map((group) => palace.stars.filter((star) => group.includes(star.name) || group.includes(star.id)).map((star) => star.name));
+        return found.every((names) => names.length) ? combo[kind].replace("{a}", formatList(found[0])).replace("{b}", formatList(found[1])) : "";
+    }).filter(Boolean).slice(0, 2);
+}
+
+// Khi chính tinh và phụ tinh trái chiều nhau thì nói rõ bên nào mạnh hơn.
+function conflictLine(palace) {
+    const major = majorStars(palace);
+    const tone = toneOf(palace);
+    const support = supportingStars(palace).filter((star) => HEAVY_SUPPORT.has(star.name)).map((star) => star.name).slice(0, 2);
+    const challenge = challengeStars(palace).filter((star) => HEAVY_CHALLENGE.has(star.name)).map((star) => star.name).slice(0, 2);
+    const weak = major.filter((star) => DIM.includes(star.brightness) || (palaceKind(palace) === "people" && HARSH_MAJOR.has(star.id)));
+    const strong = major.filter((star) => BRIGHT.includes(star.brightness));
+    let lines = null;
+    let main = "";
+    if (tone === "good" && weak.length && support.length)
+        [lines, main] = [text.CONFLICT.saved, formatList(weak.map((star) => star.name))];
+    else if (tone === "hard" && strong.length && challenge.length)
+        [lines, main] = [text.CONFLICT.spoiled, formatList(strong.map((star) => star.name))];
+    else if (tone === "mixed" && support.length && challenge.length)
+        lines = text.CONFLICT.crowded;
+    return lines ? sentenceStart(lines[palace.id % lines.length].replace("{m}", main).replace("{s}", formatList(support)).replace("{c}", formatList(challenge)).replace("{n}", text.AREA[palace.name])) : "";
+}
+
+function combinationSentence(palace) {
+    const kind = palaceKind(palace);
+    const pair = kind === "self" || palace.name === "Tử Tức" ? "" : majorPairLine(palace, kind);
+    const combos = comboLines(palace);
+    return [pair, ...combos, combos.length > 1 ? "" : conflictLine(palace)].filter(Boolean).join(" ");
+}
+
 function palaceParagraphs(palaces, palace) {
     const [main, state] = majorParagraph(palaces, palace);
     const [strong, small] = minorParagraph(palace);
     const closing = [small, blockerSentence(palace)].filter(Boolean).join(" ");
+    const summary = combinationSentence(palace);
     if (strong.length + closing.length < 190)
-        return [main, [state, strong, closing].filter(Boolean).join(" ")];
-    return [[main, state].filter(Boolean).join(" "), strong, closing];
+        return [main, [state, strong, closing].filter(Boolean).join(" "), summary];
+    return [[main, state].filter(Boolean).join(" "), strong, closing, summary];
 }
 
 function portraitParagraph(life) {
     const major = majorStars(life);
     return major.length ? major.map((star) => text.PORTRAIT[star.id]).join(" ").replace(/(?<=\. )Người này /gu, "Lại ") : text.EMPTY_PORTRAIT;
-}
-
-function pairNote(life) {
-    const major = majorStars(life);
-    return major.length > 1 ? `Mệnh có ${formatList(major.map((star) => star.name))} đồng cung nên tính cách mang nét của cả hai sao, tùy lúc mà nét nào nổi hơn.` : "";
 }
 
 function extremesParagraphs(palaces) {
@@ -302,7 +352,7 @@ function decadeStarParagraph(palaces, palace, index) {
 }
 
 function decadeMinorSentence(palace, lead) {
-    return clauseSentence(relevant(supportingStars(palace), palace).slice(0, 2), relevant(challengeStars(palace), palace).slice(0, 2), lead);
+    return clauseSentence(relevant(supportingStars(palace), palace).slice(0, 2), relevant(challengeStars(palace), palace).slice(0, 2), lead, palace);
 }
 
 function decadeParagraphs(palaces, ordered, index, activeId, nominalAge, detailed) {
@@ -353,25 +403,34 @@ function timelineParagraphs(palaces, activeDecadePalaceId) {
     });
 }
 
-function movingSentence(stars, lead) {
-    return clauseSentence(stars.filter((star) => star.group.endsWith("support")), stars.filter((star) => star.group.endsWith("malefic")), lead);
+// Tuổi nhỏ và tuổi già dùng lời riêng cho chuyện học hành, nghề nghiệp, hôn nhân.
+function lifeStage(nominalAge) {
+    return nominalAge < 18 ? "_YOUNG" : nominalAge >= 70 ? "_OLD" : "";
 }
 
-function momentParagraphs(palace, label, starArrayName, used) {
+function byStage(table, key, stage) {
+    return (stage && text[`${table}${stage}`][key]) || text[table][key];
+}
+
+function movingSentence(stars, lead, palace) {
+    return clauseSentence(stars.filter((star) => star.group.endsWith("support")), stars.filter((star) => star.group.endsWith("malefic")), lead, palace);
+}
+
+function momentParagraphs(palace, label, starArrayName, used, stage) {
     const stars = palace[starArrayName] || [];
     const tone = movingTone(stars);
     const lines = tone === "quiet" ? text.QUIET_MOVE[toneOf(palace)] : text.MOVE_TILT[tone];
     const order = used.get(lines) || 0;
     used.set(lines, order + 1);
-    const movement = `${movingSentence(stars, "")} ${lines[order % lines.length]}`.trim();
-    return [`${label} rơi vào cung ${palace.name}: ${text.MONTH_PALACE[palace.name]} ${movement}`];
+    const movement = `${movingSentence(stars, "", palace)} ${lines[order % lines.length]}`.trim();
+    return [`${label} rơi vào cung ${palace.name}: ${byStage("MONTH_PALACE", palace.name, stage)} ${movement}`];
 }
 
-function annualHighlights(palaces) {
+function annualHighlights(palaces, stage) {
     const placed = palaces.flatMap((palace) => (palace.annualStars || []).map((star) => ({ star, palace })));
     const line = (name) => {
         const hit = placed.find((item) => item.star.name === name);
-        return hit ? text.YEAR_HIT[name].replace("{n}", text.NOUN[hit.palace.name]).replace("{p}", hit.palace.name) : "";
+        return hit && hit.palace.name === "Tật Ách" ? text.YEAR_HIT_HEALTH[name] : hit ? text.YEAR_HIT[name].replace("{n}", byStage("NOUN", hit.palace.name, stage)).replace("{p}", hit.palace.name) : "";
     };
     return [
         ["Lưu Lộc Tồn", "Lưu Hóa Lộc", "Lưu Hóa Quyền", "Lưu Hóa Khoa"].map(line).filter(Boolean).join(" "),
@@ -379,22 +438,26 @@ function annualHighlights(palaces) {
     ];
 }
 
-function annualFoundation(palaces, primary) {
+function annualFoundation(palaces, primary, stage) {
     const guides = guidingStars(palaces, primary);
     const fragments = { "Quan Lộc": text.JOB, "Tài Bạch": text.MONEY, "Phu Thê": text.LOVE, "Tật Ách": text.BODYSTYLE }[primary.name];
     const source = majorStars(primary).length ? `có ${formatList(guides.map((star) => star.name))}` : `vô chính diệu, mượn ${formatList(guides.map((star) => star.name))} ở cung đối`;
-    const lead = primary.name === "Quan Lộc" ? "hợp " : "";
+    const later = stage === "_YOUNG" && primary.name !== "Tật Ách" ? "sau này " : "";
+    const lead = `${later}${primary.name === "Quan Lộc" ? "hợp " : ""}`;
     return `Lá số gốc, ${primary.name} ${source}: ${lead}${guides.map((star) => fragments[star.id]).join("; ")}. ${text.YEAR_NATURE[primary.name][toneOf(primary)]}`;
 }
 
-function annualMovement(primary) {
+function annualMovement(primary, stage) {
     const stars = primary.annualStars || [];
-    const tone = movingTone(stars);
-    return `${text.YEAR_TOPIC[primary.name][tone]} ${movingSentence(stars, "")}`.trim();
+    const topic = byStage("YEAR_TOPIC", primary.name, stage)[movingTone(stars)];
+    const natal = new Set(primary.stars.map((star) => star.name));
+    const moving = new Set(stars.map((star) => movingBaseName(star.name)));
+    const combo = text.YEAR_COMBO.find((item) => item.natal.some((name) => natal.has(name)) && item.moving.some((name) => moving.has(name)));
+    return [topic, movingSentence(stars, "", primary), combo ? combo.line.replace("{n}", byStage("NOUN", primary.name, stage)) : ""].filter(Boolean).join(" ");
 }
 
-function yearVerdict(palaces, subjects) {
-    const labels = { "Quan Lộc": "công việc", "Tài Bạch": "tiền bạc", "Phu Thê": "tình cảm", "Tật Ách": "sức khỏe" };
+function yearVerdict(palaces, subjects, stage) {
+    const labels = stage === "_YOUNG" ? { "Quan Lộc": "học hành", "Tài Bạch": "chi tiêu", "Phu Thê": "bạn bè", "Tật Ách": "sức khỏe" } : stage === "_OLD" ? { "Quan Lộc": "uy tín", "Tài Bạch": "tiền bạc", "Phu Thê": "nghĩa vợ chồng", "Tật Ách": "sức khỏe" } : { "Quan Lộc": "công việc", "Tài Bạch": "tiền bạc", "Phu Thê": "tình cảm", "Tật Ách": "sức khỏe" };
     const pick = (tone) => subjects.filter((name) => movingTone(byName(palaces, name).annualStars || []) === tone).map((name) => labels[name]);
     const good = pick("good");
     const hard = pick("hard");
@@ -411,6 +474,7 @@ function yearVerdict(palaces, subjects) {
 function buildInterpretations(params) {
     const { palaces, viewScope = "legacy", monthlyFortunes = [], lifePalace, bodyPalace, nominalAge, birthElement, bureauElement, activeDecadePalaceId, annualDecadePalaceId, minorFortunePalaceId, yearBranchPalaceId, monthlyPalaceId, dailyPalaceId, hourlyPalaceId, viewYear, viewYearCanChi, viewMonth, viewLeap, monthCanChi, viewDay, viewDayCanChi, viewHourBranch, viewHourCanChi } = params;
     const items = [];
+    const stage = lifeStage(nominalAge);
     const usedLines = new Map();
     const find = (id) => (id ? getPalace(palaces, id) : null);
     const life = find(lifePalace);
@@ -423,7 +487,7 @@ function buildInterpretations(params) {
     const orderedDecades = [...palaces].sort((a, b) => a.decadeStart - b.decadeStart);
     const activeIndex = orderedDecades.findIndex((palace) => palace.id === activeDecadePalaceId);
 
-    items.push(makeItem("overview-structure", "Tổng quan", "Tính cách", [portraitParagraph(life), pairNote(life)]));
+    items.push(makeItem("overview-structure", "Tổng quan", "Tính cách", [portraitParagraph(life), majorPairLine(life, "self")]));
     items.push(makeItem("overview-capacity", "Tổng quan", "Cung tốt nhất và cung yếu nhất", extremesParagraphs(palaces)));
     items.push(makeItem("overview-work", "Tổng quan", "Công việc và tiền bạc", [
         overviewTopicParagraph(palaces, "career", "Sự nghiệp", "Quan Lộc", text.JOB),
@@ -440,8 +504,8 @@ function buildInterpretations(params) {
 
     if (hasAnnualScope) {
         items.push(makeItem("overview-period", "Tổng quan", `Điểm đáng chú ý trong năm ${viewYearCanChi}`, [
-            `Năm ${viewYearCanChi}, ${nominalAge} tuổi mụ. ${activeDecade ? `Đại hạn ở ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : "Chưa vào đại hạn đầu tiên. "}Tiểu hạn ở ${minorFortune.name}, trong năm có việc về ${text.NOUN[minorFortune.name]}.`,
-            yearVerdict(palaces, ["Quan Lộc", "Tài Bạch", "Phu Thê", "Tật Ách"])
+            `Năm ${viewYearCanChi}, ${nominalAge} tuổi mụ. ${activeDecade ? `Đại hạn ở ${activeDecade.name}, chủ về ${byStage("NOUN", activeDecade.name, stage)}. ` : "Chưa vào đại hạn đầu tiên. "}Tiểu hạn ở ${minorFortune.name}, trong năm có việc về ${byStage("NOUN", minorFortune.name, stage)}.`,
+            yearVerdict(palaces, ["Quan Lộc", "Tài Bạch", "Phu Thê", "Tật Ách"], stage)
         ]));
     }
 
@@ -486,28 +550,28 @@ function buildInterpretations(params) {
     if (hasAnnualScope) {
         if (annualDecade) {
             items.push(makeItem("annual-decade", "Đại vận", `Lưu đại hạn năm ${viewYear}`, [
-                `Năm ${viewYear}, lưu đại hạn ở cung ${annualDecade.name}, trong năm có việc về ${text.NOUN[annualDecade.name]}. ${{ good: "Cung này tốt, việc dễ thành.", mixed: "Cung này trung bình, việc được nhưng tốn công.", hard: "Cung này xấu, nên cẩn thận và tính kỹ trước khi làm." }[toneOf(annualDecade)]}`
+                `Năm ${viewYear}, lưu đại hạn ở cung ${annualDecade.name}, trong năm có việc về ${byStage("NOUN", annualDecade.name, stage)}. ${{ good: "Cung này tốt, việc dễ thành.", mixed: "Cung này trung bình, việc được nhưng tốn công.", hard: "Cung này xấu, nên cẩn thận và tính kỹ trước khi làm." }[toneOf(annualDecade)]}`
             ]));
         }
         items.push(makeItem("minor-fortune", "Tiểu vận", `Tiểu hạn năm ${viewYear}`, [
-            text.YEAR_PALACE[minorFortune.name],
-            `${movingSentence(minorFortune.annualStars || [], "Xét sao lưu của năm.") || `Năm ${viewYear} không có sao lưu quan trọng tại cung này.`} ${decadeMinorSentence(minorFortune, "Xét sao gốc của cung.")}`
+            byStage("YEAR_PALACE", minorFortune.name, stage),
+            `${movingSentence(minorFortune.annualStars || [], "Xét sao lưu của năm.", minorFortune) || `Năm ${viewYear} không có sao lưu quan trọng tại cung này.`} ${decadeMinorSentence(minorFortune, "Xét sao gốc của cung.")}`
         ]));
-        items.push(makeItem("annual-moving-stars", "Tiểu vận", "Sao lưu của năm rơi vào đâu", annualHighlights(palaces)));
+        items.push(makeItem("annual-moving-stars", "Tiểu vận", "Sao lưu của năm rơi vào đâu", annualHighlights(palaces, stage)));
 
         const annualTopic = `Vận hạn ${viewYear}`;
         const focusIds = [activeDecadePalaceId, annualDecadePalaceId, minorFortunePalaceId, yearBranchPalaceId];
         items.push(makeItem("year-synthesis", annualTopic, `Tổng hợp vận hạn năm ${viewYearCanChi}`, [
-            `${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name}, chủ về ${text.NOUN[activeDecade.name]}. ` : ""}Tiểu hạn ở ${minorFortune.name}, chủ về ${text.NOUN[minorFortune.name]}. Lưu Thái Tuế ở ${yearBranchPalace.name}, chú ý lời nói và giấy tờ liên quan đến ${text.NOUN[yearBranchPalace.name]}.`,
+            `${activeDecade ? `Đại hạn ${rangeOf(activeDecade)} tuổi ở cung ${activeDecade.name}, chủ về ${byStage("NOUN", activeDecade.name, stage)}. ` : ""}Tiểu hạn ở ${minorFortune.name}, chủ về ${byStage("NOUN", minorFortune.name, stage)}. Lưu Thái Tuế ở ${yearBranchPalace.name}, ${yearBranchPalace.name === "Tật Ách" ? "chú ý giữ sức khỏe" : `chú ý lời nói và việc liên quan đến ${byStage("NOUN", yearBranchPalace.name, stage)}`}.`,
             (0, patterns_1.buildActivationParagraph)(palaces, focusIds, `Năm ${viewYear}`)
         ]));
-        const annualSubjects = [["year-career", "Công việc", "Quan Lộc"], ["year-finance", "Tiền bạc", "Tài Bạch"], ["year-relationship", "Tình cảm", "Phu Thê"], ["year-health", "Sức khỏe", "Tật Ách"]];
+        const annualSubjects = [["year-career", { _YOUNG: "Học hành", _OLD: "Uy tín" }[stage] || "Công việc", "Quan Lộc"], ["year-finance", "Tiền bạc", "Tài Bạch"], ["year-relationship", { _YOUNG: "Bạn bè", _OLD: "Tình nghĩa vợ chồng" }[stage] || "Tình cảm", "Phu Thê"], ["year-health", "Sức khỏe", "Tật Ách"]];
         annualSubjects.forEach(([id, title, name]) => {
             const primary = byName(palaces, name);
-            items.push(makeItem(id, annualTopic, `${title} năm ${viewYear}`, [annualFoundation(palaces, primary), annualMovement(primary)]));
+            items.push(makeItem(id, annualTopic, `${title} năm ${viewYear}`, [annualFoundation(palaces, primary, stage), annualMovement(primary, stage)]));
         });
         items.push(makeItem("year-conclusion", annualTopic, `Nhìn lại năm ${viewYear}`, [
-            `Năm ${viewYear} tiểu hạn ở ${minorFortune.name}, việc chính là ${text.NOUN[minorFortune.name]}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]))}`
+            `Năm ${viewYear} tiểu hạn ở ${minorFortune.name}, việc chính là ${byStage("NOUN", minorFortune.name, stage)}. ${yearVerdict(palaces, annualSubjects.map((subject) => subject[2]), stage)}`
         ]));
     }
 
@@ -517,16 +581,16 @@ function buildInterpretations(params) {
             const paragraphs = fortune.parts.flatMap((part) => {
                 const focus = { ...getPalace(palaces, part.palaceId), monthlyStars: part.stars.filter((star) => star.palace === part.palaceId) };
                 const label = fortune.parts.length > 1 ? `${part.phase}, vận ${fortune.label.toLowerCase()}` : `${fortune.label} âm lịch, vận tháng`;
-                return momentParagraphs(focus, label, "monthlyStars", usedLines);
+                return momentParagraphs(focus, label, "monthlyStars", usedLines, stage);
             });
             items.push(makeItem(`month-synthesis-${fortuneIndex + 1}`, monthTopic, `${fortune.label} âm lịch - ${unique(fortune.parts.map((part) => part.monthCanChi)).join(" / ")}`, paragraphs));
         });
     }
     else if (viewScope === "legacy") {
         const leapLabel = viewLeap ? " nhuận" : "";
-        items.push(makeItem("month-synthesis", `Lưu nguyệt tháng ${viewMonth}${leapLabel}`, `Tổng hợp tháng ${viewMonth} âm lịch - ${monthCanChi}`, momentParagraphs(find(monthlyPalaceId), `Vận tháng ${viewMonth}${leapLabel} âm lịch`, "monthlyStars", usedLines)));
-        items.push(makeItem("day-synthesis", `Lưu nhật ngày ${viewDay}`, `Tổng hợp ngày ${viewDay} âm lịch - ${viewDayCanChi}`, momentParagraphs(find(dailyPalaceId), `Vận ngày ${viewDay} âm lịch`, "dailyStars", usedLines)));
-        items.push(makeItem("hour-synthesis", `Lưu thời giờ ${viewHourBranch}`, `Tổng hợp giờ ${viewHourCanChi}`, momentParagraphs(find(hourlyPalaceId), `Vận giờ ${viewHourCanChi}`, "hourlyStars", usedLines)));
+        items.push(makeItem("month-synthesis", `Lưu nguyệt tháng ${viewMonth}${leapLabel}`, `Tổng hợp tháng ${viewMonth} âm lịch - ${monthCanChi}`, momentParagraphs(find(monthlyPalaceId), `Vận tháng ${viewMonth}${leapLabel} âm lịch`, "monthlyStars", usedLines, stage)));
+        items.push(makeItem("day-synthesis", `Lưu nhật ngày ${viewDay}`, `Tổng hợp ngày ${viewDay} âm lịch - ${viewDayCanChi}`, momentParagraphs(find(dailyPalaceId), `Vận ngày ${viewDay} âm lịch`, "dailyStars", usedLines, stage)));
+        items.push(makeItem("hour-synthesis", `Lưu thời giờ ${viewHourBranch}`, `Tổng hợp giờ ${viewHourCanChi}`, momentParagraphs(find(hourlyPalaceId), `Vận giờ ${viewHourCanChi}`, "hourlyStars", usedLines, stage)));
     }
     return (0, content_pipeline_1.finalizeInterpretations)(items);
 }
